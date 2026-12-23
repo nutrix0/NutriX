@@ -1,4 +1,5 @@
 /** Display helpers for progress: numbers, dates, badge icons and notification links. No React. */
+import { ticketIdFromLink } from '@/features/support/links';
 import type { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
 
@@ -83,6 +84,9 @@ export const badgeIcon = (icon: string): IconName => BADGE_ICONS[icon] ?? 'ribbo
  */
 export function routeForLink(link: string | null): string | null {
   if (!link) return null;
+  // Support replies link to their ticket (the API sends `/support/tickets/<id>`).
+  const ticket = ticketIdFromLink(link);
+  if (ticket) return `/help/${ticket}`;
   const m = /^nutrix:\/\/(.+)$/.exec(link);
   if (!m) return null;
   const path = m[1]!;

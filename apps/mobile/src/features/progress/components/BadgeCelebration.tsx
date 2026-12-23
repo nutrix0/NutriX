@@ -8,6 +8,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { badgeIcon } from '../format';
 import { useBadges } from '../queries';
 import { progressOutbox, useProgressSyncStatus } from '../sync';
+import { ratingStore } from '@/features/support/rating';
 
 /**
  * Shows badges earned by a weigh-in/sleep/steps upload once, then clears them. Mounted once in the signed-in area.
@@ -22,7 +23,9 @@ export function BadgeCelebration() {
   const items = badges.data?.items.filter((b) => celebrate.includes(b.code)) ?? [];
   const visible = !!userId && items.length > 0;
   const close = () => {
-    if (userId) void progressOutbox.celebrated(userId);
+    if (!userId) return;
+    void progressOutbox.celebrated(userId);
+    void ratingStore.goodMoment(userId, 'badge_earned');
   };
 
   return (

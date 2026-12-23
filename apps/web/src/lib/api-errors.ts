@@ -1,5 +1,6 @@
 import { ApiError } from '@nutrix/api';
-import type { Dict } from '@/i18n';
+import { fmt, type Dict } from '@/i18n';
+import { env } from './env';
 
 /** Banner text for an API failure on the auth forms. */
 export function authErrorMessage(err: unknown, d: Dict): string {
@@ -18,6 +19,10 @@ export function authErrorMessage(err: unknown, d: Dict): string {
       return e.noticeChanged;
     case 'AGE_RESTRICTED':
       return e.underage;
+    // Sign-in refuses suspended accounts with 403 ACCOUNT_SUSPENDED (FORBIDDEN on older servers).
+    case 'ACCOUNT_SUSPENDED':
+    case 'FORBIDDEN':
+      return env.supportEmail ? `${e.suspended} ${fmt(e.suspendedContact, { email: env.supportEmail })}` : e.suspended;
     case 'INVALID_CODE':
       return e.codeWrong;
     case 'NETWORK_ERROR':

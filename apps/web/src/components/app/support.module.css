@@ -1,0 +1,109 @@
+.thread {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.message {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  background: var(--surface);
+  margin-left: 48px;
+}
+
+.message[data-author='staff'] {
+  background: var(--primary-soft);
+  border-color: transparent;
+  margin-left: 0;
+  margin-right: 48px;
+}
+
+.message p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.stars {
+  border: 0;
+  padding: 0;
+  margin: 0 0 18px;
+  min-width: 0;
+}
+
+.stars legend {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.starRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.star {
+  position: relative;
+}
+
+.star input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.star span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill, 999px);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.star input:checked + span {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.star input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ticketRow {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ticketRow a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .star span {
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+}

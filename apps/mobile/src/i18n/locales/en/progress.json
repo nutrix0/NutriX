@@ -294,7 +294,10 @@
       "water_reminder": "Water reminder",
       "weekly_report": "Weekly report",
       "achievements": "Badges and records",
-      "coach": "Coach messages"
+      "coach": "Coach messages",
+      "support": "Replies from support",
+      "announcements": "NutriX announcements",
+      "offers": "Offers and news"
     }
   },
   "today": {

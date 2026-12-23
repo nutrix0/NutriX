@@ -50,6 +50,43 @@ Dashboard pages (`/app/...`, `/hi/app/...`) are dynamic, `private, no-store` and
 - Billing (plan, cancel at period end, payment history and receipts; checkout and success pages)
 - Privacy centre
 - Settings
+- Help & feedback (`/app/help`: contact support, your requests, rate NutriX; `/app/help/[id]`: the thread and reply)
+
+## Help & feedback
+
+- **Contact support** (`createTicket` in `src/actions/support.ts`): subject (3–200), category, message (up to
+  5,000). Checked in `lib/support.ts` with the API's limits, then `POST /v1/support/tickets`. On success the page moves
+  to the thread with a "Sent. Request #N is open" notice; on an error the form keeps what was typed.
+- **Requests and thread**: `GET /v1/support/tickets` and `GET /v1/support/tickets/{id}`. Staff messages are tinted;
+  a resolved request shows a note, and a closed one has no reply box (the API answers 409). Replies go to
+  `POST /v1/support/tickets/{id}/messages`.
+- **Inbox links**: a staff reply creates an inbox item linking to `/support/tickets/<id>`; `webPathFor` sends it to
+  `/app/help/<id>`.
+- **Rate NutriX**: 1–5 radio stars plus an optional note (up to 2,000) to `POST /v1/feedback` with
+  `screen: 'web/help'` and `platform: 'web'`. The website never prompts for a rating; the form is always on the page.
+- 429 (too many requests) shows "wait a few minutes"; 401 goes to the session-ended page, as elsewhere.
+- **Suspended accounts**: sign-in returns 403 `FORBIDDEN`. The login form says the account is suspended and to
+  contact support, adding "write to <email> from your account's address" when `NEXT_PUBLIC_SUPPORT_EMAIL` is set.
+  A suspended person can't sign in, so in-app support isn't open to them; the email is the way in.
+- The privacy notice has no grievance officer yet (the legal draft is a placeholder), so the help page doesn't name
+  one. Add it once the legal text is final.
+
+## CMS publish webhook (`POST /api/revalidate`)
+
+When staff publish an exercise, food or recipe, the API (`HttpWebRevalidator`) posts
+`{type, keys, paths, version}` with `X-NutriX-Timestamp` (unix seconds) and
+`X-NutriX-Signature: sha256=<hex HMAC-SHA256 of "<timestamp>.<raw body>">`.
+
+- `src/app/api/revalidate/route.ts` checks the signature with `timingSafeEqual` against `WEB_REVALIDATE_SECRET`,
+  refuses timestamps more than 5 minutes off (replays), bodies over 16 KB (413) and bad signatures (401). Without
+  the secret it answers 503.
+- `lib/revalidate.ts` keeps only content paths (`/exercises`, `/foods`, `/recipes`, their detail pages, the `/hi`
+  versions and `/sitemap.xml`, at most 50) and maps English ones to the `/en` tree, because `revalidatePath` takes the
+  rewrite's destination. Everything else is dropped.
+- `revalidatePath` from a route handler marks the page stale; it regenerates on its next visit.
+- Set the same secret on both sides: the web's `WEB_REVALIDATE_SECRET` and the API's `WEB_REVALIDATE_SECRET`, with
+  the API's `WEB_REVALIDATE_URL` pointing at `https://<site>/api/revalidate`. The `/api` path is outside the proxy,
+  so the request isn't rewritten or redirected.
 
 ## Auth: a backend-for-frontend
 
@@ -186,6 +223,7 @@ It passes on `Content-Type` and `Content-Disposition`. A failure redirects back 
 | Progress photos                                   | ❌              | ✅      | App-only by design: photos stay on the phone and are never uploaded, so the website cannot show them.              |
 | Weekly reports, CSV and PDF exports               | ✅              | ✅      |                                                                                                                    |
 | Notifications inbox                               | ✅              | ✅      |                                                                                                                    |
+| Contact support, requests and replies, feedback   | ✅              | ✅      | The app also asks for a rating after a good moment; the website only offers the form.                              |
 | Reminder settings, push                           | ❌              | ✅      | Push delivery is on the phone.                                                                                     |
 | Privacy centre (consents, export, deletion)       | ✅              | ✅      |                                                                                                                    |
 | Buy Premium                                       | ✅ Razorpay     | ✅ Play | Each store's own billing: Play Billing in the Android app, Razorpay (UPI, cards) on the web. One entitlement.      |
@@ -195,7 +233,7 @@ It passes on `Content-Type` and `Content-Disposition`. A failure redirects back 
 
 ## Quality checks
 
-`npm test -w @nutrix/web` runs 57 Vitest tests:
+`npm test -w @nutrix/web` runs 93 Vitest tests:
 
 - cookies and `safeNext`;
 - refresh (single-flight, the 60 s cache, invalid tokens, outages);
@@ -206,6 +244,8 @@ It passes on `Content-Type` and `Content-Disposition`. A failure redirects back 
 - the sitemap;
 - age gate and password rules;
 - ULIDs, deep links, user agents and chart scales;
+- support form checks, ticket links and the suspended-account message;
+- the revalidate webhook (signatures, replays, path mapping, the route handler);
 - component tests for Field, BarChart, ChartTable and Meter.
 
 Typecheck runs `next typegen` and then `tsc`, and lint uses eslint-config-next. CI also runs `next build` without
@@ -234,5 +274,8 @@ downloading Devanagari fonts on English pages.
   limits and the session list see the web server's address.
 - On the web there's no food search, quick add or meal swaps, and no guided workouts or photos (see parity).
 - Mobile Lighthouse performance on the home page is around 86–90 rather than a steady 90 or more.
+- There's no web page for notification preferences, so the new `offers` opt-in (off by default) is set in the app.
+- No public support email is configured yet (`NEXT_PUBLIC_SUPPORT_EMAIL`); until it is, suspended people only see
+  "contact support".
 - `GET /v1/billing/plans` doesn't say whether Razorpay is in test mode, so the "Test mode" ribbon appears on the
   checkout page only after the subscription is created (Razorpay's own window also marks test mode).

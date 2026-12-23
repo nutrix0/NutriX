@@ -18,6 +18,8 @@
     "mobile:web": "npm run web -w @nutrix/mobile",
     "web": "npm run dev -w @nutrix/web",
     "web:build": "npm run build -w @nutrix/web",
+    "admin": "npm run dev -w @nutrix/admin",
+    "admin:build": "npm run build -w @nutrix/admin",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "api:check": "node packages/api/scripts/sync-openapi.mjs --check"

@@ -50,3 +50,9 @@ jobs:
           NUTRIX_API_URL: http://localhost:4000
           NEXT_PUBLIC_SITE_URL: https://nutrix.example
           NEXT_TELEMETRY_DISABLED: '1'
+      - name: Admin dashboard builds
+        run: npm run build -w @nutrix/admin
+        env:
+          NUTRIX_API_URL: http://localhost:4000
+          ADMIN_SITE_URL: https://admin.nutrix.example
+          NEXT_TELEMETRY_DISABLED: '1'

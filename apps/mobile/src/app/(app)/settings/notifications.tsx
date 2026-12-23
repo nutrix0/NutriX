@@ -28,6 +28,10 @@ const CATEGORIES: NotificationCategory[] = [
   'weekly_report',
   'achievements',
   'coach',
+  'support',
+  'announcements',
+  // Offers stay off unless the person turns them on here (campaigns only push to opt-ins).
+  'offers',
 ];
 
 function CategoryCard({

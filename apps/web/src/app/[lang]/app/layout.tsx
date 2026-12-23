@@ -44,6 +44,7 @@ export default async function AppLayout({ children, params }: LayoutProps<'/[lan
     { href: p('/app/billing'), label: n.billing, icon: 'card' },
     { href: p('/app/privacy'), label: n.privacy, icon: 'shield' },
     { href: p('/app/settings'), label: n.settings, icon: 'lock' },
+    { href: p('/app/help'), label: n.help, icon: 'chat' },
   ];
   const themeLabels = {
     theme: d.common.theme,

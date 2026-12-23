@@ -15,4 +15,6 @@ export const config = {
   appVersion: Constants.expoConfig?.version ?? '0.0.0',
   /** Google Sign-In needs OAuth client ids; the button is hidden until they are configured. */
   googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '',
+  /** Public support address, shown where someone can't use in-app support (e.g. a suspended account). */
+  supportEmail: (process.env.EXPO_PUBLIC_SUPPORT_EMAIL ?? '').trim(),
 } as const;

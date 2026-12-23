@@ -17,6 +17,9 @@ const ICONS: Record<Notification['category'], IconName> = {
   weekly_report: 'document-text-outline',
   achievements: 'trophy-outline',
   coach: 'chatbubble-ellipses-outline',
+  support: 'chatbubbles-outline',
+  announcements: 'megaphone-outline',
+  offers: 'pricetag-outline',
 };
 
 function when(iso: string, lang: string): string {

@@ -24,6 +24,7 @@ export function plansResponse(playAvailable = true): PlansResponse {
   return {
     currency: 'INR',
     plans: [plan('premium_monthly', playAvailable), plan('premium_yearly', playAvailable)],
+    highlightPlanId: null,
     benefits: [
       { key: 'ad_free', available: true, en: 'No ads anywhere', hi: 'कहीं कोई विज्ञापन नहीं' },
       { key: 'ai_coach', available: false, en: 'AI coach: up to 30 messages a day', hi: 'AI कोच: रोज़ 30 संदेश तक' },

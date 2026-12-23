@@ -1,0 +1,81 @@
+{
+  "title": "Help & feedback",
+  "rowHint": "Contact support, see your requests, rate NutriX",
+  "intro": "Questions, problems or ideas: write to us here. Replies come to your inbox and by email.",
+  "contact": {
+    "title": "Contact support",
+    "action": "Write to support",
+    "subject": "Subject",
+    "subjectHelper": "A few words, e.g. \"Can't log a meal\"",
+    "category": "What is it about?",
+    "message": "Message",
+    "messageHelper": "What happened, and what you expected. Please don't include health details we don't need.",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Sent. Request #{{number}} is open; we'll reply in your inbox and by email."
+  },
+  "categories": {
+    "account": "Account and sign-in",
+    "billing": "Premium and payments",
+    "workouts": "Workouts",
+    "nutrition": "Food and meal plans",
+    "bug": "Something isn't working",
+    "feature_request": "An idea or request",
+    "privacy": "Privacy and my data",
+    "other": "Something else"
+  },
+  "tickets": {
+    "title": "Your requests",
+    "none": "No requests yet.",
+    "number": "#{{number}}",
+    "updated": "Updated {{date}}",
+    "loadFailed": "Couldn't load your requests.",
+    "replied": "NutriX replied",
+    "waiting": "Waiting for NutriX"
+  },
+  "status": {
+    "open": "Open",
+    "pending_user": "Waiting for you",
+    "resolved": "Resolved",
+    "closed": "Closed"
+  },
+  "thread": {
+    "title": "Request #{{number}}",
+    "you": "You",
+    "staff": "NutriX support",
+    "reply": "Your reply",
+    "send": "Send reply",
+    "sent": "Reply sent.",
+    "closed": "This request is closed. Write a new one if you need more help.",
+    "resolved": "Marked as resolved. Reply if it isn't sorted, and we'll pick it up again."
+  },
+  "feedback": {
+    "title": "Rate NutriX",
+    "action": "Rate NutriX or send feedback",
+    "question": "How is NutriX working for you?",
+    "star": "{{count}} out of 5",
+    "message": "Anything to add? (optional)",
+    "messageHelper": "What you like, or what would make it better.",
+    "send": "Send feedback",
+    "thanks": "Thank you. Your feedback goes straight to the people building NutriX.",
+    "ratingRequired": "Choose a rating from 1 to 5."
+  },
+  "nudge": {
+    "title": "Enjoying NutriX?",
+    "body": "Nice work today. A quick rating helps us make NutriX better.",
+    "later": "Not now",
+    "rate": "Rate {{count}} out of 5"
+  },
+  "errors": {
+    "subjectShort": "Add a subject of at least 3 characters.",
+    "subjectLong": "Keep the subject under 200 characters.",
+    "categoryRequired": "Choose what it's about.",
+    "messageRequired": "Write a message.",
+    "messageLong": "Keep the message under 5,000 characters.",
+    "offline": "You're offline. What you wrote is still here; send it when you're back online.",
+    "rateLimited": "That's a lot of messages in a short time. Please wait a little and try again.",
+    "closed": "This request is closed. Write a new request instead.",
+    "notFound": "We couldn't find that request.",
+    "generic": "Couldn't send. Please try again."
+  }
+}

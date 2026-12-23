@@ -16,6 +16,7 @@ import { useStartWorkout } from '@/features/workouts/useStartWorkout';
 import { ulid } from '@/lib/ulid';
 import { formatDuration } from '@/lib/dates';
 import { useTheme } from '@/theme/ThemeProvider';
+import { ratingStore } from '@/features/support/rating';
 
 const nowIso = () => new Date().toISOString();
 
@@ -202,6 +203,8 @@ export default function SessionScreen() {
     setSaving(true);
     const minutes = Math.round(elapsedSeconds(session.startedAt) / 60);
     const clientId = await activeSession.finish(userId, title);
+    // A finished workout is a good moment to (rarely) ask for a rating, later, on Today.
+    if (clientId) void ratingStore.goodMoment(userId, 'workout_completed');
     setSaving(false);
     router.replace({
       pathname: '/workout/summary',

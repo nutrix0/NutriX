@@ -14,8 +14,17 @@ const SECTIONS: Record<string, string> = {
   today: '/app',
 };
 
+/** A support ticket link (`/support/tickets/<id>` from the API, or `nutrix://support/tickets/<id>`) → its id. */
+export function ticketIdFromLink(link: string | null | undefined): string | null {
+  if (!link) return null;
+  const m = /^(?:nutrix:\/\/|\/)support\/tickets\/([A-Za-z0-9_-]{1,64})\/?$/.exec(link);
+  return m ? m[1]! : null;
+}
+
 export function webPathFor(link: string | null | undefined): string | null {
   if (!link) return null;
+  const ticket = ticketIdFromLink(link);
+  if (ticket) return `/app/help/${ticket}`;
   const m = /^nutrix:\/\/([a-z-]+)(?:\/([^?#]*))?/i.exec(link);
   if (!m) return null;
   const section = m[1]!.toLowerCase();

@@ -29,7 +29,8 @@ export function describeAuthError(err: unknown): {
       return { key: 'noticeChanged', message: null, fields };
     case 'VALIDATION_FAILED':
       return { key: Object.keys(fields).length ? null : 'validation', message: null, fields };
-    case 'FORBIDDEN':
+    case 'ACCOUNT_SUSPENDED':
+    case 'FORBIDDEN': // older servers
       return { key: 'suspended', message: err.message, fields };
     default:
       return { key: null, message: err.message, fields };

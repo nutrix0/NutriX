@@ -140,6 +140,15 @@ export default function ProfileTab() {
         ) : null}
       </SettingsGroup>
 
+      <SettingsGroup title={t('support:title')}>
+        <SettingsRow
+          icon="chatbubbles-outline"
+          title={t('support:title')}
+          hint={t('support:rowHint')}
+          onPress={() => router.push('/help')}
+        />
+      </SettingsGroup>
+
       <SettingsGroup title={t('sections.privacy')}>
         <SettingsRow
           icon="document-text-outline"

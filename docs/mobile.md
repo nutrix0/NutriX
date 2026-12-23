@@ -106,6 +106,35 @@ Workouts are logged without a connection. See [backend docs/workouts.md](https:/
   - Tapping a push opens its screen (`nutrix://…` links map to routes in `features/progress/format.ts`).
   - Push needs an EAS project id (`eas init`, free) and FCM credentials for Android in EAS (a free Firebase
     project). Until then, registration reports "unavailable" and everything still appears in the inbox.
+  - Categories include `support` (replies to your requests), `announcements` and `offers`. Offers are off unless
+    the person turns them on; campaigns only reach people who did.
+
+## Help & feedback
+
+Profile → Help & feedback (`app/(app)/help`, `features/support`, `support` i18n namespace):
+
+- **Hub** (`/help`): "Write to support", your requests (`GET /v1/support/tickets`) with a status pill, and
+  "Rate NutriX or send feedback".
+- **Contact support** (`/help/new`): subject (3–200), category chips, message (up to 5,000), checked with the API's
+  limits before `POST /v1/support/tickets`, then straight to the thread.
+- **Thread** (`/help/[id]`): messages (staff replies tinted), a note when resolved, and a reply box unless closed.
+  The inbox item for a staff reply links to `/support/tickets/<id>`, which `routeForLink` maps to `/help/<id>`.
+- **Feedback** (`/help/feedback`): 1–5 stars (a radio group with 48 dp targets) and an optional note, sent to
+  `POST /v1/feedback` with `screen`, `appVersion` and `platform`.
+- **Offline**: requests and feedback are **not** queued. A support message is something people expect to see
+  arrive, and a delayed send could duplicate or cross a staff reply. When offline the screen says "You're offline.
+  What you wrote is still here", and the text stays in the form. Rate limits (429) and closed requests (409) get
+  their own messages.
+- **When the app asks for a rating** (`features/support/rating.ts`, `RatingNudge` on Today):
+  - only after a good moment: a finished workout (`workout/session.tsx`) or closing the badge celebration;
+  - only on Today, so never during a workout, and only within 3 days of that moment;
+  - at most once every 60 days, counted from when it was shown, dismissed or answered;
+  - "Not now" dismisses it; a star opens the feedback screen with that rating. The state is stored on the device per
+    account (`nutrix.rating.<userId>`).
+- **Suspended accounts**: sign-in returns 403 `FORBIDDEN`. The message says the account is suspended and to contact
+  support, adding the address when `EXPO_PUBLIC_SUPPORT_EMAIL` is set. A refresh for a suspended account fails with
+  401, so an open app signs out to the login screen, which shows the same message on the next attempt.
+- The grievance officer isn't named in the app yet: the privacy notice still has a placeholder for it.
 
 ## Design system
 
@@ -343,5 +372,6 @@ Install the APK on a phone or emulator, then run `npx expo start --dev-client`. 
 - **Unit tests**: `npm test` runs Jest (jest-expo) for pure logic (form mapping and validation,
   session reducer, sync outbox, text scaling, announcements, deletion helpers, file sharing) and for components
   with React Native Testing Library (onboarding steps, charts, the delete-account flow and grace banner, session
-  restore, the paywall, Play purchase flow, entitlement cache and ad placement rules). Reanimated is replaced by a small mock in `jest.setup.js` in which animations finish at once.
+  restore, the paywall, Play purchase flow, entitlement cache and ad placement rules, help and feedback screens,
+  the rating prompt rules and support links). Reanimated is replaced by a small mock in `jest.setup.js` in which animations finish at once.
 - **CI also checks** formatting, types and lint, and runs a web export to catch bundling errors.
