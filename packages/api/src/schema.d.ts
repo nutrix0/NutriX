@@ -4931,6 +4931,1268 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/progress/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Offline upload of body metrics, sleep and steps (Idempotency-Key required)
+         * @description Body metrics and sleep upsert by clientId (ULID), steps by (localDate, source); the later clientUpdatedAt wins; `deleted: true` is a tombstone. A new latest weigh-in updates the profile weight, which recomputes targets. Badges are evaluated after the sync.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description 8–100 chars [A-Za-z0-9_-], one per upload attempt */
+                    "Idempotency-Key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ProgressSyncRequest"];
+                };
+            };
+            responses: {
+                /** @description Per-entry results */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProgressSyncResult"];
+                    };
+                };
+                /** @description VALIDATION_FAILED or IDEMPOTENCY_KEY_REQUIRED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description IDEMPOTENCY_IN_PROGRESS */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description IDEMPOTENCY_KEY_REUSED */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/body-metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Body measurements in a date range (default: last 90 days) */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Default: 90 days ago */
+                    from?: string;
+                    /** @description Default: today in your time zone; at most 400 days */
+                    to?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Body measurements in a date range (default: last 90 days) */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BodyMetricList"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/sleep": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sleep logs in a date range (default: last 90 days) */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Default: 90 days ago */
+                    from?: string;
+                    /** @description Default: today in your time zone; at most 400 days */
+                    to?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Sleep logs in a date range (default: last 90 days) */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SleepList"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/steps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Steps per day (Health Connect wins over manual) */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Default: 90 days ago */
+                    from?: string;
+                    /** @description Default: today in your time zone; at most 400 days */
+                    to?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Steps per day (Health Connect wins over manual) */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StepList"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/body-metrics/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a measurement (kept as a tombstone for offline devices) */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/sleep/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a sleep log (kept as a tombstone for offline devices) */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/streaks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Workout, logging and water streaks (your time zone) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Workout, logging and water streaks (your time zone) */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Streaks"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/badges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** All badges with progress; earned ones have earnedAt */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description All badges with progress; earned ones have earnedAt */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Badges"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Week (Mon–Sun) or month summary: weight trend, intake vs targets, adherence, volume, PRs, streaks, badges, insights */
+        get: {
+            parameters: {
+                query?: {
+                    range?: "week" | "month";
+                    /** @description Any day in the week/month; default today */
+                    date?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Week (Mon–Sun) or month summary: weight trend, intake vs targets, adherence, volume, PRs, streaks, badges, insights */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProgressSummary"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/export.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daily CSV export (at most 400 days; 10 exports an hour) */
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description CSV, one row per day */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/csv": string;
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/report.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Printable week or month report in your language (en/hi) */
+        get: {
+            parameters: {
+                query?: {
+                    range?: "week" | "month";
+                    /** @description Any day in the week/month; default today */
+                    date?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description PDF */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/pdf": string;
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/weekly-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Weekly reports, newest first (made every Monday 06:00 local) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Weekly reports, newest first (made every Monday 06:00 local) */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WeeklyReportList"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/weekly-reports/{weekStart}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One weekly report (stored numbers, text in your language) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    weekStart: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Weekly report */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WeeklyReport"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/push-tokens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register this device for push (Expo push token) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PushTokenRequest"];
+                };
+            };
+            responses: {
+                /** @description Registered */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            token: string;
+                            platform: string;
+                            /** Format: date-time */
+                            registeredAt: string;
+                        };
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        /** Unregister a device (on sign-out) */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PushTokenDeleteRequest"];
+                };
+            };
+            responses: {
+                /** @description Unregistered */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Per-category opt-in, push, reminder times and quiet hours */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Per-category opt-in, push, reminder times and quiet hours */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["NotificationPreferences"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change notification preferences (partial) */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["NotificationPreferencesPatch"];
+                };
+            };
+            responses: {
+                /** @description Preferences */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["NotificationPreferences"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inbox, newest first (cursor pagination) */
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    limit?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Inbox, newest first (cursor pagination) */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["NotificationInbox"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/unread-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Unread notifications */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Unread notifications */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UnreadCount"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark every notification read */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Marked */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            marked: number;
+                            unreadCount: number;
+                        };
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark one notification read */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Unread count after */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UnreadCount"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/dashboard/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Home screen: today's workout, nutrition, water, steps, sleep, streaks, unread count, coach proposals, latest weekly report */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Home screen: today's workout, nutrition, water, steps, sleep, streaks, unread count, coach proposals, latest weekly report */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DashboardToday"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ai/status": {
         parameters: {
             query?: never;
@@ -8256,6 +9518,734 @@ export interface components {
                 uncertaintyPct: number;
                 waterMl: number;
             }[];
+        };
+        ProgressSyncResult: {
+            bodyResults: {
+                clientId: string;
+                /** @enum {string} */
+                status: "created" | "updated" | "unchanged" | "stale" | "rejected";
+                id: string | null;
+                /** @description The stored entry; null when rejected */
+                entry: {
+                    id: string;
+                    clientId: string;
+                    /** Format: date-time */
+                    measuredAt: string;
+                    localDate: string;
+                    weightKg: number | null;
+                    waistCm: number | null;
+                    chestCm: number | null;
+                    armCm: number | null;
+                    hipCm: number | null;
+                    thighCm: number | null;
+                    neckCm: number | null;
+                    bodyFatPct: number | null;
+                    note: string | null;
+                    /** @enum {string} */
+                    source: "manual" | "health_connect";
+                    deleted: boolean;
+                    /** Format: date-time */
+                    updatedAt: string;
+                } | null;
+                errors: {
+                    path: string;
+                    message: string;
+                }[];
+            }[];
+            sleepResults: {
+                clientId: string;
+                /** @enum {string} */
+                status: "created" | "updated" | "unchanged" | "stale" | "rejected";
+                id: string | null;
+                /** @description The stored entry; null when rejected */
+                entry: {
+                    id: string;
+                    clientId: string;
+                    localDate: string;
+                    hours: number;
+                    quality: number | null;
+                    /** Format: date-time */
+                    bedAt: string | null;
+                    /** Format: date-time */
+                    wakeAt: string | null;
+                    /** @enum {string} */
+                    source: "manual" | "health_connect";
+                    deleted: boolean;
+                    /** Format: date-time */
+                    updatedAt: string;
+                } | null;
+                errors: {
+                    path: string;
+                    message: string;
+                }[];
+            }[];
+            stepResults: {
+                /** @description localDate:source */
+                key: string;
+                /** @enum {string} */
+                status: "created" | "updated" | "unchanged" | "stale" | "rejected";
+                errors: {
+                    path: string;
+                    message: string;
+                }[];
+            }[];
+            /** @description Profile weight after the sync when a weigh-in changed (targets recompute) */
+            profileWeightKg: number | null;
+            /** @description Badge codes earned by this sync */
+            newBadges: string[];
+        };
+        /**
+         * @example {
+         *       "bodyMetrics": [
+         *         {
+         *           "clientId": "01JFZ3W8T6Q2V9X4K7M1N5P8RD",
+         *           "measuredAt": "2026-12-24T01:30:00.000Z",
+         *           "localDate": "2026-12-24",
+         *           "weightKg": 68.4,
+         *           "waistCm": 82,
+         *           "source": "manual",
+         *           "clientUpdatedAt": "2026-12-24T01:30:00.000Z"
+         *         }
+         *       ],
+         *       "sleep": [
+         *         {
+         *           "clientId": "01JFZ3W8T6Q2V9X4K7M1N5P8RE",
+         *           "hours": 7.2,
+         *           "quality": 4,
+         *           "bedAt": "2026-12-23T17:15:00.000Z",
+         *           "wakeAt": "2026-12-24T00:45:00.000Z",
+         *           "source": "manual",
+         *           "clientUpdatedAt": "2026-12-24T01:00:00.000Z"
+         *         }
+         *       ],
+         *       "steps": [
+         *         {
+         *           "localDate": "2026-12-23",
+         *           "source": "health_connect",
+         *           "count": 8412,
+         *           "clientUpdatedAt": "2026-12-24T01:00:00.000Z"
+         *         }
+         *       ]
+         *     }
+         */
+        ProgressSyncRequest: {
+            /** @default [] */
+            bodyMetrics: {
+                clientId: string;
+                /** Format: date-time */
+                measuredAt: string | null;
+                localDate?: string;
+                /** @description 30–300 */
+                weightKg?: number;
+                /** @description 40–200 */
+                waistCm?: number;
+                /** @description 50–200 */
+                chestCm?: number;
+                /** @description 15–70 */
+                armCm?: number;
+                /** @description 50–200 */
+                hipCm?: number;
+                /** @description 25–120 */
+                thighCm?: number;
+                /** @description 20–70 */
+                neckCm?: number;
+                /** @description 3–70 */
+                bodyFatPct?: number;
+                /** @description At most 280 characters are accepted */
+                note?: string;
+                /**
+                 * @default manual
+                 * @enum {string}
+                 */
+                source: "manual" | "health_connect";
+                deleted?: boolean;
+                /** Format: date-time */
+                clientUpdatedAt: string | null;
+            }[];
+            /** @default [] */
+            sleep: {
+                clientId: string;
+                /** @description The date you woke up; required without wakeAt */
+                localDate?: string;
+                /** @description 0.5–16 hours asleep */
+                hours: number;
+                /** @description 1 (poor) – 5 (great) */
+                quality?: number;
+                /** Format: date-time */
+                bedAt?: string | null;
+                /** Format: date-time */
+                wakeAt?: string | null;
+                /**
+                 * @default manual
+                 * @enum {string}
+                 */
+                source: "manual" | "health_connect";
+                deleted?: boolean;
+                /** Format: date-time */
+                clientUpdatedAt: string | null;
+            }[];
+            /** @default [] */
+            steps: {
+                localDate: string;
+                /**
+                 * @default manual
+                 * @enum {string}
+                 */
+                source: "manual" | "health_connect";
+                /** @description 0–100000 */
+                count: number;
+                deleted?: boolean;
+                /** Format: date-time */
+                clientUpdatedAt: string | null;
+            }[];
+        };
+        BodyMetricList: {
+            from: string;
+            to: string;
+            items: components["schemas"]["BodyMetric"][];
+            /** @description Latest weigh-in overall */
+            latestWeight: {
+                id: string;
+                clientId: string;
+                /** Format: date-time */
+                measuredAt: string;
+                localDate: string;
+                weightKg: number | null;
+                waistCm: number | null;
+                chestCm: number | null;
+                armCm: number | null;
+                hipCm: number | null;
+                thighCm: number | null;
+                neckCm: number | null;
+                bodyFatPct: number | null;
+                note: string | null;
+                /** @enum {string} */
+                source: "manual" | "health_connect";
+                deleted: boolean;
+                /** Format: date-time */
+                updatedAt: string;
+            } | null;
+        };
+        BodyMetric: {
+            id: string;
+            clientId: string;
+            /** Format: date-time */
+            measuredAt: string;
+            localDate: string;
+            weightKg: number | null;
+            waistCm: number | null;
+            chestCm: number | null;
+            armCm: number | null;
+            hipCm: number | null;
+            thighCm: number | null;
+            neckCm: number | null;
+            bodyFatPct: number | null;
+            note: string | null;
+            /** @enum {string} */
+            source: "manual" | "health_connect";
+            deleted: boolean;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        SleepList: {
+            from: string;
+            to: string;
+            items: components["schemas"]["SleepLog"][];
+        };
+        SleepLog: {
+            id: string;
+            clientId: string;
+            localDate: string;
+            hours: number;
+            quality: number | null;
+            /** Format: date-time */
+            bedAt: string | null;
+            /** Format: date-time */
+            wakeAt: string | null;
+            /** @enum {string} */
+            source: "manual" | "health_connect";
+            deleted: boolean;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        StepList: {
+            from: string;
+            to: string;
+            days: {
+                localDate: string;
+                count: number;
+                /**
+                 * @description health_connect wins over manual for the same day
+                 * @enum {string}
+                 */
+                source: "manual" | "health_connect";
+            }[];
+        };
+        Streaks: {
+            workout: {
+                current: number;
+                longest: number;
+                lastLocalDate: string | null;
+                /** @description One missed scheduled day per week is forgiven */
+                freezesUsedThisWeek: number;
+            };
+            logging: {
+                current: number;
+                longest: number;
+                lastLocalDate: string | null;
+            };
+            /** @description Null when the water target is hidden */
+            water: {
+                current: number;
+                longest: number;
+                lastLocalDate: string | null;
+            } | null;
+        };
+        Badges: {
+            earnedCount: number;
+            total: number;
+            items: {
+                code: string;
+                category: string;
+                icon: string;
+                title: string;
+                description: string;
+                metric: string;
+                threshold: number;
+                current: number;
+                /** @description 0–1 */
+                progress: number;
+                earned: boolean;
+                /** Format: date-time */
+                earnedAt: string | null;
+            }[];
+        };
+        ProgressSummary: {
+            /** @enum {string} */
+            range: "week" | "month";
+            from: string;
+            to: string;
+            elapsedTo: string;
+            elapsedDays: number;
+            timezone: string;
+            engineVersion: string;
+            display: {
+                showCalorieNumbers: boolean;
+                showWaterTarget: boolean;
+            };
+            weight: {
+                windowFrom: string;
+                points: {
+                    localDate: string;
+                    weightKg: number;
+                    emaKg: number;
+                    bandLowKg: number | null;
+                    bandHighKg: number | null;
+                }[];
+                latestKg: number | null;
+                emaKg: number | null;
+                rateKgPerWeek: number | null;
+                ci95KgPerWeek: {
+                    min: number;
+                    max: number;
+                } | null;
+                n: number;
+                spanDays: number;
+                /** @enum {string} */
+                statement: "insufficient_data" | "stable" | "losing" | "gaining" | "no_clear_change";
+                /** @enum {string|null} */
+                confidence: "low" | "normal" | null;
+                /** @enum {string} */
+                pace: "on_track" | "slower_than_planned" | "faster_than_planned" | "unknown";
+                plannedKgPerWeek: number | null;
+                goal: string | null;
+                message: string;
+            };
+            /** @description Null before onboarding is complete; calorie fields are null when hidden */
+            intake: {
+                targets: {
+                    kcal: number | null;
+                    kcalRange: {
+                        min: number;
+                        max: number;
+                    } | null;
+                    proteinG: number;
+                };
+                days: {
+                    localDate: string;
+                    logged: boolean;
+                    kcal: number | null;
+                    kcalPct: number | null;
+                    inRange: boolean | null;
+                    proteinG: number | null;
+                    proteinPct: number | null;
+                    proteinMet: boolean | null;
+                }[];
+                loggedDays: number;
+                avgKcal: number | null;
+                avgProteinG: number | null;
+                daysInRange: number | null;
+                daysAboveRange: number | null;
+                daysBelowRange: number | null;
+                daysProteinMet: number;
+            } | null;
+            water: {
+                targetMl: number | null;
+                days: {
+                    localDate: string;
+                    ml: number;
+                    met: boolean | null;
+                }[];
+                daysLogged: number;
+                daysMet: number | null;
+                avgMl: number | null;
+            };
+            workouts: {
+                adherence: {
+                    scheduled: number;
+                    done: number;
+                    extra: number;
+                    pct: number | null;
+                };
+                sessions: number;
+                setCount: number;
+                volumeKg: number;
+                durationMin: number;
+                setsPerMuscle: {
+                    [key: string]: number;
+                };
+                hardSetsPerMuscleTarget: {
+                    min: number;
+                    max: number;
+                } | null;
+                e1rm: {
+                    exerciseId: string;
+                    name: string | null;
+                    points: {
+                        localDate: string;
+                        e1rmKg: number;
+                    }[];
+                    firstKg: number;
+                    bestKg: number;
+                    lastKg: number;
+                    changeKg: number | null;
+                    changePct: number | null;
+                }[];
+            };
+            personalRecords: {
+                exerciseId: string;
+                name: string | null;
+                type: string;
+                value: number;
+                unit: string;
+                localDate: string;
+            }[];
+            sleep: {
+                nights: number;
+                avgHours: number | null;
+                avgQuality: number | null;
+            };
+            steps: {
+                days: {
+                    localDate: string;
+                    count: number;
+                    /**
+                     * @description health_connect wins over manual for the same day
+                     * @enum {string}
+                     */
+                    source: "manual" | "health_connect";
+                }[];
+                daysLogged: number;
+                avgSteps: number | null;
+                totalSteps: number;
+            };
+            streaks: components["schemas"]["Streaks"];
+            badges: {
+                code: string;
+                /** Format: date-time */
+                earnedAt: string;
+                title: string;
+                icon: string;
+            }[];
+            heatmap: {
+                localDate: string;
+                workout: boolean;
+                logged: boolean;
+                water: boolean;
+                /** @description 0–3 */
+                level: number;
+            }[];
+            insights: {
+                /** @enum {string} */
+                code: "weight_trend_on_track" | "weight_trend_slower" | "weight_trend_faster" | "weight_trend_stable" | "weight_need_more_weigh_ins" | "protein_below_target_most_days" | "protein_target_met_most_days" | "calories_above_range_most_days" | "calories_below_range_most_days" | "calories_in_range_most_days" | "logging_gaps" | "workouts_all_done" | "workouts_mostly_done" | "workouts_missed_many" | "water_target_met_most_days" | "water_below_target_most_days" | "sleep_short" | "new_personal_records";
+                /** @enum {string} */
+                tone: "positive" | "neutral" | "attention";
+                params: {
+                    [key: string]: number;
+                };
+                message: string;
+            }[];
+        };
+        WeeklyReportList: {
+            items: {
+                weekStart: string;
+                weekEnd: string;
+                /** Format: date-time */
+                generatedAt: string;
+                headline: {
+                    /** @enum {string} */
+                    code: "weight_trend_on_track" | "weight_trend_slower" | "weight_trend_faster" | "weight_trend_stable" | "weight_need_more_weigh_ins" | "protein_below_target_most_days" | "protein_target_met_most_days" | "calories_above_range_most_days" | "calories_below_range_most_days" | "calories_in_range_most_days" | "logging_gaps" | "workouts_all_done" | "workouts_mostly_done" | "workouts_missed_many" | "water_target_met_most_days" | "water_below_target_most_days" | "sleep_short" | "new_personal_records";
+                    /** @enum {string} */
+                    tone: "positive" | "neutral" | "attention";
+                    params: {
+                        [key: string]: number;
+                    };
+                    message: string;
+                } | null;
+            }[];
+        };
+        WeeklyReport: {
+            weekStart: string;
+            weekEnd: string;
+            /** Format: date-time */
+            generatedAt: string;
+            headline: {
+                /** @enum {string} */
+                code: "weight_trend_on_track" | "weight_trend_slower" | "weight_trend_faster" | "weight_trend_stable" | "weight_need_more_weigh_ins" | "protein_below_target_most_days" | "protein_target_met_most_days" | "calories_above_range_most_days" | "calories_below_range_most_days" | "calories_in_range_most_days" | "logging_gaps" | "workouts_all_done" | "workouts_mostly_done" | "workouts_missed_many" | "water_target_met_most_days" | "water_below_target_most_days" | "sleep_short" | "new_personal_records";
+                /** @enum {string} */
+                tone: "positive" | "neutral" | "attention";
+                params: {
+                    [key: string]: number;
+                };
+                message: string;
+            } | null;
+            summary: components["schemas"]["ProgressSummary"];
+        };
+        /**
+         * @example {
+         *       "token": "ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]",
+         *       "platform": "android"
+         *     }
+         */
+        PushTokenRequest: {
+            /** @description Expo push token: ExponentPushToken[…] */
+            token: string;
+            /** @enum {string} */
+            platform: "android" | "ios";
+        };
+        /**
+         * @example {
+         *       "token": "ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]"
+         *     }
+         */
+        PushTokenDeleteRequest: {
+            token: string;
+        };
+        NotificationPreferences: {
+            categories: {
+                workout_reminder: {
+                    /** @description Show in the inbox (reminders: send at all) */
+                    enabled: boolean;
+                    /** @description Also send a push to your devices */
+                    push: boolean;
+                    /** @description Local HH:MM for reminders; null for event categories */
+                    time: string | null;
+                };
+                meal_logging_reminder: {
+                    /** @description Show in the inbox (reminders: send at all) */
+                    enabled: boolean;
+                    /** @description Also send a push to your devices */
+                    push: boolean;
+                    /** @description Local HH:MM for reminders; null for event categories */
+                    time: string | null;
+                };
+                water_reminder: {
+                    /** @description Show in the inbox (reminders: send at all) */
+                    enabled: boolean;
+                    /** @description Also send a push to your devices */
+                    push: boolean;
+                    /** @description Local HH:MM for reminders; null for event categories */
+                    time: string | null;
+                };
+                weekly_report: {
+                    /** @description Show in the inbox (reminders: send at all) */
+                    enabled: boolean;
+                    /** @description Also send a push to your devices */
+                    push: boolean;
+                    /** @description Local HH:MM for reminders; null for event categories */
+                    time: string | null;
+                };
+                achievements: {
+                    /** @description Show in the inbox (reminders: send at all) */
+                    enabled: boolean;
+                    /** @description Also send a push to your devices */
+                    push: boolean;
+                    /** @description Local HH:MM for reminders; null for event categories */
+                    time: string | null;
+                };
+                coach: {
+                    /** @description Show in the inbox (reminders: send at all) */
+                    enabled: boolean;
+                    /** @description Also send a push to your devices */
+                    push: boolean;
+                    /** @description Local HH:MM for reminders; null for event categories */
+                    time: string | null;
+                };
+            };
+            quietHours: {
+                start: string;
+                end: string;
+            };
+        };
+        /**
+         * @example {
+         *       "categories": {
+         *         "workout_reminder": {
+         *           "enabled": true,
+         *           "push": true,
+         *           "time": "07:30"
+         *         }
+         *       },
+         *       "quietHours": {
+         *         "start": "22:30",
+         *         "end": "06:30"
+         *       }
+         *     }
+         */
+        NotificationPreferencesPatch: {
+            categories?: {
+                workout_reminder?: {
+                    enabled?: boolean;
+                    push?: boolean;
+                    time?: string;
+                };
+                meal_logging_reminder?: {
+                    enabled?: boolean;
+                    push?: boolean;
+                    time?: string;
+                };
+                water_reminder?: {
+                    enabled?: boolean;
+                    push?: boolean;
+                    time?: string;
+                };
+                weekly_report?: {
+                    enabled?: boolean;
+                    push?: boolean;
+                    time?: string;
+                };
+                achievements?: {
+                    enabled?: boolean;
+                    push?: boolean;
+                    time?: string;
+                };
+                coach?: {
+                    enabled?: boolean;
+                    push?: boolean;
+                    time?: string;
+                };
+            };
+            quietHours?: {
+                start: string;
+                end: string;
+            };
+        };
+        NotificationInbox: {
+            items: components["schemas"]["Notification"][];
+            unreadCount: number;
+            nextCursor: string | null;
+        };
+        Notification: {
+            id: string;
+            /** @enum {string} */
+            category: "workout_reminder" | "meal_logging_reminder" | "water_reminder" | "weekly_report" | "achievements" | "coach";
+            code: string;
+            title: string;
+            body: string;
+            link: string | null;
+            read: boolean;
+            /** Format: date-time */
+            readAt: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        UnreadCount: {
+            unreadCount: number;
+        };
+        DashboardToday: {
+            date: string;
+            timezone: string;
+            /** @description Null without an active plan */
+            workout: {
+                scheduled: boolean;
+                title: string | null;
+                estimatedMinutes: number | null;
+                exerciseCount: number;
+                completed: boolean;
+                inProgress: boolean;
+                planId: string;
+                nextWorkout: {
+                    date: string;
+                    dayIndex: number;
+                    title: string;
+                } | null;
+            } | null;
+            /** @description Null before onboarding; calorie numbers are null when hidden */
+            nutrition: {
+                display: {
+                    showCalorieNumbers: boolean;
+                    showWaterTarget: boolean;
+                };
+                totals: {
+                    [key: string]: number | null;
+                };
+                kcalRange: {
+                    min: number;
+                    max: number;
+                } | null;
+                progress: {
+                    [key: string]: unknown;
+                };
+                entries: number;
+                plannedMeals: number;
+                plannedMealsLogged: number;
+            } | null;
+            water: {
+                ml: number;
+                targetMl: number | null;
+            } | null;
+            steps: {
+                count: number;
+                /**
+                 * @description health_connect wins over manual for the same day
+                 * @enum {string}
+                 */
+                source: "manual" | "health_connect";
+            } | null;
+            sleep: {
+                hours: number;
+                quality: number | null;
+            } | null;
+            streaks: components["schemas"]["Streaks"];
+            unreadNotifications: number;
+            /** @description Null when AI is off */
+            pendingCoachProposals: number | null;
+            weeklyReport: {
+                weekStart: string;
+                weekEnd: string;
+                /** Format: date-time */
+                generatedAt: string;
+                headline: {
+                    /** @enum {string} */
+                    code: "weight_trend_on_track" | "weight_trend_slower" | "weight_trend_faster" | "weight_trend_stable" | "weight_need_more_weigh_ins" | "protein_below_target_most_days" | "protein_target_met_most_days" | "calories_above_range_most_days" | "calories_below_range_most_days" | "calories_in_range_most_days" | "logging_gaps" | "workouts_all_done" | "workouts_mostly_done" | "workouts_missed_many" | "water_target_met_most_days" | "water_below_target_most_days" | "sleep_short" | "new_personal_records";
+                    /** @enum {string} */
+                    tone: "positive" | "neutral" | "attention";
+                    params: {
+                        [key: string]: number;
+                    };
+                    message: string;
+                } | null;
+            } | null;
         };
         /**
          * @example {

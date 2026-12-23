@@ -26,7 +26,9 @@
     "healthDisclaimer": "Health disclaimer",
     "sessions": "Signed-in devices",
     "password": "Change password",
-    "verifyEmail": "Verify email"
+    "verifyEmail": "Verify email",
+    "notifications": "Notifications",
+    "notificationsHint": "Reminders, weekly report, phone alerts"
   },
   "steps": {
     "basics": "Basics",
@@ -70,8 +72,14 @@
     "readNotice": "Read the Privacy Notice",
     "comingSoon": "This feature isn't live yet; your choice is saved for when it launches.",
     "purposes": {
-      "terms": { "title": "Terms of Service", "body": "The agreement for using NutriX." },
-      "privacy_notice": { "title": "Privacy Notice", "body": "How NutriX collects and uses your data." },
+      "terms": {
+        "title": "Terms of Service",
+        "body": "The agreement for using NutriX."
+      },
+      "privacy_notice": {
+        "title": "Privacy Notice",
+        "body": "How NutriX collects and uses your data."
+      },
       "health_data_processing": {
         "title": "Health information",
         "body": "Use your health answers (conditions, injuries, pregnancy, medication category) to keep workouts and diets safe for you."
@@ -88,12 +96,18 @@
         "title": "Offers by notification",
         "body": "Occasional offers and news as push notifications."
       },
-      "marketing_email": { "title": "Offers by email", "body": "Occasional offers and news by email." },
+      "marketing_email": {
+        "title": "Offers by email",
+        "body": "Occasional offers and news by email."
+      },
       "personalized_ads": {
         "title": "Personalised ads",
         "body": "Show free-plan ads based on your interests instead of general ads."
       },
-      "analytics": { "title": "Usage analytics", "body": "Share how you use the app so we can improve it." }
+      "analytics": {
+        "title": "Usage analytics",
+        "body": "Share how you use the app so we can improve it."
+      }
     }
   },
   "sessions": {
@@ -106,7 +120,12 @@
     "signOutAll": "Sign out everywhere",
     "signOutAllHint": "Signs out every device, including this one.",
     "confirmAll": "Sign out of every device, including this one?",
-    "platforms": { "android": "Android", "ios": "iPhone", "web": "Web browser", "unknown": "Unknown device" }
+    "platforms": {
+      "android": "Android",
+      "ios": "iPhone",
+      "web": "Web browser",
+      "unknown": "Unknown device"
+    }
   },
   "password": {
     "title": "Change password",

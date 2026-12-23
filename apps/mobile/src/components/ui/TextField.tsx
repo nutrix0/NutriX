@@ -100,7 +100,7 @@ const WEB_NO_OUTLINE = Platform.OS === 'web' ? ({ outlineStyle: 'none' } as obje
 const styles = StyleSheet.create({
   wrap: { gap: 6 },
   box: { flexDirection: 'row', alignItems: 'center', minHeight: TOUCH_TARGET + 4 },
-  input: { flex: 1, paddingHorizontal: 14, paddingVertical: 10 },
+  input: { flex: 1, minWidth: 0, paddingHorizontal: 14, paddingVertical: 10 },
   suffix: { paddingRight: 14 },
   reveal: { paddingHorizontal: 14, paddingVertical: 10 },
 });

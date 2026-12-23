@@ -3,11 +3,14 @@ import { router } from 'expo-router';
 import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { errorMessage } from '@/api/query';
+import { errorMessage, queryClient } from '@/api/query';
 import { useAuth } from '@/auth/AuthProvider';
 import { Button, Card, Divider, ErrorState, Loading, Notice, ProgressBar, Screen, Text } from '@/components/ui';
 import { CoachCard } from '@/features/coach/components/CoachCard';
 import { TodayNutritionCard } from '@/features/nutrition/components/TodayNutritionCard';
+import { NotificationBell } from '@/features/progress/components/NotificationBell';
+import { TodayProgress, TodayStreaks } from '@/features/progress/components/TodayProgress';
+import { progressKeys } from '@/features/progress/keys';
 import { TargetsCard } from '@/features/targets/TargetsCard';
 import { activeSession, useActiveSession } from '@/features/workouts/activeSession';
 import { SyncBanner } from '@/features/workouts/components/SyncBanner';
@@ -171,16 +174,24 @@ export default function TodayScreen() {
     void today.refetch();
     void calendar.refetch();
     void sync.syncNow();
+    void queryClient.invalidateQueries({ queryKey: progressKeys.dashboard });
+    void queryClient.invalidateQueries({ queryKey: ['notifications'] });
   };
 
   return (
     <Screen refreshing={refreshing} onRefresh={onRefresh}>
       <View style={{ gap: spacing.sm, paddingTop: spacing.sm, paddingBottom: spacing.xs }}>
-        <Text variant="overline" color="accent">
-          {dateLine}
-        </Text>
-        <Text variant="display">{name ? t('greeting.named', { greeting, name }) : greeting}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}>
+          <View style={{ flex: 1, gap: spacing.sm }}>
+            <Text variant="overline" color="accent">
+              {dateLine}
+            </Text>
+            <Text variant="display">{name ? t('greeting.named', { greeting, name }) : greeting}</Text>
+          </View>
+          <NotificationBell />
+        </View>
         <Divider accent />
+        <TodayStreaks />
       </View>
       <SyncBanner showFailures={false} />
       {today.isPending ? (
@@ -200,6 +211,7 @@ export default function TodayScreen() {
       )}
       <TargetsCard />
       <TodayNutritionCard />
+      <TodayProgress />
       <CoachCard />
       {calendar.data ? (
         <View style={{ gap: spacing.md }}>

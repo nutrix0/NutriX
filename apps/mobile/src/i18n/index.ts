@@ -11,6 +11,7 @@ import enHome from './locales/en/home.json';
 import enNutrition from './locales/en/nutrition.json';
 import enOnboarding from './locales/en/onboarding.json';
 import enProfile from './locales/en/profile.json';
+import enProgress from './locales/en/progress.json';
 import enTargets from './locales/en/targets.json';
 import enWorkouts from './locales/en/workouts.json';
 import hiAuth from './locales/hi/auth.json';
@@ -21,6 +22,7 @@ import hiHome from './locales/hi/home.json';
 import hiNutrition from './locales/hi/nutrition.json';
 import hiOnboarding from './locales/hi/onboarding.json';
 import hiProfile from './locales/hi/profile.json';
+import hiProgress from './locales/hi/progress.json';
 import hiTargets from './locales/hi/targets.json';
 import hiWorkouts from './locales/hi/workouts.json';
 
@@ -36,6 +38,7 @@ export const NAMESPACES = [
   'nutrition',
   'coach',
   'profile',
+  'progress',
 ] as const;
 const KEY = 'nutrix.language';
 
@@ -51,6 +54,7 @@ export const resources = {
     nutrition: enNutrition,
     coach: enCoach,
     profile: enProfile,
+    progress: enProgress,
   },
   hi: {
     common: hiCommon,
@@ -63,6 +67,7 @@ export const resources = {
     nutrition: hiNutrition,
     coach: hiCoach,
     profile: hiProfile,
+    progress: hiProgress,
   },
 } as const;
 

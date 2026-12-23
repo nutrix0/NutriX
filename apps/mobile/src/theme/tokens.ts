@@ -68,13 +68,38 @@ export type ColorName = keyof (typeof palette)['light'];
 export type Colors = Record<ColorName, string>;
 
 /**
- * Two-colour chart pair validated for colour-blind readers (blue/orange), as on restu: brass and
- * forest alone are too close for deuteranopes.
+ * Chart colours. The blue/orange pair is validated for colour-blind readers (lightness band, chroma, CVD and
+ * normal-vision separation, ≥3:1 on the chart surface; dark steps chosen separately, not flipped): brass and forest
+ * alone are too close for deuteranopes. `heat` is a one-hue sequential ramp (level 0–3) for the activity heatmap.
+ * Text on charts always uses text tokens, never these.
  */
 export const chart = {
-  light: { series1: '#2F6DB5', series2: '#C8641E', grid: '#E3DACA', target: '#1F4A37' },
-  dark: { series1: '#7FB2EE', series2: '#F0A060', grid: '#2E3832', target: '#8FC3A5' },
+  light: {
+    series1: '#2F6DB5',
+    series2: '#C8641E',
+    grid: '#E3DACA',
+    reference: '#5B574E',
+    heat: ['#EEE6D6', '#BCD3EE', '#7EA9DB', '#2F6DB5'],
+    /** Day numbers on each heat step. */
+    heatInk: ['#1B1E1B', '#1B1E1B', '#1B1E1B', '#FFFFFF'],
+  },
+  dark: {
+    series1: '#5E9AE0',
+    series2: '#DB8340',
+    grid: '#2E3832',
+    reference: '#ABA597',
+    heat: ['#1E2721', '#22405F', '#335F96', '#5E9AE0'],
+    heatInk: ['#EEE7D9', '#EEE7D9', '#EEE7D9', '#0E1310'],
+  },
 } as const;
+export type ChartColors = {
+  series1: string;
+  series2: string;
+  grid: string;
+  reference: string;
+  heat: readonly [string, string, string, string];
+  heatInk: readonly [string, string, string, string];
+};
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 export const radius = { sm: 6, md: 10, lg: 14, pill: 999 } as const;

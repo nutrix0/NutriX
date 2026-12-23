@@ -1,5 +1,8 @@
 import { Stack } from 'expo-router';
 import { useNutritionSyncAgent } from '@/features/nutrition/sync';
+import { BadgeCelebration } from '@/features/progress/components/BadgeCelebration';
+import { useProgressSyncAgent } from '@/features/progress/sync';
+import { usePushTaps } from '@/features/progress/usePushTaps';
 import { useWorkoutSyncAgent } from '@/features/workouts/sync';
 import { useHeaderOptions } from '@/theme/navigation';
 
@@ -10,9 +13,16 @@ export default function AppLayout() {
   useWorkoutSyncAgent();
   // Same for food and water entries.
   useNutritionSyncAgent();
+  // And weigh-ins, sleep and steps; badges earned by those uploads are celebrated once.
+  useProgressSyncAgent();
+  // Tapping a push notification opens its screen.
+  usePushTaps();
   return (
-    <Stack screenOptions={header}>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-    </Stack>
+    <>
+      <Stack screenOptions={header}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      </Stack>
+      <BadgeCelebration />
+    </>
   );
 }

@@ -1,4 +1,4 @@
-import { palette } from '../tokens';
+import { chart, palette } from '../tokens';
 
 function luminance(hex: string): number {
   const n = hex.replace('#', '');
@@ -53,5 +53,25 @@ describe.each(['light', 'dark'] as Scheme[])('%s palette contrast', (scheme) => 
   const c = palette[scheme] as Record<Key, string>;
   it.each(PAIRS)('%s on %s ≥ %d', (fg, bg, min) => {
     expect(contrast(c[fg], c[bg])).toBeGreaterThanOrEqual(min);
+  });
+});
+
+describe.each(['light', 'dark'] as Scheme[])('%s chart colours', (scheme) => {
+  const c = palette[scheme];
+  const k = chart[scheme];
+  it.each(['series1', 'series2'] as const)('%s ≥ 3:1 on surface and background (graphical object)', (s) => {
+    expect(contrast(k[s], c.surface)).toBeGreaterThanOrEqual(3);
+    expect(contrast(k[s], c.background)).toBeGreaterThanOrEqual(3);
+  });
+  it('reference lines ≥ 3:1 on surface', () => {
+    expect(contrast(k.reference, c.surface)).toBeGreaterThanOrEqual(3);
+  });
+  it('heat ramp gets steadily more contrast against the surface', () => {
+    const steps = k.heat.map((h) => contrast(h, c.surface));
+    for (let i = 1; i < steps.length; i++) expect(steps[i]!).toBeGreaterThan(steps[i - 1]!);
+    expect(steps[3]!).toBeGreaterThanOrEqual(3);
+  });
+  it.each([0, 1, 2, 3])('day numbers on heat step %d ≥ 4.5:1', (i) => {
+    expect(contrast(k.heatInk[i]!, k.heat[i]!)).toBeGreaterThanOrEqual(4.5);
   });
 });

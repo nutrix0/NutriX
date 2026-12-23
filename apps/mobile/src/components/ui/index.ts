@@ -9,3 +9,4 @@ export * from './Stepper';
 export * from './Text';
 export * from './TextField';
 export * from './Extras';
+export * from './Toggle';

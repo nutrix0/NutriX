@@ -9,6 +9,7 @@ import { MemoriesRow } from '@/features/coach/components/MemoriesRow';
 import { formatDateTime } from '@/features/profile/hooks';
 import { SettingsGroup, SettingsRow } from '@/features/profile/SettingsRow';
 import { config } from '@/lib/config';
+import { unregisterPush } from '@/features/progress/push';
 import { useTheme } from '@/theme/ThemeProvider';
 
 export default function ProfileTab() {
@@ -97,6 +98,12 @@ export default function ProfileTab() {
           onPress={() => router.push('/settings/preferences')}
         />
         <SettingsRow
+          icon="notifications-outline"
+          title={t('links.notifications')}
+          hint={t('links.notificationsHint')}
+          onPress={() => router.push('/settings/notifications')}
+        />
+        <SettingsRow
           icon="shield-checkmark-outline"
           title={t('links.privacy')}
           hint={t('links.privacyHint')}
@@ -151,7 +158,10 @@ export default function ProfileTab() {
         loading={signingOut}
         onPress={() => {
           setSigningOut(true);
-          void signOut().finally(() => setSigningOut(false));
+          // Stop pushes to this phone for this account, then end the session.
+          void unregisterPush()
+            .then(signOut)
+            .finally(() => setSigningOut(false));
         }}
       />
       <Text variant="caption" color="textMuted" align="center">

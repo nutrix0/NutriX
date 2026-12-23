@@ -33,7 +33,22 @@
         }
       ],
       "expo-localization",
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "NutriX opens your photos only when you pick a progress photo. Photos stay on this phone.",
+          "cameraPermission": "NutriX uses the camera only when you take a progress photo. Photos stay on this phone.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1F4A37"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false,

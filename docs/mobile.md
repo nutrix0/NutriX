@@ -11,10 +11,12 @@ apps/mobile/src/
     _layout.tsx           providers + sign-in gate
     (auth)/               welcome, sign in, register, password reset
     (onboarding)/         profile steps → health screening → targets
-    (app)/(tabs)/         Today · Workouts · Progress · Profile
-    (app)/…               pushed screens: workout session, plan, exercise, targets, health, settings
+    (app)/(tabs)/         Today · Workouts · Diet · Progress · Profile
+    (app)/…               pushed screens: workout session, plan, exercise, diet, coach, progress logs,
+                          reports, badges, notifications, targets, health, settings
   features/<area>/        screen logic, forms, hooks, pure helpers (+ __tests__)
-  components/ui/          design-system components (Text, Button, TextField, Chips, Stepper, Card, …)
+  components/ui/          design-system components (Text, Button, TextField, Chips, Stepper, Toggle, Card, …)
+  components/charts/      SVG charts (weight trend, daily bars, activity heatmap) + pure geometry
   api/                    API client instance, token store, React Query client + keys
   auth/                   AuthProvider (session restore, sign in/out)
   i18n/                   i18next setup + en/hi JSON per feature
@@ -69,6 +71,39 @@ Workouts are logged without a connection. See [backend docs/workouts.md](https:/
     - `rejected` keeps the item, with the server's errors visible.
 - **Cached workout**: today's workout is cached, so a cold start without a connection still opens it.
 
+## Progress, reports and notifications
+
+- **Progress tab**: one week or month at a time from `GET /v1/progress/summary` (back/forward through past
+  periods). Cards: what stands out (server-written insights), weight trend, food, water, workouts, sleep and
+  steps, activity heatmap and badges. When calorie numbers are hidden for a user the server sends `null`, and
+  the food card shows protein only.
+- **Charts** (`src/components/charts`, `react-native-svg`):
+  - weight: weigh-ins as orange dots, the smoothed trend as a blue line, and its likely range as a blue wash;
+  - daily bars: one blue column per day from a zero baseline, with a dashed target line or a shaded target range;
+  - activity heatmap: a Monday-first calendar with one blue step per level.
+    The blue/orange pair is checked for colour-blind readers in both themes, and the dark steps were picked
+    separately rather than flipped. `contrast.test.ts` asserts the chart colours and the heatmap's day numbers.
+    Touch, drag or hover reads one day in the line above the chart, and every chart has a "Show as table" view and
+    a screen-reader summary. Axis and label text uses text colours, never the series colours.
+- **Logging weight, measurements, sleep and steps** works offline through a third outbox
+  (`features/progress/outbox.ts`, `POST /v1/progress/sync`). It uses the same protocol as the workout and food
+  outboxes: an Idempotency-Key kept with the batch, tombstones for deletes, and per-entry results. Steps are one
+  row per day. Badges earned by an upload are kept until the celebration dialog has been shown.
+- **Progress photos** stay on the phone. They are copied into the app's private documents folder
+  (`expo-file-system`), listed in local storage per account, never uploaded, and not offered on the web.
+- **Reports**: weekly reports are prepared by the server every Monday. CSV (last 90 days) and PDF (this week or
+  month) exports are downloaded with the signed-in client. On Android they open the share sheet; on the web they
+  download.
+- **Notifications**:
+  - The inbox is `GET /v1/notifications`, and the Today screen has a bell with the unread count.
+  - Preferences set per category whether to show it in the app, whether to push it, and the reminder time, plus
+    quiet hours. Reminders are off by default.
+  - The phone asks for notification permission and registers its Expo push token only when the user turns push on
+    for a category, and it removes the token when the last one is turned off or on sign-out.
+  - Tapping a push opens its screen (`nutrix://…` links map to routes in `features/progress/format.ts`).
+  - Push needs an EAS project id (`eas init`, free) and FCM credentials for Android in EAS (a free Firebase
+    project). Until then, registration reports "unavailable" and everything still appears in the inbox.
+
 ## Design system
 
 - **Look**: editorial. Cream and ink surfaces, a deep forest green for primary actions and health, and
@@ -83,7 +118,7 @@ Workouts are logged without a connection. See [backend docs/workouts.md](https:/
   `fontFamily` or `fontWeight` by hand. Fonts load in the root layout, and the splash screen stays up until they do.
 - **Kit** (`src/components/ui`): `Button` (primary, accent, secondary, outline, ghost, danger, onDark), `Card`
   (default, soft, primary, accent, feature), `SectionHeader`, `StatTile`, `Divider` (`accent` for the short brass
-  rule), `Pill`, `Notice`, `ProgressBar` (primary, accent, onDark), `Chips`, `Stepper`, `TextField` and `Screen`.
+  rule), `Pill`, `Notice`, `ProgressBar` (primary, accent, onDark), `Chips`, `Stepper`, `Toggle`, `TextField` and `Screen`.
   On the web, `Screen` centres content in a 480 px column. Stack headers share `useHeaderOptions()`
   (`src/theme/navigation.ts`).
 - **Icons**: `assets/images/*.png` are a cream serif "N" over a brass rule on forest ink. They are generated by a
