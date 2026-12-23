@@ -6,7 +6,7 @@ import { Platform, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { api } from '@/api/client';
 import { useAuth } from '@/auth/AuthProvider';
-import { Button, Notice, Screen, Text, TextField } from '@/components/ui';
+import { Button, Divider, Notice, Screen, Text, TextField } from '@/components/ui';
 import { useAuthError } from '@/features/auth/useAuthError';
 import { normalizeEmail, validateEmail, type FieldError } from '@/features/auth/validation';
 import { config } from '@/lib/config';
@@ -46,8 +46,9 @@ export default function Login() {
 
   return (
     <Screen footer={<Button title={t('login.submit')} loading={login.isPending} onPress={submit} />}>
-      <View style={{ gap: 6 }}>
-        <Text variant="title">{t('login.title')}</Text>
+      <View style={{ gap: 10, marginBottom: 4 }}>
+        <Text variant="display">{t('login.title')}</Text>
+        <Divider accent />
         <Text color="textMuted">{t('login.subtitle')}</Text>
       </View>
       {apiError.banner ? <Notice tone="danger">{apiError.banner}</Notice> : null}

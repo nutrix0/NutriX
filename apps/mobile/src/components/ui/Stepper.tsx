@@ -35,7 +35,10 @@ export function Stepper({
   const { colors, radius } = useTheme();
   const current = value ?? 0;
   const set = (v: number) => onChange(Math.min(max, Math.max(min, Number(round(v, step).toFixed(2)))));
-  const shown = value === null ? '–' : format ? format(current) : String(current);
+  const empty = value === null;
+  // An empty value reads as "not set" (muted dash), never as another button.
+  const shown = empty ? '—' : format ? format(current) : String(current);
+  const atMin = empty || current <= min;
   return (
     <View
       style={styles.wrap}
@@ -54,15 +57,23 @@ export function Stepper({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={decreaseLabel ?? `− ${label}`}
+          accessibilityState={{ disabled: atMin }}
+          disabled={atMin}
           onPress={() => set(current - step)}
-          style={({ pressed }) => [styles.btn, pressed && { backgroundColor: colors.surfaceAlt }]}
+          style={({ pressed }) => [
+            styles.btn,
+            pressed && { backgroundColor: colors.surfaceAlt },
+            atMin && { opacity: 0.35 },
+          ]}
         >
-          <Text variant="title" color="primary">
+          <Text variant="body" color="primary" style={styles.sign}>
             −
           </Text>
         </Pressable>
         <View style={styles.value}>
-          <Text variant="heading">{shown}</Text>
+          <Text variant="title" color={empty ? 'textMuted' : 'text'} style={styles.number}>
+            {shown}
+          </Text>
           {unit ? (
             <Text variant="caption" color="textMuted">
               {unit}
@@ -75,7 +86,7 @@ export function Stepper({
           onPress={() => set(current + step)}
           style={({ pressed }) => [styles.btn, pressed && { backgroundColor: colors.surfaceAlt }]}
         >
-          <Text variant="title" color="primary">
+          <Text variant="body" color="primary" style={styles.sign}>
             +
           </Text>
         </Pressable>
@@ -86,7 +97,9 @@ export function Stepper({
 
 const styles = StyleSheet.create({
   wrap: { flex: 1, gap: 4 },
-  row: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, minHeight: 56 },
+  row: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, minHeight: 60 },
+  sign: { fontSize: 26, lineHeight: 30, fontWeight: '500' },
+  number: { fontSize: 26, lineHeight: 30 },
   btn: { width: TOUCH_TARGET + 4, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
   value: { flex: 1, alignItems: 'center' },
 });

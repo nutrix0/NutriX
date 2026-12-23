@@ -1,8 +1,15 @@
+import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Text } from './Text';
 
 type Tone = 'info' | 'success' | 'warning' | 'danger';
+const ICONS = {
+  info: 'information-circle-outline',
+  success: 'checkmark-circle-outline',
+  warning: 'alert-circle-outline',
+  danger: 'warning-outline',
+} as const;
 
 export function Notice({
   tone = 'info',
@@ -24,16 +31,23 @@ export function Notice({
   return (
     <View
       accessibilityRole={tone === 'danger' ? 'alert' : undefined}
-      style={[styles.box, { backgroundColor: bg, borderLeftColor: fg, borderRadius: radius.md, padding: spacing.md }]}
+      style={[styles.box, { backgroundColor: bg, borderRadius: radius.md, padding: spacing.md }]}
     >
-      {title ? (
-        <Text variant="label" style={{ color: fg }}>
-          {title}
-        </Text>
-      ) : null}
-      {typeof children === 'string' ? <Text variant="caption">{children}</Text> : children}
+      <Ionicons name={ICONS[tone]} size={20} color={fg} style={styles.icon} />
+      <View style={styles.body}>
+        {title ? (
+          <Text variant="label" style={{ color: fg }}>
+            {title}
+          </Text>
+        ) : null}
+        {typeof children === 'string' ? <Text variant="caption">{children}</Text> : children}
+      </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({ box: { borderLeftWidth: 4, gap: 4 } });
+const styles = StyleSheet.create({
+  box: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+  icon: { marginTop: 1 },
+  body: { flex: 1, gap: 3 },
+});

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { errorMessage } from '@/api/query';
 import { useAuth } from '@/auth/AuthProvider';
-import { Button, Card, ErrorState, Loading, Notice, ProgressBar, Screen, Text } from '@/components/ui';
+import { Button, Card, Divider, ErrorState, Loading, Notice, ProgressBar, Screen, Text } from '@/components/ui';
 import { CoachCard } from '@/features/coach/components/CoachCard';
 import { TodayNutritionCard } from '@/features/nutrition/components/TodayNutritionCard';
 import { TargetsCard } from '@/features/targets/TargetsCard';
@@ -19,6 +19,7 @@ import { useSyncStatus } from '@/features/workouts/sync';
 import type { TodayWorkout } from '@/features/workouts/types';
 import { useStartWorkout } from '@/features/workouts/useStartWorkout';
 import { localDate } from '@/lib/dates';
+import { useTheme } from '@/theme/ThemeProvider';
 
 function greetingKey(hour: number): 'morning' | 'afternoon' | 'evening' {
   if (hour < 12) return 'morning';
@@ -36,14 +37,20 @@ function TodayCard({ today, offline }: { today: TodayWorkout; offline: boolean }
   if (active) {
     const stats = sessionStats(active);
     return (
-      <Card tone="primary">
-        <Text variant="heading">{active.title ?? t('workouts:session.emptyTitle')}</Text>
-        <Text color="textMuted">{t('today.inProgress', { done: stats.doneSets, total: stats.totalSets })}</Text>
+      <Card tone="feature">
+        <Text variant="overline" color="inverseAccent">
+          {t('today.title')}
+        </Text>
+        <Text variant="title" color="onInverse">
+          {active.title ?? t('workouts:session.emptyTitle')}
+        </Text>
+        <Text color="onInverseMuted">{t('today.inProgress', { done: stats.doneSets, total: stats.totalSets })}</Text>
         <ProgressBar
+          onDark
           value={stats.totalSets ? stats.doneSets / stats.totalSets : 0}
           label={t('today.inProgress', { done: stats.doneSets, total: stats.totalSets })}
         />
-        <Button title={t('today.resume')} onPress={() => router.push('/workout/session')} />
+        <Button title={t('today.resume')} variant="accent" onPress={() => router.push('/workout/session')} />
       </Card>
     );
   }
@@ -75,20 +82,23 @@ function TodayCard({ today, offline }: { today: TodayWorkout; offline: boolean }
     .filter(Boolean);
 
   return (
-    <Card>
+    <Card tone="feature">
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Text variant="caption" color="textMuted">
+        <Text variant="overline" color="inverseAccent">
           {t('today.title')} · {t('today.week', { week: today.planWeek })}
         </Text>
-        <Text variant="caption" color="textMuted">
+        <Text variant="caption" color="onInverseMuted">
           {t('workouts:common.minutes', { count: day.estimatedMinutes })}
         </Text>
       </View>
-      <Text variant="title">{day.title}</Text>
-      <Text color="textMuted">
+      <Text variant="display" color="onInverse" style={{ fontSize: 34, lineHeight: 38 }}>
+        {day.title}
+      </Text>
+      <Text color="onInverseMuted">
         {t(`workouts:focus.${day.focus}`)} · {musclesText(t, day.focusMuscles.slice(0, 4))}
       </Text>
-      <Text variant="caption">
+      <View style={{ height: 1, backgroundColor: 'rgba(244,237,223,0.14)', marginVertical: 4 }} />
+      <Text variant="caption" color="onInverseMuted">
         {t('workouts:common.exercises', { count: names.length })}: {names.slice(0, 5).join(', ')}
         {names.length > 5 ? '…' : ''}
       </Text>
@@ -99,14 +109,14 @@ function TodayCard({ today, offline }: { today: TodayWorkout; offline: boolean }
           <Notice tone="success" title={t('today.doneToday')}>
             {t('today.doneTodayBody')}
           </Notice>
-          <Button title={t('today.again')} variant="secondary" onPress={() => void start(today.planId, day)} />
+          <Button title={t('today.again')} variant="onDark" onPress={() => void start(today.planId, day)} />
         </>
       ) : (
-        <Button title={t('today.start')} onPress={() => void start(today.planId, day)} />
+        <Button title={t('today.start')} variant="accent" onPress={() => void start(today.planId, day)} />
       )}
       <Button
         title={t('today.viewPlan')}
-        variant="ghost"
+        variant="onDark"
         onPress={() =>
           router.push({ pathname: '/workout/day', params: { planId: today.planId, dayIndex: String(day.dayIndex) } })
         }
@@ -134,7 +144,8 @@ function NoPlanCard() {
 }
 
 export default function TodayScreen() {
-  const { t } = useTranslation(['home', 'workouts', 'common']);
+  const { t, i18n } = useTranslation(['home', 'workouts', 'common']);
+  const { spacing } = useTheme();
   const { state } = useAuth();
   const userId = state.status === 'signedIn' ? state.user.id : null;
   const name = state.status === 'signedIn' ? state.user.displayName : null;
@@ -150,6 +161,11 @@ export default function TodayScreen() {
   }, [userId]);
 
   const greeting = t(`greeting.${greetingKey(new Date().getHours())}`);
+  const dateLine = new Date().toLocaleDateString(i18n.language === 'hi' ? 'hi-IN' : 'en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
   const refreshing = today.isRefetching || calendar.isRefetching;
   const onRefresh = () => {
     void today.refetch();
@@ -159,11 +175,14 @@ export default function TodayScreen() {
 
   return (
     <Screen refreshing={refreshing} onRefresh={onRefresh}>
-      <Text variant="display">{name ? t('greeting.named', { greeting, name }) : greeting}</Text>
+      <View style={{ gap: spacing.sm, paddingTop: spacing.sm, paddingBottom: spacing.xs }}>
+        <Text variant="overline" color="accent">
+          {dateLine}
+        </Text>
+        <Text variant="display">{name ? t('greeting.named', { greeting, name }) : greeting}</Text>
+        <Divider accent />
+      </View>
       <SyncBanner showFailures={false} />
-      <TargetsCard />
-      <TodayNutritionCard />
-      <CoachCard />
       {today.isPending ? (
         <Loading />
       ) : today.isError ? (
@@ -179,8 +198,11 @@ export default function TodayScreen() {
       ) : (
         <TodayCard today={today.data.today} offline={today.data.offline} />
       )}
+      <TargetsCard />
+      <TodayNutritionCard />
+      <CoachCard />
       {calendar.data ? (
-        <View style={{ gap: 8 }}>
+        <View style={{ gap: spacing.md }}>
           <Text variant="heading">{t('week.title')}</Text>
           <WeekStrip calendar={calendar.data} today={date} />
         </View>

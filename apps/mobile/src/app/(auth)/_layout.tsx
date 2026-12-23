@@ -1,18 +1,15 @@
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '@/theme/ThemeProvider';
+import { useHeaderOptions } from '@/theme/navigation';
 
 export default function AuthLayout() {
-  const { colors } = useTheme();
+  const header = useHeaderOptions();
   const { t } = useTranslation('auth');
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: colors.background },
-        headerTintColor: colors.text,
-        headerShadowVisible: false,
+        ...header,
         headerTitle: '',
-        contentStyle: { backgroundColor: colors.background },
       }}
     >
       <Stack.Screen name="index" options={{ headerShown: false }} />

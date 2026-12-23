@@ -65,12 +65,12 @@ export function Chips<T extends string | number>(props: SingleProps<T> | MultiPr
                 {
                   borderRadius: list ? radius.md : radius.pill,
                   borderColor: on ? colors.primary : colors.border,
-                  backgroundColor: on ? colors.primarySoft : colors.surface,
+                  backgroundColor: on ? (list ? colors.primarySoft : colors.primary) : colors.surface,
                   opacity: pressed ? 0.8 : 1,
                 },
               ]}
             >
-              <Text variant="label" color={on ? 'primary' : 'text'}>
+              <Text variant="label" color={on ? (list ? 'primary' : 'onPrimary') : 'text'}>
                 {o.label}
               </Text>
               {list && o.description ? (
@@ -94,9 +94,9 @@ export function Chips<T extends string | number>(props: SingleProps<T> | MultiPr
 const styles = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   list: { flexDirection: 'column' },
-  chip: { borderWidth: 1.5, paddingHorizontal: 14, minHeight: 44, justifyContent: 'center' },
+  chip: { borderWidth: 1, paddingHorizontal: 16, minHeight: 44, justifyContent: 'center' },
   row: {
-    borderWidth: 1.5,
+    borderWidth: 1,
     paddingHorizontal: 16,
     paddingVertical: 12,
     gap: 2,

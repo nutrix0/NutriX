@@ -1,6 +1,8 @@
 import { restoreLanguage } from '@/i18n';
+import { FONT_MAP } from '@/theme/fonts';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavThemeProvider } from 'expo-router';
+import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
@@ -57,10 +59,12 @@ function RootStack() {
 
 export default function RootLayout() {
   const [ready, setReady] = useState(false);
+  // Keep the splash screen up until fonts are in; a font error falls back to system fonts.
+  const [fontsLoaded, fontError] = useFonts(FONT_MAP);
   useEffect(() => {
     void restoreLanguage().finally(() => setReady(true));
   }, []);
-  if (!ready) return null;
+  if (!ready || (!fontsLoaded && !fontError)) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>

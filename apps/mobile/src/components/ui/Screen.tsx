@@ -2,6 +2,11 @@ import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/ThemeProvider';
+import { CONTENT_MAX_WIDTH } from '@/theme/tokens';
+
+/** On the web, content sits in a phone-width column; the background still fills the window. */
+const COLUMN =
+  Platform.OS === 'web' ? { width: '100%' as const, maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' as const } : null;
 
 export interface ScreenProps {
   children: ReactNode;
@@ -32,7 +37,7 @@ export function Screen({
         {scroll ? (
           <ScrollView
             style={styles.flex}
-            contentContainerStyle={[pad, styles.grow]}
+            contentContainerStyle={[pad, styles.grow, COLUMN]}
             keyboardShouldPersistTaps="handled"
             refreshControl={
               onRefresh ? (
@@ -48,7 +53,7 @@ export function Screen({
             {children}
           </ScrollView>
         ) : (
-          <View style={[styles.flex, pad]}>{children}</View>
+          <View style={[styles.flex, pad, COLUMN]}>{children}</View>
         )}
         {footer ? (
           <View

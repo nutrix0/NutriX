@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '@/api/client';
 import { keys } from '@/api/query';
 import { useAuth } from '@/auth/AuthProvider';
-import { Button, Notice, Screen, Text, TextField } from '@/components/ui';
+import { Button, Divider, Notice, Screen, Text, TextField } from '@/components/ui';
 import { Checkbox } from '@/features/auth/Checkbox';
 import { DobField } from '@/features/auth/DobField';
 import type { TextInputRef } from '@/features/auth/inputRef';
@@ -91,8 +91,9 @@ export default function Register() {
         <Button title={t('register.submit')} loading={register.isPending} disabled={!noticesReady} onPress={submit} />
       }
     >
-      <View style={{ gap: 6 }}>
-        <Text variant="title">{t('register.title')}</Text>
+      <View style={{ gap: 10, marginBottom: 4 }}>
+        <Text variant="display">{t('register.title')}</Text>
+        <Divider accent />
         <Text color="textMuted">{t('register.subtitle')}</Text>
       </View>
       {apiError.banner ? <Notice tone="danger">{apiError.banner}</Notice> : null}
