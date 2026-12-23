@@ -37,16 +37,7 @@ These are the things only **you** (the owner) can do: accounts, money, legal, re
 
 ## 3. Legal and compliance (with counsel)
 
-- [ ] **Rewrite the privacy notice** before publishing it as in force. The current version is `2026-12-22-draft`. Add:
-  - ads (AdMob, non-personalised; the Google SDK's data);
-  - payments (Google Play Billing; Razorpay on the web);
-  - push tokens (Expo);
-  - body measurements, sleep and steps;
-  - support tickets and feedback;
-  - on-device-only progress photos;
-  - the 30-day deletion grace;
-  - what's kept after deletion (payments for tax, proof-of-erasure hashes, redacted audit entries, backups);
-  - the list of **processors** and where each is hosted.
+- [ ] **Counsel review of the privacy notice** before publishing it as in force. Engineering updated the draft to `2026-12-24-draft` (backend `legal/en/privacy-notice.md`), which now covers ads, payments, push tokens, body measurements, sleep and steps, support and feedback, on-device-only photos, the 30-day deletion grace, what's kept after deletion, cookies and a processor table. Still to fill in: hosting, email and error-monitoring providers, the payment-record retention period, [SUPPORT_EMAIL], [WEBSITE] and the Grievance Officer.
 
   Also:
   - Data Safety answers must match the notice; see [play-data-safety.md](play-data-safety.md).

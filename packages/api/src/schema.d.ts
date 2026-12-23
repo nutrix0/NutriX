@@ -14703,7 +14703,7 @@ export interface components {
          *       "timezone": "Asia/Kolkata",
          *       "consents": {
          *         "termsVersion": "2026-12-22-draft",
-         *         "privacyNoticeVersion": "2026-12-22-draft"
+         *         "privacyNoticeVersion": "2026-12-24-draft"
          *       },
          *       "device": {
          *         "platform": "web"
