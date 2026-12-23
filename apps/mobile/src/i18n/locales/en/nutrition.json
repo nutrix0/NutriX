@@ -1,0 +1,246 @@
+{
+  "slots": {
+    "breakfast": "Breakfast",
+    "mid_morning": "Mid-morning",
+    "lunch": "Lunch",
+    "evening_snack": "Evening snack",
+    "dinner": "Dinner",
+    "bedtime": "Bedtime"
+  },
+  "date": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow",
+    "previous": "Previous day",
+    "next": "Next day",
+    "backToToday": "Back to today"
+  },
+  "macros": {
+    "energy": "Energy",
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fat",
+    "fibre": "Fibre",
+    "sugar": "Sugar",
+    "sodium": "Sodium"
+  },
+  "summary": {
+    "energy": "Eaten today",
+    "ofTarget": "of {{target}} kcal",
+    "kcalA11y": "Eaten {{eaten}} of {{target}} kilocalories",
+    "remaining": "About {{kcal}} kcal left for today",
+    "over": "About {{kcal}} kcal over today's target. That's fine now and then.",
+    "portionsTitle": "Your portions today",
+    "portionsBody": "Calorie numbers are hidden for you. Follow the planned portions and focus on protein, vegetables and regular meals."
+  },
+  "water": {
+    "title": "Water",
+    "add": "+ {{ml}} ml",
+    "undo": "Undo last ({{ml}} ml)",
+    "undoHint": "Removes the last water entry",
+    "doctorGuided": "Follow your doctor's advice on how much to drink.",
+    "a11y": "{{ml}} millilitres of water today"
+  },
+  "meal": {
+    "planned": "Planned",
+    "plannedDone": "Planned · logged as eaten",
+    "atePlanned": "Ate as planned",
+    "log": "Log food",
+    "logOther": "Log something else",
+    "swap": "Swap",
+    "swapItem": "Swap {{name}} for something similar"
+  },
+  "entry": {
+    "protein": "{{g}} g protein",
+    "pending": "Not synced yet",
+    "failed": "Couldn't save",
+    "unknown": "Food",
+    "delete": "Delete {{name}}"
+  },
+  "empty": {
+    "title": "Nothing planned or logged",
+    "body": "Log what you eat to see it against your targets."
+  },
+  "links": {
+    "week": "This week's meal plan",
+    "shopping": "Shopping list",
+    "history": "Last 14 days"
+  },
+  "plan": {
+    "staleTitle": "Your plan is out of date",
+    "staleBody": "Your targets changed after this week's plan was made. Make a new plan to follow them.",
+    "regenerate": "Make a new plan",
+    "regenerateTitle": "Make a new plan for this week?",
+    "regenerateBody": "You'll get different dishes for the rest of the week. What you've already logged stays.",
+    "notesTitle": "About this plan",
+    "unavailable": "The meal plan couldn't be loaded. You can still log food.",
+    "source": {
+      "template": "Built from your profile",
+      "template_adjusted": "Built from your profile (edited)",
+      "ai": "AI plan",
+      "ai_adjusted": "AI plan (edited)"
+    }
+  },
+  "offline": "You're offline. Showing what's saved on this phone; new entries will sync later.",
+  "disclaimer": "Nutrition values are estimates. Ask a registered dietitian for advice about a health condition.",
+  "sync": {
+    "syncing": "Saving your food log…",
+    "pending_one": "{{count}} entry waiting to sync",
+    "pending_other": "{{count}} entries waiting to sync",
+    "offline": "Can't reach NutriX right now. Entries are safe on this phone.",
+    "retry": "Sync now",
+    "failedTitle": "Couldn't save {{name}}",
+    "retryOne": "Try again",
+    "discardOne": "Remove from this phone",
+    "staleTitle": "Updated from another device",
+    "staleBody_one": "{{count}} entry was changed on another device, so that version was kept.",
+    "staleBody_other": "{{count}} entries were changed on another device, so those versions were kept.",
+    "dismiss": "OK"
+  },
+  "kind": {
+    "food": "Food",
+    "recipe": "Dish"
+  },
+  "diet": {
+    "vegan": "Vegan",
+    "vegetarian": "Vegetarian",
+    "eggetarian": "Eggetarian",
+    "non_vegetarian": "Non-vegetarian"
+  },
+  "allergens": {
+    "milk": "milk",
+    "gluten": "gluten",
+    "peanut": "peanut",
+    "tree_nut": "tree nuts",
+    "soy": "soy",
+    "egg": "egg",
+    "fish": "fish",
+    "shellfish": "shellfish",
+    "sesame": "sesame",
+    "mustard": "mustard"
+  },
+  "categories": {
+    "cereal": "Cereals and flours",
+    "millet": "Millets",
+    "pulse": "Dals and pulses",
+    "vegetable": "Vegetables",
+    "leafy_vegetable": "Leafy greens",
+    "root_tuber": "Roots and tubers",
+    "fruit": "Fruit",
+    "dairy": "Dairy",
+    "egg": "Eggs",
+    "meat": "Meat",
+    "poultry": "Chicken",
+    "fish": "Fish",
+    "seafood": "Seafood",
+    "nut_seed": "Nuts and seeds",
+    "oil_fat": "Oils and ghee",
+    "sugar_sweet": "Sugar and jaggery",
+    "spice_condiment": "Spices and masalas",
+    "beverage": "Drinks",
+    "packaged": "Packaged"
+  },
+  "quality": {
+    "usda": "USDA data",
+    "ifct": "Indian Food Composition Tables (IFCT 2017)",
+    "label": "Pack label",
+    "estimated": "Estimated",
+    "computed": "Calculated from ingredients",
+    "other": "Other source",
+    "withGrade": "{{source}} (grade {{grade}})"
+  },
+  "item": {
+    "title": "Food",
+    "jain": "Jain",
+    "contains": "contains {{allergen}}",
+    "notSuitable": "Not suitable for you",
+    "notSuitableBody": "This doesn't fit your diet or health answers.",
+    "per100g": "Per 100 g",
+    "ingredients": "Ingredients",
+    "makes": "Makes {{servings}} servings · about {{minutes}} min",
+    "optional": "optional",
+    "method": "Method",
+    "log": "Log this",
+    "estimateNote": "Values are estimates; home cooking varies with oil and portion size."
+  },
+  "log": {
+    "title": "Log food",
+    "slot": "Meal",
+    "tabs": {
+      "search": "Search",
+      "recent": "Recent",
+      "quick": "Quick add"
+    },
+    "searchLabel": "Search foods and dishes",
+    "searchPlaceholder": "e.g. dal, roti, paneer, chai",
+    "searchHelp": "Hindi and Hinglish names work too.",
+    "noResults": "Nothing found for \"{{q}}\". Try another name, or use Quick add.",
+    "noRecent": "Foods you log will show here for quick re-logging.",
+    "serving": "Serving",
+    "quantity": "How many",
+    "less": "Less",
+    "more": "More",
+    "grams": "About {{g}} g",
+    "addTo": "Add to {{slot}}",
+    "details": "Details",
+    "addedTitle_one": "Added {{count}} item",
+    "addedTitle_other": "Added {{count}} items"
+  },
+  "quick": {
+    "body": "For something that isn't in the list: enter the calories from the label or your best guess.",
+    "name": "What did you eat?",
+    "kcal": "Calories",
+    "hint": "Protein, carbs and fat are optional. If you fill them in, the calories must roughly match.",
+    "hidden": "Quick add needs calorie numbers, which are hidden for you. Search for the food instead.",
+    "errors": {
+      "required": "Required",
+      "tooLong": "At most {{max}} characters",
+      "notNumber": "Enter a number",
+      "negative": "Can't be negative",
+      "tooMuch": "At most {{max}} kcal for one entry",
+      "mismatch": "Doesn't match the protein, carbs and fat (about {{expected}} kcal)"
+    }
+  },
+  "swap": {
+    "title": "Swap in {{slot}}",
+    "titlePlain": "Swap",
+    "current": "Planned",
+    "explain": "Similar dishes with about the same energy and protein, all suitable for you.",
+    "none": "No similar dishes",
+    "noneBody": "Nothing in the library fits this slot as well. Keep this one or log something else.",
+    "changed": "Your plan was changed on another device. Here are fresh options.",
+    "offline": "You're offline. Swapping needs a connection.",
+    "applying": "Swapping…"
+  },
+  "week": {
+    "title": "This week",
+    "range": "{{from}} – {{to}}",
+    "training": "Workout day",
+    "openDay": "Open this day"
+  },
+  "shopping": {
+    "title": "Shopping list",
+    "week": "Whole week",
+    "rest": "Rest of the week",
+    "explain": "Raw ingredients for your planned dishes, rounded up. Ticks are saved on this phone.",
+    "empty": "Nothing to buy for these days.",
+    "share": "Share list",
+    "shareTitle": "NutriX shopping list"
+  },
+  "history": {
+    "title": "Last 14 days",
+    "explain": "What you logged each day over the last {{days}} days. Tap a day to open it.",
+    "nothing": "Nothing logged",
+    "entries_one": "{{count}} entry",
+    "entries_other": "{{count}} entries"
+  },
+  "todayCard": {
+    "title": "Food today",
+    "kcal": "{{eaten}} of {{target}} kcal",
+    "protein": "Protein {{eaten}} of {{target}} g",
+    "water": "Water {{ml}} of {{target}} ml",
+    "waterNoTarget": "Water {{ml}} ml",
+    "open": "Open diet",
+    "unavailable": "Couldn't load today's food log."
+  }
+}

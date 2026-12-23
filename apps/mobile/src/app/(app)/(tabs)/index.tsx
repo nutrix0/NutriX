@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { errorMessage } from '@/api/query';
 import { useAuth } from '@/auth/AuthProvider';
 import { Button, Card, ErrorState, Loading, Notice, ProgressBar, Screen, Text } from '@/components/ui';
+import { TodayNutritionCard } from '@/features/nutrition/components/TodayNutritionCard';
 import { TargetsCard } from '@/features/targets/TargetsCard';
 import { activeSession, useActiveSession } from '@/features/workouts/activeSession';
 import { SyncBanner } from '@/features/workouts/components/SyncBanner';
@@ -160,6 +161,7 @@ export default function TodayScreen() {
       <Text variant="display">{name ? t('greeting.named', { greeting, name }) : greeting}</Text>
       <SyncBanner showFailures={false} />
       <TargetsCard />
+      <TodayNutritionCard />
       {today.isPending ? (
         <Loading />
       ) : today.isError ? (

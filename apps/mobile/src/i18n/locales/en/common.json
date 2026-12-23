@@ -36,11 +36,15 @@
   "tabs": {
     "today": "Today",
     "workouts": "Workouts",
+    "diet": "Diet",
     "progress": "Progress",
     "profile": "Profile"
   },
   "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
   "weekdaysLong": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-  "language": { "en": "English", "hi": "हिन्दी" },
+  "language": {
+    "en": "English",
+    "hi": "हिन्दी"
+  },
   "disclaimer": "NutriX gives general fitness guidance, not medical advice. Talk to a doctor before starting if you have a health condition."
 }

@@ -7,6 +7,7 @@ import enAuth from './locales/en/auth.json';
 import enCommon from './locales/en/common.json';
 import enHealth from './locales/en/health.json';
 import enHome from './locales/en/home.json';
+import enNutrition from './locales/en/nutrition.json';
 import enOnboarding from './locales/en/onboarding.json';
 import enProfile from './locales/en/profile.json';
 import enTargets from './locales/en/targets.json';
@@ -15,13 +16,24 @@ import hiAuth from './locales/hi/auth.json';
 import hiCommon from './locales/hi/common.json';
 import hiHealth from './locales/hi/health.json';
 import hiHome from './locales/hi/home.json';
+import hiNutrition from './locales/hi/nutrition.json';
 import hiOnboarding from './locales/hi/onboarding.json';
 import hiProfile from './locales/hi/profile.json';
 import hiTargets from './locales/hi/targets.json';
 import hiWorkouts from './locales/hi/workouts.json';
 
 export type AppLanguage = 'en' | 'hi';
-export const NAMESPACES = ['common', 'auth', 'onboarding', 'health', 'home', 'targets', 'workouts', 'profile'] as const;
+export const NAMESPACES = [
+  'common',
+  'auth',
+  'onboarding',
+  'health',
+  'home',
+  'targets',
+  'workouts',
+  'nutrition',
+  'profile',
+] as const;
 const KEY = 'nutrix.language';
 
 export const resources = {
@@ -33,6 +45,7 @@ export const resources = {
     home: enHome,
     targets: enTargets,
     workouts: enWorkouts,
+    nutrition: enNutrition,
     profile: enProfile,
   },
   hi: {
@@ -43,6 +56,7 @@ export const resources = {
     home: hiHome,
     targets: hiTargets,
     workouts: hiWorkouts,
+    nutrition: hiNutrition,
     profile: hiProfile,
   },
 } as const;

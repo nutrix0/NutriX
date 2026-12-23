@@ -3605,6 +3605,1332 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/foods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search foods and recipes (public, cacheable; Hinglish and Hindi names work) */
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    kind?: "food" | "recipe";
+                    slot?: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                    category?: "cereal" | "millet" | "pulse" | "vegetable" | "leafy_vegetable" | "root_tuber" | "fruit" | "dairy" | "egg" | "meat" | "poultry" | "fish" | "seafood" | "nut_seed" | "oil_fat" | "sugar_sweet" | "spice_condiment" | "beverage" | "packaged";
+                    suitableOnly?: "true" | "false";
+                    limit?: number;
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Foods and recipes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FoodSearchResult"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/foods/{idOrSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Food nutrition page (public, cacheable) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    idOrSlug: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Food */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FoodDetail"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/recipes/{idOrSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recipe page with ingredients, method and computed nutrition (public, cacheable) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    idOrSlug: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Recipe */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FoodDetail"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/foods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search foods and recipes with safeForUser flags (diet, allergies, restrictions, screening) */
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    kind?: "food" | "recipe";
+                    slot?: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                    category?: "cereal" | "millet" | "pulse" | "vegetable" | "leafy_vegetable" | "root_tuber" | "fruit" | "dairy" | "egg" | "meat" | "poultry" | "fish" | "seafood" | "nut_seed" | "oil_fat" | "sugar_sweet" | "spice_condiment" | "beverage" | "packaged";
+                    suitableOnly?: "true" | "false";
+                    limit?: number;
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Foods and recipes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FoodSearchResult"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/foods/{idOrSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Food or recipe detail and whether it suits you */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    idOrSlug: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Food or recipe */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserFoodDetail"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/meal-plans/current": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** This week's meal plan (built on first use each week, in your time zone; ETag header) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Meal plan */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MealPlan"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description ONBOARDING_INCOMPLETE */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Food library not ready */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/meal-plans/regenerate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Build a fresh plan for this week (different dishes, same rules) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description New active plan */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MealPlan"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description ONBOARDING_INCOMPLETE */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/meal-plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your meal plans, newest first */
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Plans */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MealPlanList"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/meal-plans/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Meal plan with live validation (ETag header) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Meal plan */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MealPlan"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/meal-plans/{id}/days/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One day of a meal plan */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    date: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Day */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MealPlanDay"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/meal-plans/{id}/shopping-list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Raw ingredients for the plan (or a date range), grouped by category */
+        get: {
+            parameters: {
+                query?: {
+                    from?: string;
+                    to?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Shopping list */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ShoppingList"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/meal-plans/{id}/days/{date}/meals/{slot}/items/{index}/alternatives": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Swap candidates with similar energy (±10%) and protein, best first */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    date: string;
+                    slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                    index: number | null;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Alternatives */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MealAlternatives"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/meal-plans/{id}/days/{date}/meals/{slot}/items/{index}/swap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Replace an item with one of its alternatives (If-Match required) */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description ETag from the last read of the meal plan */
+                    "If-Match": string;
+                };
+                path: {
+                    id: string;
+                    date: string;
+                    slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                    index: number | null;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MealSwapRequest"];
+                };
+            };
+            responses: {
+                /** @description Updated plan */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MealPlan"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Plan is archived */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description PRECONDITION_FAILED: plan changed since it was read */
+                412: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description MEAL_PLAN_INVALID: breaks a safety rule (see errors[].code) */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description PRECONDITION_REQUIRED: If-Match missing */
+                428: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/meal-plans/{id}/days/{date}/meals/{slot}/items/{index}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change the portion of an item (If-Match required) */
+        patch: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description ETag from the last read of the meal plan */
+                    "If-Match": string;
+                };
+                path: {
+                    id: string;
+                    date: string;
+                    slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                    index: number | null;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MealPortionRequest"];
+                };
+            };
+            responses: {
+                /** @description Updated plan */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MealPlan"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Plan is archived */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description PRECONDITION_FAILED: plan changed since it was read */
+                412: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description MEAL_PLAN_INVALID: breaks a safety rule (see errors[].code) */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description PRECONDITION_REQUIRED: If-Match missing */
+                428: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/v1/nutrition/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Offline upload of food and water entries (Idempotency-Key required)
+         * @description Upserts by clientId (ULID); the later clientUpdatedAt wins; `deleted: true` is a tombstone. Nutrients of library items are recomputed by the server from itemId + servingKey + quantity.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description 8–100 chars [A-Za-z0-9_-], one per upload attempt */
+                    "Idempotency-Key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["NutritionSyncRequest"];
+                };
+            };
+            responses: {
+                /** @description Per-entry results */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["NutritionSyncResult"];
+                    };
+                };
+                /** @description VALIDATION_FAILED or IDEMPOTENCY_KEY_REQUIRED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description IDEMPOTENCY_IN_PROGRESS */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description IDEMPOTENCY_KEY_REUSED */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/nutrition/day": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One day: entries by meal, totals ± uncertainty, progress vs targets, water and planned meals */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Default: today in your time zone */
+                    date?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Day */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["NutritionDay"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description ONBOARDING_INCOMPLETE */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/nutrition/log-planned-meal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** "Ate as planned": logs every item of a planned meal (idempotent by clientId) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["LogPlannedMealRequest"];
+                };
+            };
+            responses: {
+                /** @description Per-entry results */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["NutritionSyncResult"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/nutrition/recent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Items you log most often (last 60 days) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Recent items */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RecentFoods"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/nutrition/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Daily totals and water for a date range (at most 92 days) */
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description History */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["NutritionHistory"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/nutrition/entries/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a food entry (kept as a tombstone for offline sync) */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/nutrition/water/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a water entry */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3652,7 +4978,7 @@ export interface components {
             title: string;
             status: number;
             /** @enum {string} */
-            code: "VALIDATION_FAILED" | "MALFORMED_JSON" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "UNAUTHORIZED" | "TOKEN_EXPIRED" | "INVALID_TOKEN" | "INVALID_REFRESH_TOKEN" | "INVALID_CREDENTIALS" | "INVALID_CODE" | "FORBIDDEN" | "AGE_RESTRICTED" | "CONSENT_REQUIRED" | "EMAIL_ALREADY_REGISTERED" | "NOTICE_VERSION_MISMATCH" | "CONSENT_NOT_WITHDRAWABLE" | "ONBOARDING_INCOMPLETE" | "FEATURE_DISABLED" | "TOO_MANY_ATTEMPTS" | "NOT_FOUND" | "ROUTE_NOT_FOUND" | "CONFLICT" | "PRECONDITION_FAILED" | "PRECONDITION_REQUIRED" | "PLAN_INVALID" | "NO_ACTIVE_PLAN" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "INTERNAL";
+            code: "VALIDATION_FAILED" | "MALFORMED_JSON" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "UNAUTHORIZED" | "TOKEN_EXPIRED" | "INVALID_TOKEN" | "INVALID_REFRESH_TOKEN" | "INVALID_CREDENTIALS" | "INVALID_CODE" | "FORBIDDEN" | "AGE_RESTRICTED" | "CONSENT_REQUIRED" | "EMAIL_ALREADY_REGISTERED" | "NOTICE_VERSION_MISMATCH" | "CONSENT_NOT_WITHDRAWABLE" | "ONBOARDING_INCOMPLETE" | "FEATURE_DISABLED" | "TOO_MANY_ATTEMPTS" | "NOT_FOUND" | "ROUTE_NOT_FOUND" | "CONFLICT" | "PRECONDITION_FAILED" | "PRECONDITION_REQUIRED" | "PLAN_INVALID" | "NO_ACTIVE_PLAN" | "MEAL_PLAN_INVALID" | "NUTRITION_LIBRARY_UNAVAILABLE" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "INTERNAL";
             detail?: string;
             instance?: string;
             requestId?: string;
@@ -4336,7 +5662,7 @@ export interface components {
         TargetsPreview: {
             inputs: components["schemas"]["TargetInputs"];
             targets: components["schemas"]["TargetsResult"];
-            current: components["schemas"]["Targets"] & (Record<string, never> | null);
+            current: components["schemas"]["Targets"] | null;
             /** @description Preview minus current; null before onboarding is complete */
             changes: {
                 calories: number;
@@ -4653,7 +5979,7 @@ export interface components {
                 items: {
                     itemId: string;
                     exerciseId: string;
-                    exercise: components["schemas"]["ExerciseSummary"] & (Record<string, never> | null);
+                    exercise: components["schemas"]["ExerciseSummary"] | null;
                     order: number;
                     supersetGroup: string | null;
                     sets: number;
@@ -4862,7 +6188,7 @@ export interface components {
                 items: {
                     itemId: string;
                     exerciseId: string;
-                    exercise: components["schemas"]["ExerciseSummary"] & (Record<string, never> | null);
+                    exercise: components["schemas"]["ExerciseSummary"] | null;
                     order: number;
                     plannedSets: number;
                     /** @description Sets for this week (week 1 is a ramp-in at ~60 %) */
@@ -4904,7 +6230,7 @@ export interface components {
                         ];
                         durationSec?: number;
                         progressionExerciseId?: string;
-                        progressionExercise: components["schemas"]["ExerciseSummary"] & (Record<string, never> | null);
+                        progressionExercise: components["schemas"]["ExerciseSummary"] | null;
                         basedOn: string[];
                     } | null;
                 }[];
@@ -4951,7 +6277,7 @@ export interface components {
                 items: {
                     itemId: string;
                     exerciseId: string;
-                    exercise: components["schemas"]["ExerciseSummary"] & (Record<string, never> | null);
+                    exercise: components["schemas"]["ExerciseSummary"] | null;
                     order: number;
                     plannedSets: number;
                     /** @description Sets for this week (week 1 is a ramp-in at ~60 %) */
@@ -4993,7 +6319,7 @@ export interface components {
                         ];
                         durationSec?: number;
                         progressionExerciseId?: string;
-                        progressionExercise: components["schemas"]["ExerciseSummary"] & (Record<string, never> | null);
+                        progressionExercise: components["schemas"]["ExerciseSummary"] | null;
                         basedOn: string[];
                     } | null;
                 }[];
@@ -5160,7 +6486,7 @@ export interface components {
             syncedAt: string;
             exercises: {
                 exerciseId: string;
-                exercise: components["schemas"]["ExerciseSummary"] & (Record<string, never> | null);
+                exercise: components["schemas"]["ExerciseSummary"] | null;
                 itemId: string | null;
                 order: number;
                 notes: string | null;
@@ -5193,6 +6519,796 @@ export interface components {
                     sessionId: string;
                 }[];
                 latestAt: string;
+            }[];
+        };
+        FoodSearchResult: {
+            items: components["schemas"]["FoodSearchItem"][];
+            total: number;
+            nextCursor: string | null;
+        };
+        FoodSearchItem: {
+            id: string;
+            /** @enum {string} */
+            kind: "food" | "recipe";
+            slug: string;
+            name: string;
+            /** @enum {string|null} */
+            category: "cereal" | "millet" | "pulse" | "vegetable" | "leafy_vegetable" | "root_tuber" | "fruit" | "dairy" | "egg" | "meat" | "poultry" | "fish" | "seafood" | "nut_seed" | "oil_fat" | "sugar_sweet" | "spice_condiment" | "beverage" | "packaged" | null;
+            /** @enum {string|null} */
+            role: "main" | "staple" | "side" | "snack" | "drink" | "complete" | null;
+            /** @enum {string} */
+            dietType: "vegetarian" | "eggetarian" | "non_vegetarian" | "vegan";
+            jainFriendly: boolean;
+            allergens: ("milk" | "gluten" | "peanut" | "tree_nut" | "soy" | "egg" | "fish" | "shellfish" | "sesame" | "mustard")[];
+            /** @description Default serving */
+            serving: {
+                key: string;
+                label: string;
+                grams: number;
+                default: boolean;
+            };
+            /** @description Nutrients of the default serving */
+            perServing: {
+                /** @description null when calorie numbers are hidden for this user (display.showCalorieNumbers) */
+                kcal: number | null;
+                proteinG: number;
+                carbsG: number;
+                fatG: number;
+                fibreG: number;
+                sugarG: number;
+                sodiumMg: number;
+            };
+            /** @description ± percent on energy (estimates, cooking, portion size) */
+            uncertaintyPct: number;
+            quality: {
+                /** @description USDA_SR, IFCT2017, label, estimated; recipes: computed */
+                source: string;
+                /** @enum {string|null} */
+                grade: "A" | "B" | "C" | null;
+            };
+            costTier: number;
+            /** @description Absent before onboarding is complete */
+            safeForUser?: boolean;
+            reasons?: {
+                /** @enum {string} */
+                kind: "diet" | "allergen" | "not_jain" | "restriction" | "pregnancy" | "alcohol";
+                message: string;
+            }[];
+        };
+        FoodDetail: {
+            id: string;
+            /** @enum {string} */
+            kind: "food" | "recipe";
+            slug: string;
+            name: string;
+            /** @enum {string|null} */
+            category: "cereal" | "millet" | "pulse" | "vegetable" | "leafy_vegetable" | "root_tuber" | "fruit" | "dairy" | "egg" | "meat" | "poultry" | "fish" | "seafood" | "nut_seed" | "oil_fat" | "sugar_sweet" | "spice_condiment" | "beverage" | "packaged" | null;
+            /** @enum {string|null} */
+            role: "main" | "staple" | "side" | "snack" | "drink" | "complete" | null;
+            /** @enum {string} */
+            dietType: "vegetarian" | "eggetarian" | "non_vegetarian" | "vegan";
+            jainFriendly: boolean;
+            allergens: ("milk" | "gluten" | "peanut" | "tree_nut" | "soy" | "egg" | "fish" | "shellfish" | "sesame" | "mustard")[];
+            /** @description Default serving */
+            serving: {
+                key: string;
+                label: string;
+                grams: number;
+                default: boolean;
+            };
+            /** @description Nutrients of the default serving */
+            perServing: {
+                /** @description null when calorie numbers are hidden for this user (display.showCalorieNumbers) */
+                kcal: number | null;
+                proteinG: number;
+                carbsG: number;
+                fatG: number;
+                fibreG: number;
+                sugarG: number;
+                sodiumMg: number;
+            };
+            /** @description ± percent on energy (estimates, cooking, portion size) */
+            uncertaintyPct: number;
+            quality: {
+                /** @description USDA_SR, IFCT2017, label, estimated; recipes: computed */
+                source: string;
+                /** @enum {string|null} */
+                grade: "A" | "B" | "C" | null;
+            };
+            costTier: number;
+            aliases: string[];
+            flags: ("onion_garlic" | "root_vegetable" | "mushroom" | "beef" | "pork" | "non_halal_meat" | "lactose" | "honey" | "gelatin" | "alcohol" | "caffeine" | "high_mercury_fish" | "raw_or_undercooked" | "unpasteurised" | "added_sugar")[];
+            servings: {
+                key: string;
+                label: string;
+                grams: number;
+                default: boolean;
+                nutrients: components["schemas"]["Nutrients"];
+            }[];
+            per100g: components["schemas"]["Nutrients"];
+            /** @description Data source reference (foods) */
+            reference: string | null;
+            recipe: {
+                cuisines: ("north_indian" | "south_indian" | "punjabi" | "gujarati" | "maharashtrian" | "bengali" | "rajasthani" | "kerala" | "tamil" | "andhra_telangana" | "kashmiri" | "goan" | "northeast" | "bihari" | "odia" | "continental")[];
+                mealSlots: ("breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime")[];
+                tags: ("high_protein" | "high_fibre" | "no_cook" | "quick" | "tiffin_friendly" | "one_pot" | "fermented" | "festive" | "kid_friendly" | "low_oil" | "pre_workout" | "post_workout")[];
+                prepMinutes: number;
+                yieldServings: number;
+                cookedYieldGrams: number;
+                ingredients: {
+                    foodId: string;
+                    slug: string | null;
+                    name: string | null;
+                    /** @description Raw grams for the whole recipe */
+                    grams: number;
+                    optional: boolean;
+                }[];
+                steps: string[];
+            } | null;
+        };
+        Nutrients: {
+            /** @description null when calorie numbers are hidden for this user (display.showCalorieNumbers) */
+            kcal: number | null;
+            proteinG: number;
+            carbsG: number;
+            fatG: number;
+            fibreG: number;
+            sugarG: number;
+            sodiumMg: number;
+        };
+        UserFoodDetail: {
+            id: string;
+            /** @enum {string} */
+            kind: "food" | "recipe";
+            slug: string;
+            name: string;
+            /** @enum {string|null} */
+            category: "cereal" | "millet" | "pulse" | "vegetable" | "leafy_vegetable" | "root_tuber" | "fruit" | "dairy" | "egg" | "meat" | "poultry" | "fish" | "seafood" | "nut_seed" | "oil_fat" | "sugar_sweet" | "spice_condiment" | "beverage" | "packaged" | null;
+            /** @enum {string|null} */
+            role: "main" | "staple" | "side" | "snack" | "drink" | "complete" | null;
+            /** @enum {string} */
+            dietType: "vegetarian" | "eggetarian" | "non_vegetarian" | "vegan";
+            jainFriendly: boolean;
+            allergens: ("milk" | "gluten" | "peanut" | "tree_nut" | "soy" | "egg" | "fish" | "shellfish" | "sesame" | "mustard")[];
+            /** @description Default serving */
+            serving: {
+                key: string;
+                label: string;
+                grams: number;
+                default: boolean;
+            };
+            /** @description Nutrients of the default serving */
+            perServing: {
+                /** @description null when calorie numbers are hidden for this user (display.showCalorieNumbers) */
+                kcal: number | null;
+                proteinG: number;
+                carbsG: number;
+                fatG: number;
+                fibreG: number;
+                sugarG: number;
+                sodiumMg: number;
+            };
+            /** @description ± percent on energy (estimates, cooking, portion size) */
+            uncertaintyPct: number;
+            quality: {
+                /** @description USDA_SR, IFCT2017, label, estimated; recipes: computed */
+                source: string;
+                /** @enum {string|null} */
+                grade: "A" | "B" | "C" | null;
+            };
+            costTier: number;
+            aliases: string[];
+            flags: ("onion_garlic" | "root_vegetable" | "mushroom" | "beef" | "pork" | "non_halal_meat" | "lactose" | "honey" | "gelatin" | "alcohol" | "caffeine" | "high_mercury_fish" | "raw_or_undercooked" | "unpasteurised" | "added_sugar")[];
+            servings: {
+                key: string;
+                label: string;
+                grams: number;
+                default: boolean;
+                nutrients: components["schemas"]["Nutrients"];
+            }[];
+            per100g: components["schemas"]["Nutrients"];
+            /** @description Data source reference (foods) */
+            reference: string | null;
+            recipe: {
+                cuisines: ("north_indian" | "south_indian" | "punjabi" | "gujarati" | "maharashtrian" | "bengali" | "rajasthani" | "kerala" | "tamil" | "andhra_telangana" | "kashmiri" | "goan" | "northeast" | "bihari" | "odia" | "continental")[];
+                mealSlots: ("breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime")[];
+                tags: ("high_protein" | "high_fibre" | "no_cook" | "quick" | "tiffin_friendly" | "one_pot" | "fermented" | "festive" | "kid_friendly" | "low_oil" | "pre_workout" | "post_workout")[];
+                prepMinutes: number;
+                yieldServings: number;
+                cookedYieldGrams: number;
+                ingredients: {
+                    foodId: string;
+                    slug: string | null;
+                    name: string | null;
+                    /** @description Raw grams for the whole recipe */
+                    grams: number;
+                    optional: boolean;
+                }[];
+                steps: string[];
+            } | null;
+            /** @description null before onboarding is complete */
+            safeForUser: boolean | null;
+            reasons: {
+                /** @enum {string} */
+                kind: "diet" | "allergen" | "not_jain" | "restriction" | "pregnancy" | "alcohol";
+                message: string;
+            }[];
+            display: components["schemas"]["NutritionDisplay"];
+        };
+        NutritionDisplay: {
+            /** @description False when health screening asks to hide calorie numbers: show portions, not kcal */
+            showCalorieNumbers: boolean;
+            /** @description False when fluid intake should follow a doctor’s advice */
+            showWaterTarget: boolean;
+        };
+        MealPlan: {
+            id: string;
+            /** @enum {string} */
+            status: "active" | "archived";
+            /** @enum {string} */
+            source: "template" | "template_adjusted" | "ai" | "ai_adjusted";
+            /** @description Monday, YYYY-MM-DD in your time zone */
+            weekStart: string;
+            weekEnd: string;
+            version: number;
+            /** @description Send as If-Match when changing the plan */
+            etag: string;
+            plannerVersion: string;
+            /** @description Your targets changed after this plan was built; regenerate to follow them */
+            stale: boolean;
+            display: components["schemas"]["NutritionDisplay"];
+            targets: {
+                kcal: number | null;
+                proteinG: number;
+                carbsG: number;
+                fatG: number;
+                fibreG: number;
+                waterMl: number | null;
+            };
+            days: {
+                localDate: string;
+                /** @description 0 = Sunday */
+                weekday: number;
+                training: boolean;
+                totals: components["schemas"]["Nutrients"];
+                delta: {
+                    kcal: number | null;
+                    proteinG: number;
+                };
+                meals: {
+                    /** @enum {string} */
+                    slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                    name: string;
+                    targetKcal: number | null;
+                    totals: components["schemas"]["Nutrients"];
+                    items: {
+                        index: number;
+                        itemId: string;
+                        /** @enum {string} */
+                        kind: "food" | "recipe";
+                        slug: string | null;
+                        name: string | null;
+                        /** @enum {string|null} */
+                        role: "main" | "staple" | "side" | "snack" | "drink" | "complete" | null;
+                        servingKey: string;
+                        servingLabel: string | null;
+                        /** @description Number of servings */
+                        quantity: number;
+                        grams: number;
+                        nutrients: components["schemas"]["Nutrients"];
+                    }[];
+                }[];
+            }[];
+            validation: {
+                valid: boolean;
+                errors: {
+                    /** @enum {string} */
+                    code: "item_unknown" | "item_unsafe" | "serving_unknown" | "quantity_invalid" | "slot_empty" | "slot_duplicate" | "meal_too_many_items" | "day_below_floor" | "day_kcal_off_target" | "protein_below_target" | "fibre_below_target" | "sodium_high" | "item_disliked" | "recipe_repeated" | "over_budget" | "slot_missing" | "slot_not_in_profile";
+                    path: string;
+                    message: string;
+                }[];
+                warnings: {
+                    /** @enum {string} */
+                    code: "item_unknown" | "item_unsafe" | "serving_unknown" | "quantity_invalid" | "slot_empty" | "slot_duplicate" | "meal_too_many_items" | "day_below_floor" | "day_kcal_off_target" | "protein_below_target" | "fibre_below_target" | "sodium_high" | "item_disliked" | "recipe_repeated" | "over_budget" | "slot_missing" | "slot_not_in_profile";
+                    path: string;
+                    message: string;
+                }[];
+            };
+            notes: {
+                /** @enum {string} */
+                code: "slot_unfilled" | "day_kcal_off_target" | "protein_below_target" | "variety_relaxed" | "budget_relaxed" | "dislikes_relaxed";
+                localDate: string | null;
+                /** @enum {string|null} */
+                slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime" | null;
+                message: string;
+            }[];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        MealPlanList: {
+            items: {
+                id: string;
+                /** @enum {string} */
+                status: "active" | "archived";
+                /** @enum {string} */
+                source: "template" | "template_adjusted" | "ai" | "ai_adjusted";
+                weekStart: string;
+                version: number;
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                updatedAt: string;
+            }[];
+            nextCursor: string | null;
+        };
+        MealPlanDay: {
+            localDate: string;
+            /** @description 0 = Sunday */
+            weekday: number;
+            training: boolean;
+            totals: components["schemas"]["Nutrients"];
+            delta: {
+                kcal: number | null;
+                proteinG: number;
+            };
+            meals: {
+                /** @enum {string} */
+                slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                name: string;
+                targetKcal: number | null;
+                totals: components["schemas"]["Nutrients"];
+                items: {
+                    index: number;
+                    itemId: string;
+                    /** @enum {string} */
+                    kind: "food" | "recipe";
+                    slug: string | null;
+                    name: string | null;
+                    /** @enum {string|null} */
+                    role: "main" | "staple" | "side" | "snack" | "drink" | "complete" | null;
+                    servingKey: string;
+                    servingLabel: string | null;
+                    /** @description Number of servings */
+                    quantity: number;
+                    grams: number;
+                    nutrients: components["schemas"]["Nutrients"];
+                }[];
+            }[];
+            planId: string;
+            etag: string;
+            version: number;
+            display: components["schemas"]["NutritionDisplay"];
+            targets: {
+                kcal: number | null;
+                proteinG: number;
+                carbsG: number;
+                fatG: number;
+                fibreG: number;
+                waterMl: number | null;
+            };
+        };
+        ShoppingList: {
+            planId: string;
+            from: string | null;
+            to: string | null;
+            days: number;
+            groups: {
+                /** @enum {string} */
+                category: "cereal" | "millet" | "pulse" | "vegetable" | "leafy_vegetable" | "root_tuber" | "fruit" | "dairy" | "egg" | "meat" | "poultry" | "fish" | "seafood" | "nut_seed" | "oil_fat" | "sugar_sweet" | "spice_condiment" | "beverage" | "packaged";
+                items: {
+                    foodId: string;
+                    slug: string;
+                    name: string;
+                    grams: number;
+                }[];
+            }[];
+        };
+        MealAlternatives: {
+            original: {
+                index: number;
+                itemId: string;
+                /** @enum {string} */
+                kind: "food" | "recipe";
+                servingKey: string;
+                /** @description Number of servings */
+                quantity: number;
+                grams: number;
+                nutrients: components["schemas"]["Nutrients"];
+            } | null;
+            alternatives: {
+                index: number;
+                itemId: string;
+                /** @enum {string} */
+                kind: "food" | "recipe";
+                servingKey: string;
+                /** @description Number of servings */
+                quantity: number;
+                grams: number;
+                nutrients: components["schemas"]["Nutrients"];
+                item: components["schemas"]["FoodItemSummary"];
+                kcalDeltaPct: number | null;
+                proteinDeltaG: number;
+            }[];
+        };
+        FoodItemSummary: {
+            id: string;
+            /** @enum {string} */
+            kind: "food" | "recipe";
+            slug: string;
+            name: string;
+            /** @enum {string|null} */
+            category: "cereal" | "millet" | "pulse" | "vegetable" | "leafy_vegetable" | "root_tuber" | "fruit" | "dairy" | "egg" | "meat" | "poultry" | "fish" | "seafood" | "nut_seed" | "oil_fat" | "sugar_sweet" | "spice_condiment" | "beverage" | "packaged" | null;
+            /** @enum {string|null} */
+            role: "main" | "staple" | "side" | "snack" | "drink" | "complete" | null;
+            /** @enum {string} */
+            dietType: "vegetarian" | "eggetarian" | "non_vegetarian" | "vegan";
+            jainFriendly: boolean;
+            allergens: ("milk" | "gluten" | "peanut" | "tree_nut" | "soy" | "egg" | "fish" | "shellfish" | "sesame" | "mustard")[];
+            /** @description Default serving */
+            serving: {
+                key: string;
+                label: string;
+                grams: number;
+                default: boolean;
+            };
+            /** @description Nutrients of the default serving */
+            perServing: {
+                /** @description null when calorie numbers are hidden for this user (display.showCalorieNumbers) */
+                kcal: number | null;
+                proteinG: number;
+                carbsG: number;
+                fatG: number;
+                fibreG: number;
+                sugarG: number;
+                sodiumMg: number;
+            };
+            /** @description ± percent on energy (estimates, cooking, portion size) */
+            uncertaintyPct: number;
+            quality: {
+                /** @description USDA_SR, IFCT2017, label, estimated; recipes: computed */
+                source: string;
+                /** @enum {string|null} */
+                grade: "A" | "B" | "C" | null;
+            };
+            costTier: number;
+        };
+        MealSwapRequest: {
+            /** @description One of the alternatives */
+            itemId: string;
+        };
+        MealPortionRequest: {
+            /** @description Number of servings */
+            quantity: number;
+            servingKey?: string;
+        };
+        NutritionSyncResult: {
+            foodResults: {
+                clientId: string;
+                /** @enum {string} */
+                status: "created" | "updated" | "unchanged" | "stale" | "rejected";
+                id: string | null;
+                /** @description The stored entry (server nutrients); null when rejected */
+                entry: {
+                    id: string;
+                    clientId: string;
+                    localDate: string;
+                    /** @enum {string} */
+                    slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                    /** @enum {string} */
+                    kind: "food" | "recipe" | "custom";
+                    itemId: string | null;
+                    slug: string | null;
+                    name: string | null;
+                    servingKey: string | null;
+                    servingLabel: string | null;
+                    quantity: number;
+                    grams: number | null;
+                    /** @description Server-computed snapshot at log time */
+                    nutrients: {
+                        /** @description null when calorie numbers are hidden for this user (display.showCalorieNumbers) */
+                        kcal: number | null;
+                        proteinG: number;
+                        carbsG: number;
+                        fatG: number;
+                        fibreG: number;
+                        sugarG: number;
+                        sodiumMg: number;
+                    };
+                    uncertaintyPct: number;
+                    /** @enum {string} */
+                    source: "plan" | "search" | "quick_add" | "recent";
+                    planId: string | null;
+                    /** Format: date-time */
+                    loggedAt: string;
+                    deleted: boolean;
+                    /** Format: date-time */
+                    updatedAt: string;
+                } | null;
+                errors: {
+                    path: string;
+                    message: string;
+                }[];
+            }[];
+            waterResults: {
+                clientId: string;
+                /** @enum {string} */
+                status: "created" | "updated" | "unchanged" | "stale" | "rejected";
+                id: string | null;
+                errors: {
+                    path: string;
+                    message: string;
+                }[];
+            }[];
+        };
+        /**
+         * @example {
+         *       "foodEntries": [
+         *         {
+         *           "clientId": "01JFZ3W8T6Q2V9X4K7M1N5P8RD",
+         *           "localDate": "2026-12-24",
+         *           "slot": "breakfast",
+         *           "kind": "recipe",
+         *           "itemId": "665f1c2e8a1b2c3d4e5f6a7b",
+         *           "servingKey": "plate",
+         *           "quantity": 1,
+         *           "source": "search",
+         *           "loggedAt": "2026-12-24T02:30:00.000Z",
+         *           "clientUpdatedAt": "2026-12-24T02:30:00.000Z"
+         *         }
+         *       ],
+         *       "waterEntries": [
+         *         {
+         *           "clientId": "01JFZ3W8T6Q2V9X4K7M1N5P8RE",
+         *           "ml": 250,
+         *           "loggedAt": "2026-12-24T03:00:00.000Z",
+         *           "clientUpdatedAt": "2026-12-24T03:00:00.000Z"
+         *         }
+         *       ]
+         *     }
+         */
+        NutritionSyncRequest: {
+            /** @default [] */
+            foodEntries: {
+                clientId: string;
+                localDate?: string;
+                /** @enum {string} */
+                slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                /** @enum {string} */
+                kind: "food" | "recipe" | "custom";
+                /** @description Food or recipe id (not for custom) */
+                itemId?: string;
+                /** @description Default serving if omitted */
+                servingKey?: string;
+                quantity: number;
+                customName?: string;
+                /** @description Quick add only, per 1 quantity. Library items are always recomputed by the server. */
+                nutrients?: {
+                    kcal?: number;
+                    proteinG?: number;
+                    carbsG?: number;
+                    fatG?: number;
+                    fibreG?: number;
+                    sugarG?: number;
+                    sodiumMg?: number;
+                };
+                /** @enum {string} */
+                source: "plan" | "search" | "quick_add" | "recent";
+                planId?: string;
+                /** Format: date-time */
+                loggedAt: string | null;
+                /** @description true = delete (tombstone) */
+                deleted?: boolean;
+                /** Format: date-time */
+                clientUpdatedAt: string | null;
+            }[];
+            /** @default [] */
+            waterEntries: {
+                clientId: string;
+                localDate?: string;
+                ml: number;
+                /** Format: date-time */
+                loggedAt: string | null;
+                deleted?: boolean;
+                /** Format: date-time */
+                clientUpdatedAt: string | null;
+            }[];
+        };
+        NutritionDay: {
+            localDate: string;
+            display: components["schemas"]["NutritionDisplay"];
+            totals: components["schemas"]["Nutrients"];
+            /** @description Show as "≈ 1,840 kcal ± 9%" */
+            uncertaintyPct: number;
+            kcalRange: {
+                min: number;
+                max: number;
+            } | null;
+            progress: {
+                kcal: {
+                    consumed: number;
+                    target: number;
+                    remaining: number;
+                    pct: number;
+                } | null;
+                proteinG: {
+                    consumed: number;
+                    target: number;
+                    remaining: number;
+                    pct: number;
+                };
+                carbsG: {
+                    consumed: number;
+                    target: number;
+                    remaining: number;
+                    pct: number;
+                };
+                fatG: {
+                    consumed: number;
+                    target: number;
+                    remaining: number;
+                    pct: number;
+                };
+                fibreG: {
+                    consumed: number;
+                    target: number;
+                    remaining: number;
+                    pct: number;
+                };
+            };
+            meals: {
+                /** @enum {string} */
+                slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                name: string;
+                entries: components["schemas"]["FoodLogEntry"][];
+                totals: components["schemas"]["Nutrients"];
+            }[];
+            water: {
+                ml: number;
+                targetMl: number | null;
+                entries: {
+                    id: string;
+                    clientId: string;
+                    ml: number;
+                    /** Format: date-time */
+                    loggedAt: string;
+                }[];
+            };
+            planned: {
+                planId: string;
+                meals: {
+                    /** @enum {string} */
+                    slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                    name: string;
+                    logged: boolean;
+                    totals: components["schemas"]["Nutrients"];
+                    items: {
+                        index: number;
+                        itemId: string;
+                        /** @enum {string} */
+                        kind: "food" | "recipe";
+                        name: string | null;
+                        servingKey: string;
+                        servingLabel: string | null;
+                        /** @description Number of servings */
+                        quantity: number;
+                        grams: number;
+                        nutrients: components["schemas"]["Nutrients"];
+                    }[];
+                }[];
+            } | null;
+        };
+        FoodLogEntry: {
+            id: string;
+            clientId: string;
+            localDate: string;
+            /** @enum {string} */
+            slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+            /** @enum {string} */
+            kind: "food" | "recipe" | "custom";
+            itemId: string | null;
+            slug: string | null;
+            name: string | null;
+            servingKey: string | null;
+            servingLabel: string | null;
+            quantity: number;
+            grams: number | null;
+            /** @description Server-computed snapshot at log time */
+            nutrients: {
+                /** @description null when calorie numbers are hidden for this user (display.showCalorieNumbers) */
+                kcal: number | null;
+                proteinG: number;
+                carbsG: number;
+                fatG: number;
+                fibreG: number;
+                sugarG: number;
+                sodiumMg: number;
+            };
+            uncertaintyPct: number;
+            /** @enum {string} */
+            source: "plan" | "search" | "quick_add" | "recent";
+            planId: string | null;
+            /** Format: date-time */
+            loggedAt: string;
+            deleted: boolean;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        LogPlannedMealRequest: {
+            /** @description One ULID for the meal; item ids are derived from it */
+            clientId: string;
+            planId?: string;
+            localDate: string;
+            /** @enum {string} */
+            slot: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+            /** Format: date-time */
+            loggedAt?: string | null;
+        };
+        RecentFoods: {
+            items: {
+                id: string;
+                /** @enum {string} */
+                kind: "food" | "recipe";
+                slug: string;
+                name: string;
+                /** @enum {string|null} */
+                category: "cereal" | "millet" | "pulse" | "vegetable" | "leafy_vegetable" | "root_tuber" | "fruit" | "dairy" | "egg" | "meat" | "poultry" | "fish" | "seafood" | "nut_seed" | "oil_fat" | "sugar_sweet" | "spice_condiment" | "beverage" | "packaged" | null;
+                /** @enum {string|null} */
+                role: "main" | "staple" | "side" | "snack" | "drink" | "complete" | null;
+                /** @enum {string} */
+                dietType: "vegetarian" | "eggetarian" | "non_vegetarian" | "vegan";
+                jainFriendly: boolean;
+                allergens: ("milk" | "gluten" | "peanut" | "tree_nut" | "soy" | "egg" | "fish" | "shellfish" | "sesame" | "mustard")[];
+                /** @description Default serving */
+                serving: {
+                    key: string;
+                    label: string;
+                    grams: number;
+                    default: boolean;
+                };
+                /** @description Nutrients of the default serving */
+                perServing: {
+                    /** @description null when calorie numbers are hidden for this user (display.showCalorieNumbers) */
+                    kcal: number | null;
+                    proteinG: number;
+                    carbsG: number;
+                    fatG: number;
+                    fibreG: number;
+                    sugarG: number;
+                    sodiumMg: number;
+                };
+                /** @description ± percent on energy (estimates, cooking, portion size) */
+                uncertaintyPct: number;
+                quality: {
+                    /** @description USDA_SR, IFCT2017, label, estimated; recipes: computed */
+                    source: string;
+                    /** @enum {string|null} */
+                    grade: "A" | "B" | "C" | null;
+                };
+                costTier: number;
+                timesLogged: number;
+                /** Format: date-time */
+                lastLoggedAt: string;
+                lastServingKey: string | null;
+                lastQuantity: number;
+            }[];
+        };
+        NutritionHistory: {
+            from: string;
+            to: string;
+            display: components["schemas"]["NutritionDisplay"];
+            targets: {
+                kcal: number | null;
+                proteinG: number;
+                waterMl: number | null;
+            } | null;
+            days: {
+                localDate: string;
+                entries: number;
+                totals: components["schemas"]["Nutrients"];
+                uncertaintyPct: number;
+                waterMl: number;
             }[];
         };
     };

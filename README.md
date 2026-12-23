@@ -3,8 +3,9 @@
 NutriX is an AI fitness and nutrition coach for India. This repository holds the user-facing apps
 and the packages they share. The API lives in [NutriX_Backend](https://github.com/nutrix0/NutriX_Backend).
 
-> **Status:** the Android app covers sign-in, onboarding, health screening, targets and workouts
-> (backend phases 2–4), including offline workout logging. The website and admin dashboard come
+> **Status:** the Android app covers sign-in, onboarding, health screening, targets, workouts and
+> nutrition (backend phases 2–5): offline workout logging, weekly Indian meal plans with swaps and a
+> shopping list, and offline food and water logging. The website and admin dashboard come
 > in later phases (see [the roadmap](docs/plan/08-roadmap.md)).
 
 | Path             | What it is                                                                                    |

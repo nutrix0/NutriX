@@ -28,6 +28,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" options={{ title: t('tabs.today'), tabBarIcon: icon('today-outline') }} />
       <Tabs.Screen name="workouts" options={{ title: t('tabs.workouts'), tabBarIcon: icon('barbell-outline') }} />
+      <Tabs.Screen name="diet" options={{ title: t('tabs.diet'), tabBarIcon: icon('restaurant-outline') }} />
       <Tabs.Screen name="progress" options={{ title: t('tabs.progress'), tabBarIcon: icon('trending-up-outline') }} />
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile'), tabBarIcon: icon('person-circle-outline') }} />
     </Tabs>
