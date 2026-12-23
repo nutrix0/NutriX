@@ -1,0 +1,424 @@
+{
+  "en": {
+    "muscles": {
+      "chest": "Chest",
+      "front_delts": "Front shoulders",
+      "side_delts": "Side shoulders",
+      "rear_delts": "Rear shoulders",
+      "lats": "Lats",
+      "upper_back": "Upper back",
+      "traps": "Traps",
+      "biceps": "Biceps",
+      "triceps": "Triceps",
+      "forearms": "Forearms",
+      "abs": "Abs",
+      "obliques": "Obliques",
+      "lower_back": "Lower back",
+      "glutes": "Glutes",
+      "quads": "Quads",
+      "hamstrings": "Hamstrings",
+      "adductors": "Inner thighs",
+      "calves": "Calves",
+      "hip_flexors": "Hip flexors",
+      "cardio": "Cardio"
+    },
+    "equipment": {
+      "none": "No equipment",
+      "dumbbells": "Dumbbells",
+      "barbell": "Barbell",
+      "kettlebell": "Kettlebell",
+      "resistance_bands": "Resistance bands",
+      "pullup_bar": "Pull-up bar",
+      "bench": "Bench",
+      "yoga_mat": "Yoga mat",
+      "skipping_rope": "Skipping rope",
+      "treadmill": "Treadmill",
+      "stationary_bike": "Exercise bike",
+      "full_gym": "Full gym",
+      "cable": "Cable machine",
+      "machine": "Weight machine",
+      "smith_machine": "Smith machine",
+      "ez_bar": "EZ bar",
+      "dip_bars": "Dip bars",
+      "step_box": "Step or box",
+      "rower": "Rowing machine",
+      "medicine_ball": "Medicine ball"
+    },
+    "locations": {
+      "home": "At home",
+      "gym": "At a gym",
+      "both": "Both"
+    },
+    "categories": {
+      "cereal": "Cereals and flours",
+      "millet": "Millets",
+      "pulse": "Dals and pulses",
+      "vegetable": "Vegetables",
+      "leafy_vegetable": "Leafy greens",
+      "root_tuber": "Roots and tubers",
+      "fruit": "Fruit",
+      "dairy": "Dairy",
+      "egg": "Eggs",
+      "meat": "Meat",
+      "poultry": "Chicken",
+      "fish": "Fish",
+      "seafood": "Seafood",
+      "nut_seed": "Nuts and seeds",
+      "oil_fat": "Oils and ghee",
+      "sugar_sweet": "Sugar and jaggery",
+      "spice_condiment": "Spices and masalas",
+      "beverage": "Drinks",
+      "packaged": "Packaged"
+    },
+    "diet": {
+      "vegan": "Vegan",
+      "vegetarian": "Vegetarian",
+      "eggetarian": "Eggetarian",
+      "non_vegetarian": "Non-vegetarian"
+    },
+    "allergens": {
+      "milk": "milk",
+      "gluten": "gluten",
+      "peanut": "peanut",
+      "tree_nut": "tree nuts",
+      "soy": "soy",
+      "egg": "egg",
+      "fish": "fish",
+      "shellfish": "shellfish",
+      "sesame": "sesame",
+      "mustard": "mustard"
+    },
+    "slots": {
+      "breakfast": "Breakfast",
+      "mid_morning": "Mid-morning",
+      "lunch": "Lunch",
+      "evening_snack": "Evening snack",
+      "dinner": "Dinner",
+      "bedtime": "Bedtime"
+    },
+    "quality": {
+      "usda": "USDA data",
+      "ifct": "Indian Food Composition Tables (IFCT 2017)",
+      "label": "Pack label",
+      "estimated": "Estimated",
+      "computed": "Calculated from ingredients",
+      "other": "Other source",
+      "withGrade": "{source} (grade {grade})"
+    },
+    "kind": {
+      "food": "Food",
+      "recipe": "Dish"
+    },
+    "macros": {
+      "energy": "Energy",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "fibre": "Fibre",
+      "sugar": "Sugar",
+      "sodium": "Sodium"
+    },
+    "cuisines": {
+      "north_indian": "North Indian",
+      "south_indian": "South Indian",
+      "punjabi": "Punjabi",
+      "gujarati": "Gujarati",
+      "maharashtrian": "Maharashtrian",
+      "bengali": "Bengali",
+      "rajasthani": "Rajasthani",
+      "kerala": "Kerala",
+      "tamil": "Tamil",
+      "andhra_telangana": "Andhra / Telangana",
+      "kashmiri": "Kashmiri",
+      "goan": "Goan",
+      "northeast": "North-East",
+      "bihari": "Bihari",
+      "odia": "Odia",
+      "continental": "Continental"
+    },
+    "restrictions": {
+      "no_onion_garlic": "No onion or garlic",
+      "no_beef": "No beef",
+      "no_pork": "No pork",
+      "halal_only": "Halal only",
+      "lactose_free": "Lactose-free",
+      "gluten_free": "Gluten-free",
+      "low_salt": "Low salt",
+      "no_mushroom": "No mushroom"
+    },
+    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "weekdaysLong": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "consents": {
+      "terms": {
+        "title": "Terms of Service",
+        "body": "The agreement for using NutriX."
+      },
+      "privacy_notice": {
+        "title": "Privacy Notice",
+        "body": "How NutriX collects and uses your data."
+      },
+      "health_data_processing": {
+        "title": "Health information",
+        "body": "Use your health answers (conditions, injuries, pregnancy, medication category) to keep workouts and diets safe for you."
+      },
+      "ai_processing": {
+        "title": "AI coach",
+        "body": "Send your questions and relevant profile details to our AI provider to answer you."
+      },
+      "ai_memory": {
+        "title": "AI coach memory",
+        "body": "Let the AI coach remember useful details from past chats."
+      },
+      "marketing_push": {
+        "title": "Offers by notification",
+        "body": "Occasional offers and news as push notifications."
+      },
+      "marketing_email": {
+        "title": "Offers by email",
+        "body": "Occasional offers and news by email."
+      },
+      "personalized_ads": {
+        "title": "Personalised ads",
+        "body": "Show free-plan ads based on your interests instead of general ads."
+      },
+      "analytics": {
+        "title": "Usage analytics",
+        "body": "Share how you use the app so we can improve it."
+      }
+    },
+    "privacyText": {
+      "intro": "You decide what NutriX may use. You can change these any time. Required items are needed to have an account.",
+      "confirmWithdrawHealth": "Withdrawing this deletes your saved health answers now. Your plans will become more conservative. Continue?",
+      "confirmWithdraw": "Withdraw this permission?",
+      "comingSoon": "This feature isn't live yet; your choice is saved for when it launches.",
+      "updatedNotice": "The notice for this was updated. Review and allow again to keep it on.",
+      "reaccept": "Accept updated notice"
+    },
+    "qualitySource": {
+      "USDA_SR": "USDA data",
+      "IFCT2017": "Indian Food Composition Tables (IFCT 2017)",
+      "label": "Pack label",
+      "estimated": "Estimated",
+      "computed": "Calculated from ingredients"
+    },
+    "records": {
+      "max_weight": "Heaviest weight",
+      "e1rm": "Estimated 1-rep max",
+      "max_reps": "Most reps",
+      "max_volume_session": "Most volume in a session",
+      "best_time": "Best time",
+      "max_distance": "Longest distance"
+    }
+  },
+  "hi": {
+    "muscles": {
+      "chest": "छाती",
+      "front_delts": "कंधे (आगे)",
+      "side_delts": "कंधे (बगल)",
+      "rear_delts": "कंधे (पीछे)",
+      "lats": "लैट्स",
+      "upper_back": "ऊपरी पीठ",
+      "traps": "ट्रैप्स",
+      "biceps": "बाइसेप्स",
+      "triceps": "ट्राइसेप्स",
+      "forearms": "कलाई-बाँह",
+      "abs": "पेट",
+      "obliques": "पेट के बगल",
+      "lower_back": "निचली पीठ",
+      "glutes": "कूल्हे",
+      "quads": "जाँघ (आगे)",
+      "hamstrings": "जाँघ (पीछे)",
+      "adductors": "भीतरी जाँघ",
+      "calves": "पिंडली",
+      "hip_flexors": "हिप फ़्लेक्सर",
+      "cardio": "कार्डियो"
+    },
+    "equipment": {
+      "none": "कोई उपकरण नहीं",
+      "dumbbells": "डम्बल",
+      "barbell": "बारबेल",
+      "kettlebell": "केटलबेल",
+      "resistance_bands": "रेज़िस्टेंस बैंड",
+      "pullup_bar": "पुल-अप बार",
+      "bench": "बेंच",
+      "yoga_mat": "योगा मैट",
+      "skipping_rope": "रस्सी (स्किपिंग)",
+      "treadmill": "ट्रेडमिल",
+      "stationary_bike": "एक्सरसाइज़ बाइक",
+      "full_gym": "पूरा जिम",
+      "cable": "केबल मशीन",
+      "machine": "वेट मशीन",
+      "smith_machine": "स्मिथ मशीन",
+      "ez_bar": "ईज़ी बार",
+      "dip_bars": "डिप बार",
+      "step_box": "स्टेप या बॉक्स",
+      "rower": "रोइंग मशीन",
+      "medicine_ball": "मेडिसिन बॉल"
+    },
+    "locations": {
+      "home": "घर पर",
+      "gym": "जिम में",
+      "both": "दोनों"
+    },
+    "categories": {
+      "cereal": "अनाज और आटा",
+      "millet": "मोटे अनाज",
+      "pulse": "दालें",
+      "vegetable": "सब्ज़ियाँ",
+      "leafy_vegetable": "हरी पत्तेदार सब्ज़ियाँ",
+      "root_tuber": "कंद-मूल",
+      "fruit": "फल",
+      "dairy": "दूध और दूध से बनी चीज़ें",
+      "egg": "अंडे",
+      "meat": "मांस",
+      "poultry": "चिकन",
+      "fish": "मछली",
+      "seafood": "समुद्री भोजन",
+      "nut_seed": "मेवे और बीज",
+      "oil_fat": "तेल और घी",
+      "sugar_sweet": "चीनी और गुड़",
+      "spice_condiment": "मसाले",
+      "beverage": "पेय",
+      "packaged": "पैकेट वाला"
+    },
+    "diet": {
+      "vegan": "वीगन",
+      "vegetarian": "शाकाहारी",
+      "eggetarian": "अंडा-शाकाहारी",
+      "non_vegetarian": "मांसाहारी"
+    },
+    "allergens": {
+      "milk": "दूध",
+      "gluten": "ग्लूटेन",
+      "peanut": "मूँगफली",
+      "tree_nut": "मेवे",
+      "soy": "सोया",
+      "egg": "अंडा",
+      "fish": "मछली",
+      "shellfish": "झींगा/शेलफ़िश",
+      "sesame": "तिल",
+      "mustard": "सरसों"
+    },
+    "slots": {
+      "breakfast": "नाश्ता",
+      "mid_morning": "दोपहर से पहले",
+      "lunch": "दोपहर का खाना",
+      "evening_snack": "शाम का नाश्ता",
+      "dinner": "रात का खाना",
+      "bedtime": "सोने से पहले"
+    },
+    "quality": {
+      "usda": "USDA डेटा",
+      "ifct": "भारतीय खाद्य संरचना तालिका (IFCT 2017)",
+      "label": "पैकेट का लेबल",
+      "estimated": "अनुमानित",
+      "computed": "सामग्री से गणना",
+      "other": "अन्य स्रोत",
+      "withGrade": "{source} (ग्रेड {grade})"
+    },
+    "kind": {
+      "food": "खाद्य",
+      "recipe": "व्यंजन"
+    },
+    "macros": {
+      "energy": "ऊर्जा",
+      "protein": "प्रोटीन",
+      "carbs": "कार्ब्स",
+      "fat": "वसा",
+      "fibre": "फ़ाइबर",
+      "sugar": "शक्कर",
+      "sodium": "सोडियम"
+    },
+    "cuisines": {
+      "north_indian": "उत्तर भारतीय",
+      "south_indian": "दक्षिण भारतीय",
+      "punjabi": "पंजाबी",
+      "gujarati": "गुजराती",
+      "maharashtrian": "महाराष्ट्रीयन",
+      "bengali": "बंगाली",
+      "rajasthani": "राजस्थानी",
+      "kerala": "केरल",
+      "tamil": "तमिल",
+      "andhra_telangana": "आंध्र / तेलंगाना",
+      "kashmiri": "कश्मीरी",
+      "goan": "गोवा",
+      "northeast": "पूर्वोत्तर",
+      "bihari": "बिहारी",
+      "odia": "ओड़िया",
+      "continental": "कॉन्टिनेंटल"
+    },
+    "restrictions": {
+      "no_onion_garlic": "प्याज़-लहसुन नहीं",
+      "no_beef": "बीफ़ नहीं",
+      "no_pork": "पोर्क नहीं",
+      "halal_only": "केवल हलाल",
+      "lactose_free": "लैक्टोज़-मुक्त",
+      "gluten_free": "ग्लूटेन-मुक्त",
+      "low_salt": "कम नमक",
+      "no_mushroom": "मशरूम नहीं"
+    },
+    "weekdays": ["रवि", "सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि"],
+    "weekdaysLong": ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"],
+    "consents": {
+      "terms": {
+        "title": "सेवा की शर्तें",
+        "body": "NutriX इस्तेमाल करने का समझौता।"
+      },
+      "privacy_notice": {
+        "title": "गोपनीयता सूचना",
+        "body": "NutriX आपका डेटा कैसे लेता और इस्तेमाल करता है।"
+      },
+      "health_data_processing": {
+        "title": "स्वास्थ्य जानकारी",
+        "body": "आपके स्वास्थ्य जवाबों (बीमारियाँ, चोटें, गर्भावस्था, दवा की श्रेणी) से वर्कआउट और डाइट को आपके लिए सुरक्षित रखना।"
+      },
+      "ai_processing": {
+        "title": "AI कोच",
+        "body": "आपके सवाल और प्रोफ़ाइल की ज़रूरी जानकारी जवाब देने के लिए हमारे AI प्रदाता को भेजना।"
+      },
+      "ai_memory": {
+        "title": "AI कोच की याददाश्त",
+        "body": "AI कोच को पिछली बातचीत की काम की बातें याद रखने देना।"
+      },
+      "marketing_push": {
+        "title": "नोटिफ़िकेशन से ऑफ़र",
+        "body": "कभी-कभार ऑफ़र और ख़बरें पुश नोटिफ़िकेशन से।"
+      },
+      "marketing_email": {
+        "title": "ईमेल से ऑफ़र",
+        "body": "कभी-कभार ऑफ़र और ख़बरें ईमेल से।"
+      },
+      "personalized_ads": {
+        "title": "आपकी पसंद के विज्ञापन",
+        "body": "फ़्री प्लान में आम विज्ञापनों की जगह आपकी रुचि के विज्ञापन दिखाना।"
+      },
+      "analytics": {
+        "title": "इस्तेमाल के आँकड़े",
+        "body": "आप ऐप कैसे इस्तेमाल करते हैं, यह बताना ताकि हम इसे बेहतर बना सकें।"
+      }
+    },
+    "privacyText": {
+      "intro": "NutriX क्या इस्तेमाल करे, यह आप तय करते हैं। इन्हें कभी भी बदल सकते हैं। ज़रूरी विकल्प अकाउंट के लिए आवश्यक हैं।",
+      "confirmWithdrawHealth": "अनुमति वापस लेने पर आपके सेव किए गए स्वास्थ्य जवाब अभी हटा दिए जाएँगे। आपके प्लान ज़्यादा सावधानी वाले हो जाएँगे। आगे बढ़ें?",
+      "confirmWithdraw": "यह अनुमति वापस लें?",
+      "comingSoon": "यह सुविधा अभी शुरू नहीं हुई है; शुरू होने पर आपकी पसंद लागू होगी।",
+      "updatedNotice": "इसकी सूचना बदल गई है। इसे चालू रखने के लिए देखें और फिर से अनुमति दें।",
+      "reaccept": "नई सूचना स्वीकार करें"
+    },
+    "qualitySource": {
+      "USDA_SR": "USDA डेटा",
+      "IFCT2017": "भारतीय खाद्य संरचना तालिका (IFCT 2017)",
+      "label": "पैकेट का लेबल",
+      "estimated": "अनुमानित",
+      "computed": "सामग्री से गणना"
+    },
+    "records": {
+      "max_weight": "सबसे भारी वज़न",
+      "e1rm": "अनुमानित 1-रेप मैक्स",
+      "max_reps": "सबसे ज़्यादा रेप्स",
+      "max_volume_session": "एक सेशन में सबसे ज़्यादा वॉल्यूम",
+      "best_time": "सबसे अच्छा समय",
+      "max_distance": "सबसे लंबी दूरी"
+    }
+  }
+}

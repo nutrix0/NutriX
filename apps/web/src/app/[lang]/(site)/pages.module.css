@@ -1,0 +1,177 @@
+.featureSections {
+  display: grid;
+  gap: 0;
+}
+
+.featureSection {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.7fr) minmax(0, 1.3fr);
+  gap: 40px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.featureSection:first-child {
+  padding-top: 0;
+}
+
+.featureSection .section-title {
+  margin-top: 12px;
+}
+
+.checkList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.checkList li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.checkList svg {
+  color: var(--primary);
+  flex: none;
+  margin-top: 3px;
+}
+
+.later {
+  margin-top: 64px;
+}
+
+.cardHeading {
+  margin: 14px 0 6px;
+}
+
+.parityNotice {
+  margin-top: 40px;
+}
+
+.noticeTitle {
+  font-size: 1.35rem;
+  margin: 0 0 4px;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.banner {
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+}
+
+.plan .checkList {
+  flex: 1;
+}
+
+.planPremium {
+  border-color: var(--accent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 60%, transparent), transparent 40%), var(--surface);
+}
+
+.planTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.planName {
+  font-size: 1.9rem;
+  margin: 0;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 16px 0 4px;
+}
+
+.price .serif-num {
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--text);
+}
+
+.yearly {
+  margin: 0 0 24px;
+  font-weight: 600;
+}
+
+.plan > .checkList {
+  margin-top: 20px;
+}
+
+.planNote {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.faq {
+  margin-top: 72px;
+  max-width: var(--reading);
+}
+
+.faq dl {
+  margin: 0;
+}
+
+.faq dt {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: 24px;
+}
+
+.faq dd {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+}
+
+@media (max-width: 760px) {
+  .featureSection,
+  .plans {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

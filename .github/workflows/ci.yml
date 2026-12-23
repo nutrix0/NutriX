@@ -43,3 +43,10 @@ jobs:
       - name: Web export builds (catches bundling errors)
         run: npx expo export --platform web --output-dir dist
         working-directory: apps/mobile
+      - name: Website builds
+        # CI has no API, so content pages aren't prerendered at build time (they render on first request).
+        run: npm run build -w @nutrix/web
+        env:
+          NUTRIX_API_URL: http://localhost:4000
+          NEXT_PUBLIC_SITE_URL: https://nutrix.example
+          NEXT_TELEMETRY_DISABLED: '1'

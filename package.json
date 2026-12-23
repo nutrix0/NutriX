@@ -16,6 +16,8 @@
     "test": "npm run test --workspaces --if-present",
     "mobile": "npm run start -w @nutrix/mobile",
     "mobile:web": "npm run web -w @nutrix/mobile",
+    "web": "npm run dev -w @nutrix/web",
+    "web:build": "npm run build -w @nutrix/web",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "api:check": "node packages/api/scripts/sync-openapi.mjs --check"
