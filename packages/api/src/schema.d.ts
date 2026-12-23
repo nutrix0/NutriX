@@ -4931,6 +4931,930 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ai/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether AI is available, and your AI allowances */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description AI status */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AiStatus"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/jobs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Status and result of a plan generation job */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Job */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AiJob"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/meal-plans/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate this week's meal plan with AI (asynchronous job) */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description Retries with the same key replay the first response (the job as first created) */
+                    "Idempotency-Key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Meal plan job accepted. Poll GET /v1/ai/jobs/{id} until status is succeeded or failed. When AI is unavailable the job is already succeeded with the standard plan (result.fallbackReason). */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AiJob"];
+                    };
+                };
+                /** @description IDEMPOTENCY_KEY_REQUIRED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description CONSENT_REQUIRED: ai_processing consent not granted */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description ONBOARDING_INCOMPLETE or IDEMPOTENCY_IN_PROGRESS */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description IDEMPOTENCY_KEY_REUSED */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description AI_QUOTA_EXCEEDED (Retry-After and AI-Quota-Reset headers) or RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description SERVICE_UNAVAILABLE */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/workout-plans/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate a workout plan with AI (asynchronous job) */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description Retries with the same key replay the first response (the job as first created) */
+                    "Idempotency-Key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Workout plan job accepted. Poll GET /v1/ai/jobs/{id} until status is succeeded or failed. When AI is unavailable the job is already succeeded with the standard plan (result.fallbackReason). */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AiJob"];
+                    };
+                };
+                /** @description IDEMPOTENCY_KEY_REQUIRED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description CONSENT_REQUIRED: ai_processing consent not granted */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description ONBOARDING_INCOMPLETE or IDEMPOTENCY_IN_PROGRESS */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description IDEMPOTENCY_KEY_REUSED */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description AI_QUOTA_EXCEEDED (Retry-After and AI-Quota-Reset headers) or RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description SERVICE_UNAVAILABLE */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coach/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your coach conversations, most recent first */
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Conversations */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CoachConversationList"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Start a conversation */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CoachConversationCreate"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CoachConversation"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coach/conversations/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Messages of a conversation, newest first (cursor pages back in time) */
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    cursor?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Messages */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CoachMessageList"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Send a message; the reply streams as server-sent events
+         * @description Server-sent events (default; send `Accept: application/json` for one JSON reply instead). Each event is `event: <name>` plus one `data:` line of JSON:
+         *
+         *     - `delta` `{ text }`: reply text, in order. Append.
+         *     - `tool` `{ id, name, ok }`: the coach used a read-only tool (or `propose_plan_change`).
+         *     - `proposal` `CoachProposal`: a validated suggestion card (accept or reject it later).
+         *     - `done` `CoachReply`: the stored user message and reply, proposals, usage and remaining quota. Replace the streamed text with `message.content` (it differs after a refusal).
+         *     - `error` `{ code: "AI_UNAVAILABLE", reason, detail, retryable }`: the reply failed after the stream started. The message is marked `failed`; resend it with the same clientMessageId.
+         *
+         *     Lines starting with `:` are heartbeats. A safety-screened message gets one `delta` with the fixed response and `done` with `safety` set; no model is called.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    /** @description Required. Retries reuse it with the same clientMessageId */
+                    "Idempotency-Key": string;
+                };
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CoachMessageSend"];
+                };
+            };
+            responses: {
+                /** @description The reply: an event stream (text/event-stream), or the finished CoachReply (application/json) */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/event-stream": string;
+                        "application/json": components["schemas"]["CoachReply"];
+                    };
+                };
+                /** @description VALIDATION_FAILED or IDEMPOTENCY_KEY_REQUIRED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description CONSENT_REQUIRED: ai_processing consent not granted */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description IDEMPOTENCY_IN_PROGRESS: this message is still being answered */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description IDEMPOTENCY_KEY_REUSED: the id or key was used for another message */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description AI_QUOTA_EXCEEDED (Retry-After and AI-Quota-Reset headers) or RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description AI_UNAVAILABLE: no provider key on the server, or the daily budget is spent (Retry-After). Nothing is stored */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coach/conversations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a conversation with its messages and suggestions (memories stay) */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coach/proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Coach suggestions (newest 50); pending ones expire after 7 days */
+        get: {
+            parameters: {
+                query?: {
+                    status?: "pending" | "accepted" | "rejected" | "expired" | "stale";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Proposals */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CoachProposalList"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coach/proposals/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept a suggestion: re-validated, then applied through the normal plan and profile services */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Decided */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CoachProposalDecision"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description PROPOSAL_EXPIRED, PROPOSAL_STALE (no longer valid for the current plan; nothing changed) or CONFLICT (already decided) */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coach/proposals/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject a suggestion */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Decided */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CoachProposalDecision"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description PROPOSAL_EXPIRED or CONFLICT (already decided) */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coach/memories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What the coach remembers about you (only with the ai_memory consent) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Memories */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CoachMemoryList"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        /** Forget everything (withdrawing ai_memory consent does this too) */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/coach/memories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Forget one memory */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description NOT_FOUND */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -4978,7 +5902,7 @@ export interface components {
             title: string;
             status: number;
             /** @enum {string} */
-            code: "VALIDATION_FAILED" | "MALFORMED_JSON" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "UNAUTHORIZED" | "TOKEN_EXPIRED" | "INVALID_TOKEN" | "INVALID_REFRESH_TOKEN" | "INVALID_CREDENTIALS" | "INVALID_CODE" | "FORBIDDEN" | "AGE_RESTRICTED" | "CONSENT_REQUIRED" | "EMAIL_ALREADY_REGISTERED" | "NOTICE_VERSION_MISMATCH" | "CONSENT_NOT_WITHDRAWABLE" | "ONBOARDING_INCOMPLETE" | "FEATURE_DISABLED" | "TOO_MANY_ATTEMPTS" | "NOT_FOUND" | "ROUTE_NOT_FOUND" | "CONFLICT" | "PRECONDITION_FAILED" | "PRECONDITION_REQUIRED" | "PLAN_INVALID" | "NO_ACTIVE_PLAN" | "MEAL_PLAN_INVALID" | "NUTRITION_LIBRARY_UNAVAILABLE" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "INTERNAL";
+            code: "VALIDATION_FAILED" | "MALFORMED_JSON" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "UNAUTHORIZED" | "TOKEN_EXPIRED" | "INVALID_TOKEN" | "INVALID_REFRESH_TOKEN" | "INVALID_CREDENTIALS" | "INVALID_CODE" | "FORBIDDEN" | "AGE_RESTRICTED" | "CONSENT_REQUIRED" | "EMAIL_ALREADY_REGISTERED" | "NOTICE_VERSION_MISMATCH" | "CONSENT_NOT_WITHDRAWABLE" | "ONBOARDING_INCOMPLETE" | "FEATURE_DISABLED" | "TOO_MANY_ATTEMPTS" | "NOT_FOUND" | "ROUTE_NOT_FOUND" | "CONFLICT" | "PRECONDITION_FAILED" | "PRECONDITION_REQUIRED" | "PLAN_INVALID" | "NO_ACTIVE_PLAN" | "MEAL_PLAN_INVALID" | "NUTRITION_LIBRARY_UNAVAILABLE" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "RATE_LIMITED" | "AI_QUOTA_EXCEEDED" | "AI_UNAVAILABLE" | "PROPOSAL_EXPIRED" | "PROPOSAL_STALE" | "SERVICE_UNAVAILABLE" | "INTERNAL";
             detail?: string;
             instance?: string;
             requestId?: string;
@@ -5957,6 +6881,17 @@ export interface components {
             status: "draft" | "active" | "archived";
             /** @enum {string} */
             source: "template" | "custom" | "ai" | "ai_adjusted";
+            /** @description How an AI generation job made this plan; null for template, starter and custom plans */
+            generation: {
+                /** @enum {string} */
+                mode: "ai" | "template";
+                model: string | null;
+                promptVersion: string | null;
+                /** @enum {string|null} */
+                fallbackReason: "ai_unavailable" | "budget_exhausted" | "screening_no_ai" | "refused" | "provider_error" | "validation_failed" | null;
+                attempts: number;
+                jobId: string | null;
+            } | null;
             name: string;
             /** @enum {string} */
             goal: "weight_loss" | "fat_loss" | "muscle_gain" | "weight_gain" | "strength" | "general_fitness" | "endurance" | "mobility";
@@ -6754,6 +7689,17 @@ export interface components {
             /** @description Send as If-Match when changing the plan */
             etag: string;
             plannerVersion: string;
+            /** @description How an AI generation job made this plan; null for plans built on first use or regenerated */
+            generation: {
+                /** @enum {string} */
+                mode: "ai" | "template";
+                model: string | null;
+                promptVersion: string | null;
+                /** @enum {string|null} */
+                fallbackReason: "ai_unavailable" | "budget_exhausted" | "screening_no_ai" | "refused" | "provider_error" | "validation_failed" | null;
+                attempts: number;
+                jobId: string | null;
+            } | null;
             /** @description Your targets changed after this plan was built; regenerate to follow them */
             stale: boolean;
             display: components["schemas"]["NutritionDisplay"];
@@ -7310,6 +8256,331 @@ export interface components {
                 uncertaintyPct: number;
                 waterMl: number;
             }[];
+        };
+        /**
+         * @example {
+         *       "enabled": false,
+         *       "reason": "not_configured",
+         *       "tier": "free",
+         *       "quotas": [
+         *         {
+         *           "feature": "coach_chat",
+         *           "period": "day",
+         *           "limit": 10,
+         *           "used": 0,
+         *           "remaining": 10,
+         *           "resetAt": "2026-12-24T00:00:00.000Z"
+         *         }
+         *       ]
+         *     }
+         */
+        AiStatus: {
+            /** @description Whether AI features can be used right now */
+            enabled: boolean;
+            /**
+             * @description Why AI is off: not_configured (no provider key on the server) or budget_exhausted (daily spend cap reached; resets at midnight UTC)
+             * @enum {string|null}
+             */
+            reason: "not_configured" | "budget_exhausted" | null;
+            /** @enum {string} */
+            tier: "free" | "premium";
+            quotas: components["schemas"]["AiQuota"][];
+        };
+        AiQuota: {
+            /** @enum {string} */
+            feature: "meal_plan" | "workout_plan" | "coach_chat";
+            /** @enum {string} */
+            period: "day" | "week" | "month";
+            limit: number;
+            used: number;
+            remaining: number;
+            /**
+             * Format: date-time
+             * @description Start of the next window (UTC)
+             */
+            resetAt: string;
+        };
+        /**
+         * @example {
+         *       "id": "6763f1c2a1b2c3d4e5f60718",
+         *       "kind": "meal_plan",
+         *       "status": "succeeded",
+         *       "stage": "done",
+         *       "progress": 100,
+         *       "result": {
+         *         "planId": "6763f1c2a1b2c3d4e5f60719",
+         *         "mode": "template",
+         *         "model": null,
+         *         "promptVersion": null,
+         *         "fallbackReason": "ai_unavailable",
+         *         "attempts": 0
+         *       },
+         *       "error": null,
+         *       "createdAt": "2026-12-23T10:00:00.000Z",
+         *       "updatedAt": "2026-12-23T10:00:00.400Z",
+         *       "finishedAt": "2026-12-23T10:00:00.400Z"
+         *     }
+         */
+        AiJob: {
+            id: string;
+            /** @enum {string} */
+            kind: "meal_plan" | "workout_plan";
+            /** @enum {string} */
+            status: "queued" | "running" | "succeeded" | "failed";
+            /** @enum {string} */
+            stage: "queued" | "preparing" | "generating" | "repairing" | "escalating" | "saving" | "done";
+            progress: number;
+            result: {
+                /** @description The new active plan (GET /v1/meal-plans/{id} or /v1/workout-plans/{id}) */
+                planId: string;
+                /** @enum {string} */
+                mode: "ai" | "template";
+                model: string | null;
+                promptVersion: string | null;
+                /**
+                 * @description Set when the standard (template) plan was used instead of an AI plan; show it to the user
+                 * @enum {string|null}
+                 */
+                fallbackReason: "ai_unavailable" | "budget_exhausted" | "screening_no_ai" | "refused" | "provider_error" | "validation_failed" | null;
+                /** @description Model calls made */
+                attempts: number;
+            } | null;
+            error: {
+                code: string;
+                message: string;
+            } | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** Format: date-time */
+            finishedAt: string | null;
+        };
+        CoachConversationList: {
+            items: components["schemas"]["CoachConversation"][];
+            nextCursor: string | null;
+        };
+        CoachConversation: {
+            id: string;
+            /** @description From the first message unless given */
+            title: string | null;
+            messageCount: number;
+            /** Format: date-time */
+            lastMessageAt: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        /**
+         * @example {
+         *       "title": "Protein ideas"
+         *     }
+         */
+        CoachConversationCreate: {
+            title?: string;
+        };
+        CoachMessageList: {
+            /** @description Newest first */
+            items: components["schemas"]["CoachMessage"][];
+            /** @description Older messages */
+            nextCursor: string | null;
+        };
+        CoachMessage: {
+            id: string;
+            conversationId: string;
+            /** @enum {string} */
+            role: "user" | "assistant";
+            content: string;
+            /**
+             * @description User messages: pending while answered, failed if the reply failed (resend to retry)
+             * @enum {string}
+             */
+            status: "pending" | "complete" | "failed";
+            clientMessageId: string | null;
+            /** @description Replies: the user message they answer */
+            replyTo: string | null;
+            /** @description Set when the safety screen answered with a fixed response (no model call) */
+            safety: {
+                /** @enum {string} */
+                action: "escalate" | "refuse";
+                /** @enum {string} */
+                category: "self_harm" | "severe_symptoms" | "pregnancy_warning" | "eating_disorder" | "drug_misuse";
+            } | null;
+            proposalIds: string[];
+            /**
+             * @description Why the reply is not (only) the model’s own complete answer
+             * @enum {string|null}
+             */
+            note: "refused" | "max_tokens" | "tool_limit" | "interrupted" | "empty" | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CoachReply: {
+            userMessage: components["schemas"]["CoachMessage"];
+            /** @description The coach reply as stored; replace any streamed text with it */
+            message: {
+                id: string;
+                conversationId: string;
+                /** @enum {string} */
+                role: "user" | "assistant";
+                content: string;
+                /**
+                 * @description User messages: pending while answered, failed if the reply failed (resend to retry)
+                 * @enum {string}
+                 */
+                status: "pending" | "complete" | "failed";
+                clientMessageId: string | null;
+                /** @description Replies: the user message they answer */
+                replyTo: string | null;
+                /** @description Set when the safety screen answered with a fixed response (no model call) */
+                safety: {
+                    /** @enum {string} */
+                    action: "escalate" | "refuse";
+                    /** @enum {string} */
+                    category: "self_harm" | "severe_symptoms" | "pregnancy_warning" | "eating_disorder" | "drug_misuse";
+                } | null;
+                proposalIds: string[];
+                /**
+                 * @description Why the reply is not (only) the model’s own complete answer
+                 * @enum {string|null}
+                 */
+                note: "refused" | "max_tokens" | "tool_limit" | "interrupted" | "empty" | null;
+                /** Format: date-time */
+                createdAt: string;
+            };
+            proposals: components["schemas"]["CoachProposal"][];
+            safety: {
+                /** @enum {string} */
+                action: "escalate" | "refuse";
+                /** @enum {string} */
+                category: "self_harm" | "severe_symptoms" | "pregnancy_warning" | "eating_disorder" | "drug_misuse";
+                response: {
+                    en: string;
+                    hi: string;
+                };
+            } | null;
+            usage: {
+                calls: number;
+                inputTokens: number;
+                outputTokens: number;
+            } | null;
+            /** @description The tightest coach_chat allowance after this message */
+            quota: {
+                /** @enum {string} */
+                feature: "meal_plan" | "workout_plan" | "coach_chat";
+                /** @enum {string} */
+                period: "day" | "week" | "month";
+                limit: number;
+                used: number;
+                remaining: number;
+                /**
+                 * Format: date-time
+                 * @description Start of the next window (UTC)
+                 */
+                resetAt: string;
+            } | null;
+            /** @description True when this is the stored reply to a retried message */
+            replayed: boolean;
+        };
+        /**
+         * @example {
+         *       "id": "6769a1f0c2b4e8a1d0f3b2c1",
+         *       "conversationId": "6769a1f0c2b4e8a1d0f3b2c0",
+         *       "messageId": "6769a1f0c2b4e8a1d0f3b2c2",
+         *       "kind": "meal_swap",
+         *       "status": "pending",
+         *       "change": {
+         *         "kind": "meal_swap",
+         *         "planId": "6769a1f0c2b4e8a1d0f3b2b9",
+         *         "date": "2026-12-24",
+         *         "slot": "dinner",
+         *         "itemIndex": 0,
+         *         "fromItemId": "6769a1f0c2b4e8a1d0f3b2a1",
+         *         "newItemId": "6769a1f0c2b4e8a1d0f3b2a2"
+         *       },
+         *       "preview": {
+         *         "date": "2026-12-24",
+         *         "slot": "dinner",
+         *         "slotName": "Dinner",
+         *         "from": {
+         *           "itemId": "6769a1f0c2b4e8a1d0f3b2a1",
+         *           "name": "Aloo gobi"
+         *         },
+         *         "to": {
+         *           "itemId": "6769a1f0c2b4e8a1d0f3b2a2",
+         *           "name": "Palak paneer",
+         *           "kcalDeltaPct": 4.5,
+         *           "proteinDeltaG": 8.2
+         *         }
+         *       },
+         *       "reason": "Palak paneer adds protein to your dinner.",
+         *       "expiresAt": "2026-12-30T10:00:00.000Z",
+         *       "decidedAt": null,
+         *       "staleReason": null,
+         *       "createdAt": "2026-12-23T10:00:00.000Z"
+         *     }
+         */
+        CoachProposal: {
+            id: string;
+            conversationId: string;
+            /** @description The coach reply that made it */
+            messageId: string;
+            /** @enum {string} */
+            kind: "targets" | "meal_swap" | "exercise_swap";
+            /** @enum {string} */
+            status: "pending" | "accepted" | "rejected" | "expired" | "stale";
+            /** @description The validated change (targets: goal/targetWeightKg/activityLevel; meal_swap; exercise_swap) */
+            change: {
+                [key: string]: unknown;
+            };
+            /** @description Card content computed by the engines: before → after, new targets and deltas */
+            preview: {
+                [key: string]: unknown;
+            };
+            /** @description One sentence from the coach */
+            reason: string;
+            /** Format: date-time */
+            expiresAt: string;
+            /** Format: date-time */
+            decidedAt: string | null;
+            staleReason: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        /**
+         * @example {
+         *       "clientMessageId": "01JFZ8Q4W3M2N6P0R8S1T5V7X9",
+         *       "content": "Kal gym miss ho gaya, ab kya karun?"
+         *     }
+         */
+        CoachMessageSend: {
+            /** @description Client-generated id (e.g. a ULID); a retry with the same id replays the reply */
+            clientMessageId: string;
+            content: string;
+        };
+        CoachProposalList: {
+            items: components["schemas"]["CoachProposal"][];
+        };
+        CoachProposalDecision: {
+            proposal: components["schemas"]["CoachProposal"];
+            /** @description Accept only: { targets } (current targets), { mealPlan } or { workoutPlan } after the change */
+            result?: {
+                [key: string]: unknown;
+            };
+        };
+        CoachMemoryList: {
+            /** @description Whether the ai_memory consent is granted (new memories are kept) */
+            enabled: boolean;
+            items: components["schemas"]["CoachMemory"][];
+        };
+        CoachMemory: {
+            id: string;
+            fact: string;
+            /** @enum {string} */
+            kind: "preference" | "routine" | "constraint" | "goal" | "other";
+            sourceMessageId: string;
+            conversationId: string;
+            /** Format: date-time */
+            createdAt: string;
         };
     };
     responses: never;

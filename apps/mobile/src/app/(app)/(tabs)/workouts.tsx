@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { errorMessage } from '@/api/query';
 import { Button, Card, EmptyState, ErrorState, Loading, Notice, Screen, Text } from '@/components/ui';
+import { GenerateWithAi } from '@/features/ai/GenerateWithAi';
 import { IssueList } from '@/features/workouts/components/IssueList';
 import { SyncBanner } from '@/features/workouts/components/SyncBanner';
 import { confirm } from '@/features/workouts/confirm';
@@ -133,6 +134,7 @@ export default function WorkoutsScreen() {
             loading={rebuild.isPending}
             onPress={() => void onRebuild(true)}
           />
+          <GenerateWithAi kind="workout_plan" />
         </>
       )}
       {others.length ? (

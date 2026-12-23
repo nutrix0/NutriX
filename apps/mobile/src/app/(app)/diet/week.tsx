@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { errorMessage } from '@/api/query';
 import { Button, Card, ErrorState, Loading, Notice, Screen, Text } from '@/components/ui';
+import { GenerateWithAi } from '@/features/ai/GenerateWithAi';
 import { formatGrams, formatNumber } from '@/features/nutrition/format';
 import { dateLabel, portionText, slotName } from '@/features/nutrition/labels';
 import { useCurrentMealPlan, useRegeneratePlan } from '@/features/nutrition/queries';
@@ -78,6 +79,7 @@ export default function WeekPlanScreen() {
           onPress={() => router.push('/diet/shopping')}
         />
       </View>
+      {!offline ? <GenerateWithAi kind="meal_plan" /> : null}
 
       {plan.days.map((d) => (
         <Card key={d.localDate} tone={d.localDate === today ? 'primary' : 'default'}>

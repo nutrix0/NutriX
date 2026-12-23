@@ -1,0 +1,162 @@
+{
+  "title": "Coach",
+  "today": {
+    "title": "Ask your coach",
+    "body": "Questions about today's workout, meals or progress — in English or Hindi.",
+    "open": "Open coach"
+  },
+  "list": {
+    "title": "Coach",
+    "new": "New chat",
+    "proposals": "Suggestions",
+    "emptyTitle": "No chats yet",
+    "emptyBody": "Start a chat to ask about your plan, a missed workout, or what to eat.",
+    "untitled": "New chat",
+    "messages": "{{count}} messages",
+    "delete": "Delete",
+    "deleteConfirmTitle": "Delete this chat?",
+    "deleteConfirmBody": "Its messages are removed. Suggestions you already accepted stay applied.",
+    "loadMore": "Load more"
+  },
+  "chat": {
+    "title": "Chat",
+    "placeholder": "Ask your coach…",
+    "send": "Send",
+    "introTitle": "Hi! How can I help?",
+    "introBody": "I can see your plan, targets and progress. I can suggest changes, but nothing changes until you accept.",
+    "disclaimer": "General fitness guidance, not medical advice.",
+    "thinking": "Thinking…",
+    "loadOlder": "Load older messages",
+    "sending": "Sending…",
+    "failed": "Not sent",
+    "retry": "Retry",
+    "discard": "Remove",
+    "quotaLow": "{{count}} coach messages left until {{time}}.",
+    "tool": {
+      "get_today": "Checking today's plan…",
+      "get_targets": "Checking your targets…",
+      "get_workout_plan": "Checking your workout plan…",
+      "get_meal_plan_day": "Checking your meals…",
+      "search_foods": "Looking up foods…",
+      "search_exercises": "Looking up exercises…",
+      "get_progress": "Checking your progress…",
+      "propose_plan_change": "Preparing a suggestion…",
+      "default": "Checking your data…"
+    },
+    "note": {
+      "refused": "The coach couldn't help with that one.",
+      "max_tokens": "This reply was cut short.",
+      "tool_limit": "The coach stopped early. Ask again to continue.",
+      "interrupted": "The reply was interrupted.",
+      "empty": "The coach didn't reply. Try asking differently."
+    }
+  },
+  "safety": {
+    "title": "Please reach out for support",
+    "teleManas": "Call Tele-MANAS 14416 (free, 24×7)",
+    "emergency": "Emergency: call 112",
+    "doctor": "If this is about your health, please see a doctor."
+  },
+  "proposals": {
+    "title": "Suggestions",
+    "empty": "No suggestions yet. The coach may suggest changes during a chat.",
+    "accept": "Accept",
+    "reject": "No thanks",
+    "kind": {
+      "targets": "Change targets",
+      "meal_swap": "Swap a meal",
+      "exercise_swap": "Swap an exercise"
+    },
+    "status": {
+      "pending": "Waiting for you",
+      "accepted": "Accepted",
+      "rejected": "Declined",
+      "expired": "Expired",
+      "stale": "No longer valid"
+    },
+    "mealSwap": "{{slot}}, {{date}}: {{from}} → {{to}}",
+    "exerciseSwap": "{{day}}: {{from}} → {{to}}",
+    "kcalDelta": "Calories {{value}}%",
+    "proteinDelta": "Protein {{value}} g",
+    "goal": "Goal: {{goal}}",
+    "targetWeight": "Target weight: {{value}} kg",
+    "calories": "Calories: {{value}} kcal/day",
+    "protein": "Protein: {{value}} g/day",
+    "weekly": "About {{value}} kg per week",
+    "expires": "Valid until {{time}}",
+    "staleError": "Your plan changed since this suggestion, so nothing was changed.",
+    "expiredError": "This suggestion has expired.",
+    "accepted": "Done — your plan is updated.",
+    "decided": "This suggestion was already answered."
+  },
+  "memories": {
+    "title": "Coach memories",
+    "intro": "Things the coach remembers to personalise advice. Only kept while “AI memory” is on in Privacy.",
+    "off": "AI memory is off, so nothing new is remembered.",
+    "empty": "Nothing remembered yet.",
+    "delete": "Forget",
+    "deleteAll": "Forget everything",
+    "deleteAllTitle": "Forget all memories?",
+    "deleteAllBody": "The coach will no longer remember these facts. This can't be undone.",
+    "kind": {
+      "preference": "Preference",
+      "routine": "Routine",
+      "constraint": "Constraint",
+      "goal": "Goal",
+      "other": "Other"
+    }
+  },
+  "settingsRow": "Coach memories",
+  "generate": {
+    "mealTitle": "Generate this week's meals with AI",
+    "workoutTitle": "Generate a workout plan with AI",
+    "mealBody": "The AI picks dishes for your diet, cuisines and budget; NutriX then checks portions, allergies and safety.",
+    "workoutBody": "The AI picks exercises for your goal and setup; NutriX then checks safety, volume and time.",
+    "quota_day": "AI plans left today: {{count}}",
+    "quota_week": "AI plans left this week: {{count}}",
+    "quota_month": "AI plans left this month: {{count}}",
+    "start": "Generate",
+    "progressLabel": "Plan generation progress",
+    "stage": {
+      "queued": "Waiting to start…",
+      "preparing": "Gathering your preferences…",
+      "generating": "Creating your plan…",
+      "repairing": "Fixing a few details…",
+      "escalating": "Trying a second time…",
+      "saving": "Saving your plan…",
+      "done": "Done"
+    },
+    "aiReady": "Your AI plan is ready.",
+    "standardReady": "A standard plan was made instead",
+    "fallback": {
+      "ai_unavailable": "The AI isn't available right now, so NutriX made your plan with its standard rules.",
+      "budget_exhausted": "The AI has reached today's limit, so NutriX made your plan with its standard rules.",
+      "screening_no_ai": "Because of your health screening, plans are made with NutriX's standard, safety-checked rules.",
+      "refused": "The AI couldn't make this plan, so NutriX used its standard rules.",
+      "provider_error": "The AI service had a problem, so NutriX used its standard rules.",
+      "validation_failed": "The AI's plan didn't pass NutriX's safety checks, so the standard plan was used."
+    },
+    "open": "View plan"
+  },
+  "errors": {
+    "unavailable": {
+      "title": "The coach is resting",
+      "body": "AI features aren't available right now. Your plans and logs still work.",
+      "bodyAt": "AI features are back at {{time}}. Your plans and logs still work."
+    },
+    "consent": {
+      "title": "Permission needed",
+      "body": "To use AI features, allow AI processing in Privacy settings.",
+      "action": "Open privacy settings"
+    },
+    "quota": {
+      "title": "AI allowance used up",
+      "body": "You've used your AI allowance for now.",
+      "bodyAt": "You've used your AI allowance. It resets at {{time}}."
+    },
+    "busy": { "title": "Still working", "body": "Your last message is still being answered. Try again in a moment." },
+    "network": { "title": "Not sent", "body": "Couldn't reach NutriX. Check your connection and try again." },
+    "reused": { "title": "Couldn't send", "body": "Please remove this message and send it again." },
+    "other": { "title": "Something went wrong", "body": "Please try again." }
+  }
+}

@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/auth/AuthProvider';
 import { Button, Card, Notice, Screen, Text } from '@/components/ui';
+import { MemoriesRow } from '@/features/coach/components/MemoriesRow';
 import { formatDateTime } from '@/features/profile/hooks';
 import { SettingsGroup, SettingsRow } from '@/features/profile/SettingsRow';
 import { config } from '@/lib/config';
@@ -101,6 +102,7 @@ export default function ProfileTab() {
           hint={t('links.privacyHint')}
           onPress={() => router.push('/settings/privacy')}
         />
+        <MemoriesRow />
       </SettingsGroup>
 
       <SettingsGroup title={t('sections.account')}>
