@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { errorMessage } from '@/api/query';
 import { Button, Card, ErrorState, Loading, Notice, Screen, Text } from '@/components/ui';
+import { AdPrivacyChoices } from '@/features/billing/components/AdPrivacyChoices';
 import {
   formatDateTime,
   useConsents,
@@ -113,6 +114,7 @@ export default function Privacy() {
           .sort((a, b) => Number(a.required) - Number(b.required))
           .map((c) => <ConsentCard key={c.purpose} consent={c} />)
       )}
+      <AdPrivacyChoices />
     </Screen>
   );
 }

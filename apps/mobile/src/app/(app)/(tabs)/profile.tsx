@@ -12,6 +12,7 @@ import { config } from '@/lib/config';
 import { unregisterPush } from '@/features/progress/push';
 import { useTheme } from '@/theme/ThemeProvider';
 import { DeletionBanner } from '@/features/privacy/components/DeletionNotices';
+import { PremiumBadge, PremiumRow } from '@/features/billing/components/PremiumRow';
 
 export default function ProfileTab() {
   const { t } = useTranslation('profile');
@@ -48,6 +49,7 @@ export default function ProfileTab() {
             <Text variant="caption" color="textMuted">
               {t('memberSince', { date: formatDateTime(user.createdAt, false) })}
             </Text>
+            <PremiumBadge />
           </View>
           {user.emailVerified ? (
             <View style={styles.badge} accessibilityLabel={t('verified')}>
@@ -70,6 +72,8 @@ export default function ProfileTab() {
           />
         </Notice>
       ) : null}
+
+      <PremiumRow />
 
       <SettingsGroup title={t('sections.you')}>
         <SettingsRow

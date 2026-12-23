@@ -25,6 +25,7 @@
   margin: 0 0 24px;
   display: grid;
   gap: 12px;
+  align-content: start;
 }
 
 .checkList li {
@@ -110,7 +111,7 @@
   margin: 16px 0 4px;
 }
 
-.price .serif-num {
+.price :global(.serif-num) {
   font-size: 3.4rem;
   line-height: 1;
   color: var(--text);
@@ -123,6 +124,17 @@
 
 .plan > .checkList {
   margin-top: 20px;
+}
+
+.notYet svg {
+  opacity: 0.45;
+}
+
+.planButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .planNote {

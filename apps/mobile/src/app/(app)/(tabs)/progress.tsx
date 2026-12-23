@@ -22,6 +22,7 @@ import type { SummaryRange } from '@/features/progress/types';
 import { addDays, localDate } from '@/lib/dates';
 import { useTheme } from '@/theme/ThemeProvider';
 import { TOUCH_TARGET } from '@/theme/tokens';
+import { AdSlot } from '@/features/billing/components/AdSlot';
 
 /** Progress: one week or month at a time — weight trend, food, water, workouts, recovery, activity, badges. */
 export default function ProgressScreen() {
@@ -129,6 +130,7 @@ export default function ProgressScreen() {
           <WeightCard summary={s} />
           <FoodCard summary={s} />
           <WaterCard summary={s} />
+          <AdSlot screen="progress" />
           <WorkoutsCard summary={s} />
           <RecoveryCard summary={s} />
           <ActivityCard summary={s} />

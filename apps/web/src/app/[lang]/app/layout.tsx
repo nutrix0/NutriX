@@ -9,10 +9,12 @@ import { ActionForm } from '@/components/forms/ActionForm';
 import { SubmitButton } from '@/components/forms/SubmitButton';
 import { fmt, getDict } from '@/i18n';
 import { authed } from '@/lib/auth/session';
+import { getEntitlement } from '@/lib/billing-api';
 import { date } from '@/lib/format';
 import { isLocale, localePath, type Locale } from '@/lib/locale';
 import { getMe } from '@/lib/me';
 import styles from '@/components/app/app.module.css';
+import billing from '@/components/billing/billing.module.css';
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -25,6 +27,10 @@ export default async function AppLayout({ children, params }: LayoutProps<'/[lan
     locale,
     async (api) => (await api.GET('/v1/notifications/unread-count')).data?.unreadCount ?? 0,
   ).catch(() => 0);
+  // The badge is a nicety: if billing can't be reached the dashboard still renders.
+  const premium = await getEntitlement(locale)
+    .then((e) => e.tier === 'premium')
+    .catch(() => false);
   const p = (path: string) => localePath(locale, path);
   const n = d.app.nav;
   const items: NavItem[] = [
@@ -35,6 +41,7 @@ export default async function AppLayout({ children, params }: LayoutProps<'/[lan
     { href: p('/app/progress'), label: n.progress, icon: 'chart' },
     { href: p('/app/reports'), label: n.reports, icon: 'download' },
     { href: p('/app/inbox'), label: n.inbox, icon: 'bell', badge: unread },
+    { href: p('/app/billing'), label: n.billing, icon: 'card' },
     { href: p('/app/privacy'), label: n.privacy, icon: 'shield' },
     { href: p('/app/settings'), label: n.settings, icon: 'lock' },
   ];
@@ -49,6 +56,7 @@ export default async function AppLayout({ children, params }: LayoutProps<'/[lan
       <aside className={styles.sidebar}>
         <div className={styles.brand}>
           <Logo href={p('/app')} />
+          {premium ? <span className={billing.premiumBadge}>{d.app.billing.premiumBadge}</span> : null}
         </div>
         <AppNav items={items} label={n.label} />
         <div className={styles.sidebarFoot}>

@@ -7594,6 +7594,723 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/billing/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Premium plans and prices (public)
+         * @description Prices are in paise and include GST. `providers.*.available` says which stores can sell on this server right now. Benefits marked `available: false` arrive when the feature is switched on.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Plans */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BillingPlans"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/billing/entitlement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Your plan: free or Premium, from which store, until when
+         * @description Combines web (Razorpay), Google Play and staff grants; the highest active one wins. `status` is shown even on the free tier (e.g. `on_hold` after failed renewals) so the app can say what to fix.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Entitlement */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Entitlement"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/billing/razorpay/subscriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start a web subscription (Razorpay Checkout)
+         * @description Returns what Razorpay Checkout needs (`subscription_id`, `key`). An unpaid checkout from the last day for the same plan is reused. Requires `Idempotency-Key`.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "idempotency-key": string;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateRazorpaySubscription"];
+                };
+            };
+            responses: {
+                /** @description Checkout details */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RazorpayCheckout"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description ALREADY_SUBSCRIBED */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description PAYMENT_PROVIDER_ERROR: the store could not be reached */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description SERVICE_UNAVAILABLE: this payment method is not configured */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/billing/razorpay/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm a finished checkout (Checkout success handler fields) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["VerifyRazorpayCheckout"];
+                };
+            };
+            responses: {
+                /** @description Entitlement after the payment */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Entitlement"];
+                    };
+                };
+                /** @description INVALID_SIGNATURE or VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not your subscription */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description PAYMENT_PROVIDER_ERROR: the store could not be reached */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description SERVICE_UNAVAILABLE: this payment method is not configured */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/billing/razorpay/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel the web subscription (by default at the end of the paid period) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CancelRazorpaySubscription"];
+                };
+            };
+            responses: {
+                /** @description Entitlement after cancelling */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Entitlement"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description No web subscription */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description PAYMENT_PROVIDER_ERROR: the store could not be reached */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description SERVICE_UNAVAILABLE: this payment method is not configured */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/billing/play/purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report a Google Play subscription purchase (verified with Google, then acknowledged)
+         * @description Send after every successful purchase and on app start for restored purchases. Returns 503 while Google Play billing is not configured on the server (hide Play purchase then).
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RegisterPlayPurchase"];
+                };
+            };
+            responses: {
+                /** @description Entitlement */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Entitlement"];
+                    };
+                };
+                /** @description VALIDATION_FAILED: Google Play does not recognise this purchase */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description PURCHASE_IN_USE: belongs to another NutriX account */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description PAYMENT_PROVIDER_ERROR: the store could not be reached */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description SERVICE_UNAVAILABLE: this payment method is not configured */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/billing/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payment history (newest first) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Payments */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PaymentList"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/billing/payments/{id}/receipt.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payment receipt as a PDF (web payments; not a GST tax invoice) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description PDF attachment */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/pdf": string;
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description No receipt for this payment */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ads/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Where the app may show ads, and which ad units to use
+         * @description Signed-in Premium users get `enabled: false` (reason `premium`). Ads are never shown on these screens: workout_session, onboarding, health, coach, privacy, paywall, billing, settings. Only non-personalised ads. Optional bearer token.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Ads config */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AdsConfig"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/webhooks/razorpay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Razorpay webhook (signed with X-Razorpay-Signature)
+         * @description Subscription and payment events. De-duplicated by X-Razorpay-Event-Id; state always comes from a fresh fetch, so delivery order does not matter. Non-2xx makes Razorpay retry.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Acknowledged */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WebhookAck"];
+                    };
+                };
+                /** @description INVALID_SIGNATURE */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description SERVICE_UNAVAILABLE: this payment method is not configured */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/webhooks/play-rtdn": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Google Play real-time developer notifications (Pub/Sub push, OIDC-authenticated) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Acknowledged */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WebhookAck"];
+                    };
+                };
+                /** @description Bad push token */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description SERVICE_UNAVAILABLE: this payment method is not configured */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/webhooks/admob-ssv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * AdMob rewarded-ad server-side verification callback (ECDSA-signed query)
+         * @description Rewards are off (`rewarded.enabled: false`) until there is something to spend credits on; verified callbacks are then acknowledged and ignored.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Verified */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            status: "credited" | "duplicate" | "ignored";
+                        };
+                    };
+                };
+                /** @description Bad signature */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -7641,7 +8358,7 @@ export interface components {
             title: string;
             status: number;
             /** @enum {string} */
-            code: "VALIDATION_FAILED" | "MALFORMED_JSON" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "UNAUTHORIZED" | "TOKEN_EXPIRED" | "INVALID_TOKEN" | "INVALID_REFRESH_TOKEN" | "INVALID_CREDENTIALS" | "INVALID_CODE" | "INVALID_LINK" | "FORBIDDEN" | "AGE_RESTRICTED" | "CONSENT_REQUIRED" | "EMAIL_ALREADY_REGISTERED" | "NOTICE_VERSION_MISMATCH" | "CONSENT_NOT_WITHDRAWABLE" | "ONBOARDING_INCOMPLETE" | "FEATURE_DISABLED" | "TOO_MANY_ATTEMPTS" | "NOT_FOUND" | "ROUTE_NOT_FOUND" | "CONFLICT" | "PRECONDITION_FAILED" | "PRECONDITION_REQUIRED" | "PLAN_INVALID" | "NO_ACTIVE_PLAN" | "MEAL_PLAN_INVALID" | "NUTRITION_LIBRARY_UNAVAILABLE" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "RATE_LIMITED" | "AI_QUOTA_EXCEEDED" | "AI_UNAVAILABLE" | "PROPOSAL_EXPIRED" | "PROPOSAL_STALE" | "SERVICE_UNAVAILABLE" | "INTERNAL";
+            code: "VALIDATION_FAILED" | "MALFORMED_JSON" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "UNAUTHORIZED" | "TOKEN_EXPIRED" | "INVALID_TOKEN" | "INVALID_REFRESH_TOKEN" | "INVALID_CREDENTIALS" | "INVALID_CODE" | "INVALID_LINK" | "FORBIDDEN" | "AGE_RESTRICTED" | "CONSENT_REQUIRED" | "EMAIL_ALREADY_REGISTERED" | "NOTICE_VERSION_MISMATCH" | "CONSENT_NOT_WITHDRAWABLE" | "ONBOARDING_INCOMPLETE" | "FEATURE_DISABLED" | "TOO_MANY_ATTEMPTS" | "NOT_FOUND" | "ROUTE_NOT_FOUND" | "CONFLICT" | "PRECONDITION_FAILED" | "PRECONDITION_REQUIRED" | "PLAN_INVALID" | "NO_ACTIVE_PLAN" | "MEAL_PLAN_INVALID" | "NUTRITION_LIBRARY_UNAVAILABLE" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "RATE_LIMITED" | "AI_QUOTA_EXCEEDED" | "AI_UNAVAILABLE" | "PROPOSAL_EXPIRED" | "PROPOSAL_STALE" | "ALREADY_SUBSCRIBED" | "PURCHASE_IN_USE" | "INVALID_SIGNATURE" | "PAYMENT_PROVIDER_ERROR" | "SERVICE_UNAVAILABLE" | "INTERNAL";
             detail?: string;
             instance?: string;
             requestId?: string;
@@ -7686,6 +8403,17 @@ export interface components {
                 nextStep: string | null;
             };
             createdAt: string;
+            /** @description Free or Premium; details in GET /v1/billing/entitlement */
+            entitlement: {
+                /** @enum {string} */
+                tier: "free" | "premium";
+                /** @enum {string|null} */
+                status: "active" | "grace" | "on_hold" | "paused" | "cancelled" | "expired" | null;
+                /** @enum {string|null} */
+                planId: "premium_monthly" | "premium_yearly" | null;
+                currentPeriodEnd: string | null;
+                cancelAtPeriodEnd: boolean;
+            };
             /** @description When the account is scheduled to be permanently deleted (ISO instant), or null. While set, show a banner with "Cancel deletion" (DELETE /v1/privacy/deletion). */
             deletionScheduledFor: string | null;
         };
@@ -11111,6 +11839,207 @@ export interface components {
                 hi: string | null;
             };
             updatedAt: string | null;
+        };
+        BillingPlans: {
+            /** @enum {string} */
+            currency: "INR";
+            plans: {
+                /** @enum {string} */
+                id: "premium_monthly" | "premium_yearly";
+                /** @enum {string} */
+                period: "monthly" | "yearly";
+                /** @description Price in paise, GST included (2900 = ₹29) */
+                amountPaise: number;
+                /** @enum {string} */
+                currency: "INR";
+                perMonthPaise: number;
+                /** @description Compared with paying monthly for a year */
+                savingsPercent: number;
+                name: {
+                    en: string;
+                    hi: string;
+                };
+                providers: {
+                    razorpay: {
+                        available: boolean;
+                    };
+                    play: {
+                        available: boolean;
+                        productId: string;
+                        basePlanId: string;
+                    };
+                };
+            }[];
+            benefits: {
+                en: string;
+                hi: string;
+                key: string;
+                /** @description false: part of Premium once the feature is switched on (AI is off) */
+                available: boolean;
+            }[];
+            taxNote: {
+                en: string;
+                hi: string;
+            };
+        };
+        /**
+         * @example {
+         *       "tier": "premium",
+         *       "source": "razorpay",
+         *       "status": "active",
+         *       "planId": "premium_monthly",
+         *       "currentPeriodEnd": "2027-01-23T10:00:00.000Z",
+         *       "cancelAtPeriodEnd": false,
+         *       "graceUntil": null,
+         *       "features": {
+         *         "adFree": true,
+         *         "aiCoachDailyMessages": 30,
+         *         "aiCoachMonthlyMessages": 400,
+         *         "aiMealPlansPerWeek": 4,
+         *         "aiWorkoutPlansPerWeek": 1,
+         *         "weeklyAiAnalysis": true
+         *       },
+         *       "playAccountId": "5f1c…",
+         *       "pendingCheckout": null
+         *     }
+         */
+        Entitlement: {
+            /** @enum {string} */
+            tier: "free" | "premium";
+            /** @enum {string|null} */
+            source: "razorpay" | "play" | "grant" | null;
+            /** @enum {string|null} */
+            status: "active" | "grace" | "on_hold" | "paused" | "cancelled" | "expired" | null;
+            /** @enum {string|null} */
+            planId: "premium_monthly" | "premium_yearly" | null;
+            currentPeriodEnd: string | null;
+            cancelAtPeriodEnd: boolean;
+            graceUntil: string | null;
+            features: components["schemas"]["TierFeatures"];
+            /** @description Pass as obfuscatedAccountId to the Google Play purchase flow */
+            playAccountId: string;
+            /** @description A web checkout that has not been paid yet */
+            pendingCheckout: {
+                subscriptionId: string;
+                /** @enum {string} */
+                planId: "premium_monthly" | "premium_yearly";
+            } | null;
+        };
+        TierFeatures: {
+            adFree: boolean;
+            aiCoachDailyMessages: number;
+            aiCoachMonthlyMessages: number | null;
+            aiMealPlansPerWeek: number;
+            aiWorkoutPlansPerWeek: number;
+            weeklyAiAnalysis: boolean;
+        };
+        RazorpayCheckout: {
+            /** @description Pass as subscription_id to Razorpay Checkout */
+            subscriptionId: string;
+            /** @description Razorpay key id (public) for Checkout */
+            keyId: string;
+            name: string;
+            description: string;
+            prefill: {
+                email: string;
+            };
+            notes: {
+                [key: string]: string;
+            };
+        };
+        /**
+         * @example {
+         *       "planId": "premium_monthly"
+         *     }
+         */
+        CreateRazorpaySubscription: {
+            /** @enum {string} */
+            planId: "premium_monthly" | "premium_yearly";
+        };
+        VerifyRazorpayCheckout: {
+            razorpay_payment_id: string;
+            razorpay_subscription_id: string;
+            razorpay_signature: string;
+        };
+        CancelRazorpaySubscription: {
+            /** @default true */
+            atPeriodEnd: boolean;
+        };
+        RegisterPlayPurchase: {
+            productId: string;
+            purchaseToken: string;
+        };
+        PaymentList: {
+            items: components["schemas"]["Payment"][];
+        };
+        Payment: {
+            id: string;
+            /** @enum {string} */
+            provider: "razorpay" | "play";
+            /** @enum {string} */
+            planId: "premium_monthly" | "premium_yearly";
+            amountPaise: number;
+            refundedPaise: number;
+            currency: string;
+            /** @enum {string} */
+            status: "captured" | "failed" | "refunded" | "partially_refunded";
+            method: string | null;
+            failureReason: string | null;
+            paidAt: string;
+            receiptNumber: string | null;
+            /** @description NutriX receipts are for web payments; Google Play emails its own */
+            receiptAvailable: boolean;
+        };
+        AdsConfig: {
+            enabled: boolean;
+            /** @enum {string|null} */
+            reason: "premium" | "disabled" | "not_configured" | null;
+            /** @enum {string} */
+            provider: "admob";
+            testMode: boolean;
+            /** @enum {boolean} */
+            nonPersonalizedOnly: true;
+            placements: {
+                today_banner?: {
+                    enabled: boolean;
+                    /** @enum {string} */
+                    format: "banner" | "native";
+                    unitId: string | null;
+                };
+                progress_native?: {
+                    enabled: boolean;
+                    /** @enum {string} */
+                    format: "banner" | "native";
+                    unitId: string | null;
+                };
+                diet_banner?: {
+                    enabled: boolean;
+                    /** @enum {string} */
+                    format: "banner" | "native";
+                    unitId: string | null;
+                };
+                workout_history_banner?: {
+                    enabled: boolean;
+                    /** @enum {string} */
+                    format: "banner" | "native";
+                    unitId: string | null;
+                };
+            };
+            blockedScreens: string[];
+            frequency: {
+                maxPerScreen: number;
+                minRefreshSeconds: number;
+                /** @enum {boolean} */
+                interstitials: false;
+            };
+            rewarded: {
+                enabled: boolean;
+                unitId: string | null;
+            };
+        };
+        WebhookAck: {
+            /** @enum {string} */
+            status: "processed" | "ignored" | "duplicate";
         };
     };
     responses: never;

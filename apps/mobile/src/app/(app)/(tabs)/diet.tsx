@@ -17,6 +17,7 @@ import type { MealPlan } from '@/features/nutrition/types';
 import { confirm } from '@/features/workouts/confirm';
 import { tap } from '@/features/workouts/haptics';
 import { localDate } from '@/lib/dates';
+import { AdSlot } from '@/features/billing/components/AdSlot';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -153,6 +154,8 @@ export default function DietScreen() {
           <Button title={t('meal.log')} onPress={() => router.push({ pathname: '/diet/log', params: { date } })} />
         </Card>
       ) : null}
+
+      <AdSlot screen="diet" />
 
       <View style={{ gap: 8 }}>
         <Button title={t('links.week')} variant="secondary" onPress={() => router.push('/diet/week')} />

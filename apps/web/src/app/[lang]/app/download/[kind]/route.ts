@@ -5,7 +5,7 @@ import { addDays, isLocalDate, todayIn } from '@/lib/format';
 import { isLocale, localePath, type Locale } from '@/lib/locale';
 
 /** Files the dashboard can download. Each streams straight from the API; nothing is stored here. */
-const KINDS = ['progress-csv', 'report-week', 'report-month', 'my-data'] as const;
+const KINDS = ['progress-csv', 'report-week', 'report-month', 'my-data', 'receipt'] as const;
 type Kind = (typeof KINDS)[number];
 
 const PASS_HEADERS = ['content-type', 'content-disposition', 'content-length'];
@@ -16,11 +16,13 @@ export async function GET(req: NextRequest, { params }: RouteContext<'/[lang]/ap
   if (!(KINDS as readonly string[]).includes(kind)) return new NextResponse('Not found', { status: 404 });
   const api = await sessionApi(locale);
   const dateParam = req.nextUrl.searchParams.get('date');
+  const id = req.nextUrl.searchParams.get('id') ?? '';
+  if (kind === 'receipt' && !/^[0-9a-f]{24}$/.test(id)) return new NextResponse('Not found', { status: 404 });
   try {
     const me = (await api.GET('/v1/me')).data;
     const today = todayIn(me?.timezone ?? 'Asia/Kolkata');
     const date = isLocalDate(dateParam) && dateParam <= today ? dateParam : today;
-    const res = await fetchFile(api, kind as Kind, date);
+    const res = await fetchFile(api, kind as Kind, date, id);
     if (!res.ok || !res.body) return failure(req, locale, res.status);
     const headers = new Headers({ 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' });
     for (const h of PASS_HEADERS) {
@@ -35,7 +37,12 @@ export async function GET(req: NextRequest, { params }: RouteContext<'/[lang]/ap
   }
 }
 
-async function fetchFile(api: Awaited<ReturnType<typeof sessionApi>>, kind: Kind, date: string): Promise<Response> {
+async function fetchFile(
+  api: Awaited<ReturnType<typeof sessionApi>>,
+  kind: Kind,
+  date: string,
+  id: string,
+): Promise<Response> {
   switch (kind) {
     case 'progress-csv':
       return (
@@ -54,6 +61,9 @@ async function fetchFile(api: Awaited<ReturnType<typeof sessionApi>>, kind: Kind
       ).response;
     case 'my-data':
       return (await api.GET('/v1/privacy/export', { parseAs: 'stream' })).response;
+    case 'receipt':
+      return (await api.GET('/v1/billing/payments/{id}/receipt.pdf', { params: { path: { id } }, parseAs: 'stream' }))
+        .response;
   }
 }
 

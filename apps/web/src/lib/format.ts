@@ -106,3 +106,7 @@ export function readingMinutes(text: string): number {
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
 }
+
+/** The calendar date of an instant in a time zone, e.g. a renewal at 18:30 UTC is the next day in India. */
+export const instantDate = (locale: Locale, iso: string, timeZone = 'Asia/Kolkata'): string =>
+  date(locale, todayIn(timeZone, new Date(iso)));

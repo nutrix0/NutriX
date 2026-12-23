@@ -24,6 +24,7 @@ import { useStartWorkout } from '@/features/workouts/useStartWorkout';
 import { localDate } from '@/lib/dates';
 import { useTheme } from '@/theme/ThemeProvider';
 import { DeletionBanner } from '@/features/privacy/components/DeletionNotices';
+import { AdSlot } from '@/features/billing/components/AdSlot';
 
 function greetingKey(hour: number): 'morning' | 'afternoon' | 'evening' {
   if (hour < 12) return 'morning';
@@ -214,6 +215,7 @@ export default function TodayScreen() {
       <TargetsCard />
       <TodayNutritionCard />
       <TodayProgress />
+      <AdSlot screen="today" />
       <CoachCard />
       {calendar.data ? (
         <View style={{ gap: spacing.md }}>

@@ -4,6 +4,7 @@ import { initReactI18next } from 'react-i18next';
 import { queryClient } from '@/api/query';
 import { storage } from '@/lib/storage';
 import enAuth from './locales/en/auth.json';
+import enBilling from './locales/en/billing.json';
 import enCoach from './locales/en/coach.json';
 import enCommon from './locales/en/common.json';
 import enHealth from './locales/en/health.json';
@@ -15,6 +16,7 @@ import enProgress from './locales/en/progress.json';
 import enTargets from './locales/en/targets.json';
 import enWorkouts from './locales/en/workouts.json';
 import hiAuth from './locales/hi/auth.json';
+import hiBilling from './locales/hi/billing.json';
 import hiCoach from './locales/hi/coach.json';
 import hiCommon from './locales/hi/common.json';
 import hiHealth from './locales/hi/health.json';
@@ -39,6 +41,7 @@ export const NAMESPACES = [
   'coach',
   'profile',
   'progress',
+  'billing',
 ] as const;
 const KEY = 'nutrix.language';
 
@@ -55,6 +58,7 @@ export const resources = {
     coach: enCoach,
     profile: enProfile,
     progress: enProgress,
+    billing: enBilling,
   },
   hi: {
     common: hiCommon,
@@ -68,6 +72,7 @@ export const resources = {
     coach: hiCoach,
     profile: hiProfile,
     progress: hiProgress,
+    billing: hiBilling,
   },
 } as const;
 

@@ -1,0 +1,75 @@
+{
+  "title": "NutriX Premium",
+  "overline": "Premium",
+  "headline": "Use NutriX without ads",
+  "headlinePremium": "Thank you for supporting NutriX",
+  "intro": "Support NutriX and use it without ads. Everything you use today stays free.",
+  "included": {
+    "title": "What Premium includes",
+    "now": "Available now",
+    "later": "Coming later",
+    "free": "Free stays free",
+    "freeBody": "Workouts, meal plans, food and water logging, progress, reports and data export are free and will stay free."
+  },
+  "plans": {
+    "title": "Choose a plan",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "perMonth": "{{price}} a month",
+    "perYear": "{{price}} a year",
+    "saving": "About {{percent}}% less than paying monthly ({{perMonth}} a month)",
+    "selected": "Selected"
+  },
+  "buy": "Subscribe for {{price}}",
+  "buying": "Opening Google Play…",
+  "verifying": "Confirming your purchase…",
+  "restore": "Restore purchases",
+  "restoring": "Checking Google Play…",
+  "fineprint": "Billed through Google Play. The subscription renews automatically at the same price until you cancel it in Google Play; cancel at least a day before the renewal date to avoid the next charge. Deleting your NutriX account doesn't cancel it.",
+  "terms": "Terms of Service",
+  "unavailable": {
+    "title": "Subscriptions in the app are coming soon",
+    "body": "Premium can't be bought in the app yet. Everything else in NutriX works as usual.",
+    "expoGo": "This preview app can't make purchases; they need the full NutriX app from Google Play.",
+    "storeUnavailable": "Google Play isn't available on this device right now. Check that the Play Store is installed and signed in, then try again."
+  },
+  "status": {
+    "title": "You're on Premium",
+    "free": "Free plan",
+    "freeHint": "Go ad-free with Premium",
+    "premiumHint": "Premium · ad-free",
+    "badge": "Premium",
+    "plan_premium_monthly": "Monthly plan",
+    "plan_premium_yearly": "Yearly plan",
+    "source_play": "Bought on Google Play",
+    "source_razorpay": "Bought on the NutriX website",
+    "source_grant": "Given to you by NutriX",
+    "renews": "Renews on {{date}}",
+    "ends": "Ends on {{date}}; it won't renew",
+    "endsGrant": "Until {{date}}",
+    "grace": "Your last payment didn't go through. Premium continues until {{date}} while Google Play retries; update your payment method in Google Play to keep it.",
+    "graceWeb": "Your last payment didn't go through. Premium continues until {{date}} while the payment is retried.",
+    "manageWeb": "Manage this subscription on the NutriX website, where you bought it.",
+    "cached": "Shown from this phone; it will refresh when you're back online.",
+    "onHold": "Premium is paused because a payment didn't go through. Fix the payment method in Google Play to get it back.",
+    "managePlay": "Manage it in the Google Play app on your phone: Payments & subscriptions."
+  },
+  "manage": "Manage subscription",
+  "result": {
+    "success": "Premium is on. Thank you for supporting NutriX!",
+    "restored": "Your subscription is restored. Premium is on.",
+    "nothingToRestore": "No subscription found for the Google account on this phone.",
+    "pending": "Your payment is still being processed. Premium turns on as soon as Google Play confirms it; you can close this screen.",
+    "network": "Couldn't reach NutriX to confirm the purchase. You won't be charged twice: it will be confirmed automatically when you're back online, or tap Restore purchases.",
+    "verify": "We couldn't confirm this purchase for your account. If you were charged, tap Restore purchases or contact support.",
+    "store": "Google Play couldn't complete that. Please try again.",
+    "already_subscribed": "This NutriX account already has Premium (for example from the website), so nothing was bought again. If Google Play charged you, it will refund a purchase that isn't confirmed within 3 days.",
+    "in_use": "This Google Play subscription belongs to another NutriX account. Sign in to that account to use it."
+  },
+  "ads": {
+    "label": "Advertisement",
+    "remove": "Remove ads",
+    "privacyChoices": "Ad privacy choices",
+    "privacyChoicesHint": "Change what you agreed to for ads"
+  }
+}

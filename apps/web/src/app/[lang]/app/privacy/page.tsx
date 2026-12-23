@@ -8,6 +8,8 @@ import { authed } from '@/lib/auth/session';
 import { date } from '@/lib/format';
 import { isLocale, localePath, type Locale } from '@/lib/locale';
 import { getMe } from '@/lib/me';
+import { PLAY_SUBSCRIPTIONS_URL, hasRenewingSubscription } from '@/lib/billing';
+import { getEntitlement } from '@/lib/billing-api';
 import styles from '@/components/app/app.module.css';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/app/privacy'>) {
@@ -32,6 +34,9 @@ export default async function PrivacyPage({ params, searchParams }: PageProps<'/
     (api) => Promise.all([api.GET('/v1/privacy/consents').then(data), api.GET('/v1/privacy/deletion').then(data)]),
     '/app/privacy',
   );
+  // If billing can't be reached, show no warning rather than block the privacy centre.
+  const entitlement = await getEntitlement(locale).catch(() => null);
+  const renewing = hasRenewingSubscription(entitlement) ? entitlement?.source : null;
   const p = (path: string) => localePath(locale, path);
   const consentText = lbl.consents as Record<string, { title: string; body: string }>;
   return (
@@ -119,6 +124,22 @@ export default async function PrivacyPage({ params, searchParams }: PageProps<'/
             ) : (
               <>
                 <p className="muted">{t.deleteBody}</p>
+                {renewing === 'play' ? (
+                  <p className="notice notice-warning" role="note">
+                    <span>
+                      {t.subscriptionWarningPlay}{' '}
+                      <a href={PLAY_SUBSCRIPTIONS_URL} target="_blank" rel="noreferrer">
+                        {d.app.billing.playLink}
+                      </a>
+                    </span>
+                  </p>
+                ) : renewing === 'razorpay' ? (
+                  <p className="notice notice-warning" role="note">
+                    <span>
+                      {t.subscriptionWarningWeb} <Link href={p('/app/billing')}>{d.app.billing.title}</Link>
+                    </span>
+                  </p>
+                ) : null}
                 <DeletionForm
                   locale={locale}
                   hasPassword={me.hasPassword}

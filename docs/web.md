@@ -23,7 +23,7 @@ links and OpenGraph tags.
 
 | Public (static or ISR)                                       | Notes                                                                                                                       |
 | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| `/`, `/features`, `/pricing`                                 | Pricing: ₹29/month, ₹249/year, "everything is free during early access", no buy buttons. FAQ JSON-LD.                       |
+| `/`, `/features`, `/pricing`                                 | Pricing from `GET /v1/billing/plans` (₹29/month, ₹249/year). Buy buttons only when web checkout is configured. FAQ JSON-LD. |
 | `/exercises`, `/exercises/[slug]`                            | Filters for muscle, equipment and location (filtered views are `noindex`). HowTo and Breadcrumb JSON-LD.                    |
 | `/foods`, `/foods/[slug]`                                    | Search. Values per 100 g and per serving, USDA source and grade. NutritionInformation JSON-LD.                              |
 | `/recipes/[slug]`                                            | Recipe JSON-LD, ingredients linked to foods.                                                                                |
@@ -47,6 +47,7 @@ Dashboard pages (`/app/...`, `/hi/app/...`) are dynamic, `private, no-store` and
   forms; recent entries with delete; badges; insights)
 - Reports (weekly reports and their detail pages; CSV and PDF downloads)
 - Inbox (mark one or all as read; app deep links mapped to dashboard pages)
+- Billing (plan, cancel at period end, payment history and receipts; checkout and success pages)
 - Privacy centre
 - Settings
 
@@ -114,6 +115,45 @@ and reports keep working, so data rights never depend on finishing setup.
   `/delete-account/confirm?token=` posts `/confirm` only when the button is pressed. `INVALID_LINK` shows "request a new
   link".
 
+## Billing (Razorpay, Phase 9)
+
+Premium on the web is a Razorpay subscription. The page never decides that a payment succeeded: the API checks Razorpay's
+signature (and later webhooks keep it in step).
+
+- **Pricing** (`/pricing`) reads plans, prices, the GST note and the Premium benefits from `GET /v1/billing/plans` (cached
+  for five minutes). Benefits whose feature isn't live yet (the AI coach and analysis) are marked "when it launches". If
+  billing can't be reached, or web checkout isn't configured for every plan, the page falls back to "Premium launches
+  soon" and shows no buy buttons.
+- **Checkout** (`/app/billing/checkout?plan=premium_monthly|premium_yearly`). Signed-out visitors go through sign-in
+  and come back. The page:
+  1. refuses if the person already has Premium (`canSubscribe`), the plan is unknown, or checkout isn't configured;
+  2. on "Continue to payment", calls the `startCheckout` server action → `POST /v1/billing/razorpay/subscriptions`
+     (with an `Idempotency-Key`; the API reuses a recent unpaid subscription for the same plan). No amount is sent from
+     the browser;
+  3. opens Razorpay Checkout (`checkout.js`, loaded only on this page) with the subscription id;
+  4. sends Razorpay's `razorpay_payment_id`, `razorpay_subscription_id` and `razorpay_signature` to the `verifyCheckout`
+     server action → `POST /v1/billing/razorpay/verify`;
+  5. goes to `/app/billing/success`, which shows Premium once the entitlement says so, or waits and re-checks (every 3 s,
+     ten times) while Razorpay's confirmation is pending.
+
+  Closing the window, a failed payment (`payment.failed`) and a script that can't load each show their own message with
+  "Try again"; retries reuse the same subscription. A "Test mode" ribbon appears when the key id is a `rzp_test_` key.
+
+- **CSP.** Only the checkout page's policy allows Razorpay (`script-src https://checkout.razorpay.com`, `frame-src
+https://api.razorpay.com`, `connect-src https://api.razorpay.com https://lumberjack.razorpay.com`, `img-src
+https://*.razorpay.com`); every other page keeps the strict policy. A policy is fixed when a document loads, so if the
+  checkout page is reached by in-app navigation (for example straight after signing in) it reloads itself once.
+  Links to checkout are plain `<a>` for the same reason.
+- **Billing** (`/app/billing`): plan, status, source, renewal or end date (in the person's time zone), and a banner for
+  grace, on hold, paused, pending, cancelled-at-period-end and ended. Web subscriptions can be cancelled at period end
+  (`POST /v1/billing/razorpay/cancel`, with a confirm). Google Play subscriptions say "Managed in Google Play" and link
+  to Play's subscription centre; granted Premium has nothing to pay or cancel. Payment history comes from
+  `GET /v1/billing/payments`, with receipt PDFs for web payments.
+- The dashboard header shows a Premium badge, and the privacy centre warns before account deletion when a subscription
+  still renews (web: cancel it in Billing; Play: deleting the account doesn't stop Play billing).
+- **Ads.** The website shows no ads: none in the dashboard, and AdSense isn't set up. AdSense needs a live domain and
+  Google's approval first; when it comes, it belongs on content pages only and never for Premium.
+
 ## Downloads
 
 `/app/download/[kind]` streams these from the API without storing them:
@@ -124,6 +164,7 @@ and reports keep working, so data rights never depend on finishing setup.
 | `report-week`  | `/v1/progress/report.pdf?range=week`    |
 | `report-month` | `/v1/progress/report.pdf?range=month`   |
 | `my-data`      | `/v1/privacy/export`                    |
+| `receipt`      | `/v1/billing/payments/{id}/receipt.pdf` |
 
 It passes on `Content-Type` and `Content-Disposition`. A failure redirects back with a message.
 
@@ -147,6 +188,8 @@ It passes on `Content-Type` and `Content-Disposition`. A failure redirects back 
 | Notifications inbox                               | ✅              | ✅      |                                                                                                                    |
 | Reminder settings, push                           | ❌              | ✅      | Push delivery is on the phone.                                                                                     |
 | Privacy centre (consents, export, deletion)       | ✅              | ✅      |                                                                                                                    |
+| Buy Premium                                       | ✅ Razorpay     | ✅ Play | Each store's own billing: Play Billing in the Android app, Razorpay (UPI, cards) on the web. One entitlement.      |
+| Manage or cancel a subscription                   | ✅ web subs     | ✅      | Play subscriptions are managed in Google Play; the website links there.                                            |
 | Account settings, sessions, sign out everywhere   | ✅              | ✅      |                                                                                                                    |
 | AI coach and AI plans                             | ❌              | Hidden  | AI is off (no paid calls until approved).                                                                          |
 
@@ -191,3 +234,5 @@ downloading Devanagari fonts on English pages.
   limits and the session list see the web server's address.
 - On the web there's no food search, quick add or meal swaps, and no guided workouts or photos (see parity).
 - Mobile Lighthouse performance on the home page is around 86–90 rather than a steady 90 or more.
+- `GET /v1/billing/plans` doesn't say whether Razorpay is in test mode, so the "Test mode" ribbon appears on the
+  checkout page only after the subscription is created (Razorpay's own window also marks test mode).

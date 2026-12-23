@@ -192,10 +192,156 @@ Profile → Privacy & legal (Google Play requires deletion inside the app; DPDP 
 - **Grace period**: signing in again works; Today and Profile show a banner from `Me.deletionScheduledFor` with
   "Cancel deletion" (`DELETE /v1/privacy/deletion`).
 
+## Premium, Play Billing and ads
+
+Code: `src/features/billing/`. The server decides who is premium; the app never unlocks anything on its own.
+
+### Contract
+
+Types come from the generated API schema (`Schemas['BillingPlans' | 'Entitlement' | 'AdsConfig']`):
+
+| Endpoint                          | Used for                                                                                                                                                                                     |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /v1/billing/plans`           | Plans with `period`, `amountPaise` (GST included), `perMonthPaise`, `savingsPercent`, `providers.play.{available, productId, basePlanId}`; `benefits[{ key, en, hi, available }]`; `taxNote` |
+| `GET /v1/billing/entitlement`     | `tier`, `status`, `source`, `planId`, `currentPeriodEnd`, `cancelAtPeriodEnd`, `graceUntil`, `features` (`adFree`, AI limits), `playAccountId`, `pendingCheckout`                            |
+| `POST /v1/billing/play/purchases` | `{ productId, purchaseToken }` → entitlement                                                                                                                                                 |
+| `GET /v1/ads/config`              | `enabled`, `reason`, `testMode`, `nonPersonalizedOnly`, `placements.{today_banner, progress_native, diet_banner}`, `blockedScreens`, `frequency.{maxPerScreen, minRefreshSeconds}`           |
+
+`POST /v1/billing/play/purchases` errors:
+
+| Error                                   | What the user sees                                      |
+| --------------------------------------- | ------------------------------------------------------- |
+| `ALREADY_SUBSCRIBED` (409)              | This account already has Premium, e.g. from the website |
+| `PURCHASE_IN_USE` (409)                 | The Play subscription belongs to another NutriX account |
+| `INVALID_SIGNATURE` (400)               | Verification failed                                     |
+| `PAYMENT_PROVIDER_ERROR` (502), offline | Confirmed later                                         |
+| 503                                     | Play isn't configured on the server: "coming soon"      |
+
+`GET /v1/me` also carries an `entitlement` summary. It is the offline fallback before a full answer was ever
+cached.
+
+`playAccountId` (64 hex characters, derived on the server, never the user id or email) goes to Play as
+`obfuscatedAccountId`. A purchase token can then only be claimed by the account that bought it.
+
+### Entitlement
+
+- `useEntitlement()`: premium and ad-free flags from `GET /billing/entitlement`.
+- **Offline cache:** the answer is cached per account. Offline, the cached answer is used until its period ends,
+  plus 3 days for a renewal the app hasn't heard about. With nothing cached, the user counts as free.
+- **Premium:** decided by the server's `tier`.
+- **Cached answers stop counting** when `status` is `on_hold`, `paused` or `expired`, or after the period plus
+  leeway.
+- **Ad-free:** premium, or `features.adFree` on a free account (e.g. a grant).
+- **Sources:** a website (Razorpay) subscription or a grant counts exactly like Play.
+- **Where it shows:** Profile has a Premium row and a badge.
+
+### Paywall (`/premium`)
+
+- **Reached from:** Profile → Premium, and the small "Remove ads" link beside an ad. There are no pop-ups, and
+  it never appears during a workout, onboarding, health or coach screens.
+- **Content:**
+  - What Premium includes today: no ads.
+  - What comes later: AI coach and weekly analysis.
+  - That everything free stays free.
+- **Benefits:** from the server, split into available now and coming later (the AI features while AI is off).
+- **Prices:** Play's localized prices when Play can sell; otherwise the server's (₹29 a month, ₹249 a year,
+  saving 28%, GST included).
+- **States:**
+  - **Purchasable:** restore purchases, plus the auto-renew terms and the Terms of Service link.
+  - **Premium:** plan, source, renewal or end date, a grace warning, and Manage subscription (Play's page).
+    Website subscriptions are managed on the website.
+  - **Web, Expo Go, or Play not set up on the server:** "Subscriptions in the app are coming soon". The app never
+    points Android users to another way to pay (Play policy).
+
+### Play Billing (expo-iap 6.8, Play Billing Library 9.1)
+
+`expo-iap` was chosen over `react-native-iap` 17. Both come from the same OpenIAP maintainers and implement the
+same Billing 9.x protocol. expo-iap is a plain Expo module with a config plugin, while react-native-iap 17 also
+needs `react-native-nitro-modules`.
+
+The flow lives in `purchaseFlow.ts` (pure, unit-tested) on top of `playStore.ts` (the expo-iap facade):
+
+1. Connect to Play and fetch the base-plan offers of the subscription product.
+2. `requestPurchase` with the offer token and `obfuscatedAccountId`.
+3. The purchase event triggers `POST /billing/play/purchases`.
+4. Only after the server confirms, `finishTransaction` (acknowledge).
+
+Edge cases:
+
+- **Offline or server error while verifying:** the purchase stays unfinished. It is picked up on the next start,
+  or by Restore. The server also acknowledges on its side, so Play's 3-day auto-refund can't hit a paid user.
+- **Pending payments:** shown as pending, then verified when Play completes them.
+- **Cancelled sheet:** silently back to the plans.
+- **"Already owned":** triggers a restore.
+- **Duplicate purchase events:** verified once.
+
+`native/modules.ts` loads expo-iap and AdMob lazily, and only in an Android build. Its `.web.ts` twin keeps both
+out of the web bundle, so Expo Go and the web never import them.
+
+### Ads (react-native-google-mobile-ads 17.6)
+
+- **Where:** a banner on Today, Progress and Diet only, and only while that placement is enabled and the screen
+  isn't in `blockedScreens`. Workout (including workout history, though the server has a placement for it),
+  onboarding, health, coach, privacy and premium screens are blocked in code, whatever the server says. The
+  `progress_native` placement renders as a banner until a native layout is designed.
+- **Who and when:**
+  - Never for premium or ad-free users.
+  - Never before the entitlement is known.
+  - Never on the web or in Expo Go.
+  - Only after the consent step.
+- **Consent:** Google's UMP `AdsConsent.gatherConsent()` runs before the SDK is initialised. Android has no ATT,
+  so UMP is the whole consent flow. Ads are non-personalised unless both are true:
+  - Google's consent allows personalised ads (`selectPersonalisedAds` and `storeAndAccessInformationOnDevice`);
+  - the user turned on "Personalised ads" in NutriX's own privacy choices.
+
+  Where Google requires it (EEA, UK), Privacy settings shows "Ad privacy choices".
+
+- **Frequency caps:** at most `maxPerScreen` ads on a screen at a time. A screen asks for a new ad at most every
+  `minRefreshSeconds`; coming back sooner shows none. Both reset when the app goes to the background.
+- **Not included:** rewarded and interstitial ads.
+- **Ids:**
+  - `app.json` carries Google's public **test** app id; set `ADMOB_ANDROID_APP_ID` at build time for a real
+    one (`app.config.js`).
+  - Banner unit: the placement's `unitId`, else `EXPO_PUBLIC_ADMOB_BANNER_ANDROID`, else Google's test unit. In
+    `testMode` only Google's test unit is used.
+  - Test ids never show real ads or earn money.
+
+### Making a build that can buy and show ads
+
+Play Billing and AdMob are native code, so they don't run in Expo Go or the browser. You need a development build:
+
+```bash
+npm i -g eas-cli && eas login          # free Expo account
+cd apps/mobile && eas build -p android --profile development
+```
+
+Install the APK on a phone or emulator, then run `npx expo start --dev-client`. A local alternative,
+`npx expo run:android`, needs the Android SDK and a JDK.
+
+### What you set up later (outside the code)
+
+**Play Console** (US$25 one-off developer account):
+
+1. Create the app with package `in.nutrix.app`.
+2. Upload a build to the internal testing track.
+3. Create the subscription product `nutrix_premium` with base plans `monthly` (₹29) and `yearly` (₹249), both
+   auto-renewing (the server's `providers.play` ids must match).
+4. Add licence testers (their test cards are never charged).
+5. Link a Google Cloud service account for the server's purchase verification, and turn on real-time developer
+   notifications.
+
+**AdMob** (free):
+
+1. Create the Android app (it can be linked to Play once published).
+2. Create one adaptive banner unit.
+3. Set `ADMOB_ANDROID_APP_ID` and the banner unit (server config or `EXPO_PUBLIC_ADMOB_BANNER_ANDROID`).
+4. Set up the UMP consent message under Privacy & messaging.
+5. Declare the advertising ID in Play's Data safety form.
+
 ## Tests
 
 - **Unit tests**: `npm test` runs Jest (jest-expo) for pure logic (form mapping and validation,
   session reducer, sync outbox, text scaling, announcements, deletion helpers, file sharing) and for components
   with React Native Testing Library (onboarding steps, charts, the delete-account flow and grace banner, session
-  restore). Reanimated is replaced by a small mock in `jest.setup.js` in which animations finish at once.
+  restore, the paywall, Play purchase flow, entitlement cache and ad placement rules). Reanimated is replaced by a small mock in `jest.setup.js` in which animations finish at once.
 - **CI also checks** formatting, types and lint, and runs a web export to catch bundling errors.
