@@ -1,0 +1,107 @@
+{
+  "title": "Your targets",
+  "cardTitle": "Today's targets",
+  "cardOpen": "Today's targets. Open details",
+  "none": "Targets appear once your profile is complete.",
+  "answerHealth": "Answer the health questions for targets matched to you.",
+  "daily": "Every day",
+  "calories": "Calories",
+  "range": "Okay between {{min}} and {{max}}",
+  "numbersHidden": "Based on your answers, we focus on regular, balanced meals rather than calorie numbers.",
+  "showNumbers": "Show calorie numbers",
+  "protein": "Protein",
+  "carbs": "Carbs",
+  "fat": "Fat",
+  "fibre": "Fibre",
+  "water": "Water",
+  "litres": "L",
+  "workouts": "Workouts",
+  "perWeek_one": "{{count}} a week",
+  "perWeek_other": "{{count}} a week",
+  "minutesEach_one": "{{count}} min each",
+  "minutesEach_other": "{{count}} min each",
+  "intensity": "Intensity",
+  "intensityCap": {
+    "low": "Gentle",
+    "moderate": "Moderate",
+    "high": "Full"
+  },
+  "healthPrompt": {
+    "title": "Make these targets yours",
+    "body": "You haven't answered the health questions yet, so workouts stay gentle and targets stay conservative.",
+    "action": "Answer health questions"
+  },
+  "clearanceNote": "Some limits stay in place until a doctor clears you for harder exercise.",
+  "explain": {
+    "title": "How these were worked out",
+    "bmr": "Your body uses about {{value}} kcal a day at complete rest.",
+    "tdee": "With your daily activity, you use about {{value}} kcal a day (likely between {{min}} and {{max}}).",
+    "deficit": "Your target is {{value}} kcal below that, for steady progress.",
+    "surplus": "Your target is {{value}} kcal above that, to support gaining.",
+    "maintenance": "Your target is close to maintenance, so your weight should stay about the same.",
+    "deficitNoNumbers": "Your plan aims for slightly smaller portions than you need to maintain, for steady progress.",
+    "surplusNoNumbers": "Your plan includes a little extra food to support gaining.",
+    "maintenanceNoNumbers": "Your plan is about the amount of food you need to stay where you are.",
+    "floor": "It never goes below {{value}} kcal, the safe minimum for you.",
+    "weekly": "Expected change: about {{value}} kg a week.",
+    "protein": "Protein is set at about {{perKg}} g per kg of body weight to protect and build muscle.",
+    "water": "Aim for around {{value}} L of water a day, more on hot days and workout days.",
+    "sets": "Each muscle gets {{min}}–{{max}} hard sets a week.",
+    "rampIn": "In the first week of a new plan it's {{min}}–{{max}}, so your body can adjust."
+  },
+  "goal": {
+    "title": "Your goal",
+    "weeks_one": "About {{count}} week to reach {{weight}} kg at a safe pace.",
+    "weeks_other": "About {{count}} weeks to reach {{weight}} kg at a safe pace.",
+    "months_one": "About {{count}} month to reach {{weight}} kg at a safe pace.",
+    "months_other": "About {{count}} months to reach {{weight}} kg at a safe pace.",
+    "note": "An estimate. Real progress goes up and down from week to week."
+  },
+  "indicators": {
+    "title": "Health indicators",
+    "bmi": "BMI {{value}}",
+    "category": {
+      "underweight": "Underweight",
+      "normal": "Healthy range",
+      "overweight": "Overweight",
+      "obese": "Obesity range"
+    },
+    "healthyWeight": "A healthy weight for your height: {{min}}–{{max}} kg.",
+    "waist": {
+      "low": "Waist {{value}} cm: within the healthy range.",
+      "increased": "Waist {{value}} cm: above the healthy range. Reducing it lowers health risks."
+    },
+    "note": "Uses Asian and Indian cut-offs. These are screening indicators, not a diagnosis."
+  },
+  "notesTitle": "Good to know",
+  "edit": {
+    "title": "Something changed?",
+    "description": "Update your details and your targets are recalculated.",
+    "body": "Weight",
+    "goal": "Goal",
+    "activity": "Activity",
+    "workout": "Workout days"
+  },
+  "whatIf": {
+    "title": "What if…",
+    "body": "Try a different goal, weight or schedule and see how your targets would change. Nothing is saved.",
+    "run": "See targets",
+    "result": "Your targets would be",
+    "changes": "Compared with now",
+    "weeklyChange": "Weekly weight change: {{value}} kg",
+    "nothingChanged": "Change at least one value to compare.",
+    "notSaved": "This is only a preview. To use it, update your profile."
+  },
+  "history": {
+    "title": "History",
+    "more": "Show more",
+    "reason": {
+      "onboarding": "First targets",
+      "profile_update": "Profile updated",
+      "goal_change": "Goal changed",
+      "health_update": "Health answers updated",
+      "recalculation": "Recalculated"
+    }
+  },
+  "version": "Calculation version {{version}}"
+}

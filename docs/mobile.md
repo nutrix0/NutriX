@@ -1,0 +1,115 @@
+# NutriX Android app: how it is built
+
+The app is Expo (React Native, TypeScript) with Expo Router. The same code also runs on the web, for
+development and testing in a browser. The production website is a separate Next.js app (Phase 8).
+
+## Layout
+
+```
+apps/mobile/src/
+  app/                    routes (Expo Router, file-based)
+    _layout.tsx           providers + sign-in gate
+    (auth)/               welcome, sign in, register, password reset
+    (onboarding)/         profile steps → health screening → targets
+    (app)/(tabs)/         Today · Workouts · Progress · Profile
+    (app)/…               pushed screens: workout session, plan, exercise, targets, health, settings
+  features/<area>/        screen logic, forms, hooks, pure helpers (+ __tests__)
+  components/ui/          design-system components (Text, Button, TextField, Chips, Stepper, Card, …)
+  api/                    API client instance, token store, React Query client + keys
+  auth/                   AuthProvider (session restore, sign in/out)
+  i18n/                   i18next setup + en/hi JSON per feature
+  theme/                  tokens (colour, spacing, type) + light/dark provider
+  lib/                    config, storage, secure storage, ULID, dates
+packages/api/             typed API client generated from the backend's OpenAPI document
+```
+
+## Navigation gate
+
+The root layout reads the auth state and shows exactly one group:
+
+- **signed out** → `(auth)`;
+- **signed in, onboarding not finished** → `(onboarding)`;
+- **onboarded** → `(app)`.
+
+The gate uses `Stack.Protected`, so a screen cannot be deep-linked past it. Signing in or
+finishing onboarding only updates the auth state, and the gate moves the user to the right group.
+
+## API and sessions
+
+- `@nutrix/api` wraps `openapi-fetch` with types generated from `packages/api/openapi.json`.
+  - Run `npm run api:sync` after a backend change. It copies the contract from a sibling
+    `NutriX_Backend` checkout, or downloads it from GitHub.
+  - CI fails if the generated types don't match the contract.
+- Every response with status 400 or above throws an `ApiError`. It carries the server's problem
+  details (`code`, `fieldErrors()`). A network failure is status 0 with code `NETWORK_ERROR`.
+  `isRetryable()` is true for offline, 429 and 5xx responses.
+- **Tokens**:
+  - The access token lives in memory only. The rotating refresh token is in `expo-secure-store`,
+    which is backed by the Android Keystore and set to this device only.
+  - A `401 TOKEN_EXPIRED` triggers one shared refresh (concurrent requests wait for it), then the
+    request is retried once.
+  - If the refresh is rejected, the client signs out.
+- **Headers**: `Accept-Language` follows the app language, so server text (validation messages,
+  plan notes, exercise names) comes back in Hindi or English.
+
+## Offline workouts
+
+Workouts are logged without a connection. See [backend docs/workouts.md](https://github.com/nutrix0/NutriX_Backend/blob/main/docs/workouts.md) for the protocol.
+
+- **Session state**: the live session is saved to device storage on every change, so killing the
+  app never loses sets. The Today screen offers to resume it.
+- **Outbox**: a finished session goes into the outbox, keyed by a ULID `clientId`.
+- **Upload**: the outbox uploads in batches. Each batch has an `Idempotency-Key` that is stored
+  with the batch, so a retry after a crash reuses the same key.
+  - Uploads are attempted on start, on return to the foreground, after a session finishes, and
+    every 60 seconds while anything is pending.
+  - Results:
+    - `created`, `updated` and `unchanged` clear the item;
+    - `stale` clears it and tells the user that another device's edit won;
+    - `rejected` keeps the item, with the server's errors visible.
+- **Cached workout**: today's workout is cached, so a cold start without a connection still opens it.
+
+## Design system
+
+- **Theme**: tokens are in `src/theme/tokens.ts`. Light and dark themes follow the system, or the
+  user's choice in Settings.
+- **Accessibility**: touch targets are at least 48 dp, and buttons used during workouts are larger. Headings are announced
+  as headers, choices as radio buttons or checkboxes, errors as live regions, and text scales up to 160%.
+- **Strings**: every string goes through i18next. Hindi translations are in
+  `src/i18n/locales/hi/*.json` and need a native-speaker review before launch.
+
+## Running
+
+```bash
+npm install                       # at the repo root (npm workspaces)
+cp apps/mobile/.env.example apps/mobile/.env   # optional: EXPO_PUBLIC_API_URL
+npm run mobile:web                # browser at http://localhost:8081 (backend must allow this origin)
+npm run mobile                    # Expo dev server: press a for an Android emulator, or scan with Expo Go
+```
+
+The backend must be running (`npm run dev` in NutriX_Backend).
+
+- **Android emulator**: the app reaches the backend at `http://10.0.2.2:4000`.
+- **Physical phone**: set `EXPO_PUBLIC_API_URL` to your computer's LAN address.
+
+## Builds
+
+Android release builds use EAS Build:
+
+- `eas build -p android --profile preview` gives an APK for testers.
+- `--profile production` gives an AAB for Play.
+
+EAS has a free tier with queued builds. Paid plans give priority builds. A local build needs the
+Android SDK and JDK (`npx expo run:android`).
+
+The Play Store listing needs:
+
+- a Google Play developer account (one-off US$25);
+- the app signing key;
+- privacy policy and Data safety answers (drafts in `docs/plan/06-safety-privacy-compliance.md`).
+
+## Tests
+
+- **Unit tests**: `npm test` runs Jest (jest-expo) for pure logic (form mapping and validation,
+  session reducer, sync outbox) and for components with React Native Testing Library.
+- **CI also checks** formatting, types and lint, and runs a web export to catch bundling errors.

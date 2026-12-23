@@ -1,0 +1,255 @@
+{
+  "welcome": {
+    "title": "Let's set up NutriX for you",
+    "body": "A few questions about you, your goal, your schedule and your food. Your workouts, meals and daily targets are built from your answers.",
+    "time": "It takes about 5 minutes. You can change any answer later in your profile.",
+    "start": "Get started",
+    "signOut": "Sign out"
+  },
+  "flow": {
+    "stepOf": "Step {{n}} of {{total}}",
+    "optional": "Optional",
+    "whyWeAsk": "Why we ask"
+  },
+  "titles": {
+    "basics": "About you",
+    "body": "Height and weight",
+    "goal": "Your goal",
+    "activity": "Activity and experience",
+    "workout": "Workout schedule",
+    "diet": "Food preferences",
+    "lifestyle": "Sleep and lifestyle"
+  },
+  "errors": {
+    "required": "Please fill this in.",
+    "range": "Enter a value between {{min}} and {{max}}.",
+    "integer": "Enter a whole number.",
+    "number": "Enter a number, like 62 or 62.5.",
+    "tooLong": "Keep it under {{max}} characters.",
+    "daysMatch": "Pick exactly {{count}} days, or leave them all unselected.",
+    "targetBelowCurrent": "For weight loss, the target should be below your current weight.",
+    "targetAboveCurrent": "For gaining, the target should be above your current weight."
+  },
+  "basics": {
+    "displayName": "What should we call you?",
+    "sexForCalc": "Sex for calorie calculations",
+    "sexHelp": "Bodies of different sexes burn energy differently. Choose \"Prefer not to say\" and we'll use a wider, safe range.",
+    "sex": {
+      "female": "Female",
+      "male": "Male",
+      "unspecified": "Prefer not to say"
+    },
+    "gender": "Gender (optional)",
+    "genderHelp": "How you describe yourself. Not used in any calculation."
+  },
+  "body": {
+    "heightCm": "Height",
+    "currentWeightKg": "Current weight",
+    "waistCm": "Waist (optional)",
+    "waistHelp": "Measured around the belly button. Helps us give better health indicators."
+  },
+  "goal": {
+    "goal": "What is your main goal?",
+    "options": {
+      "weight_loss": { "label": "Lose weight", "description": "Steady, sustainable weight loss" },
+      "fat_loss": { "label": "Lose fat, keep muscle", "description": "Strength training with a moderate deficit" },
+      "muscle_gain": { "label": "Build muscle", "description": "More muscle with a small surplus" },
+      "weight_gain": { "label": "Gain weight", "description": "Healthy weight gain if you are underweight" },
+      "strength": { "label": "Get stronger", "description": "Lift more, focus on main lifts" },
+      "general_fitness": { "label": "Stay fit and healthy", "description": "Balanced fitness for everyday life" },
+      "endurance": { "label": "Improve stamina", "description": "Walk, run or cycle longer" },
+      "mobility": { "label": "Move better", "description": "Flexibility, posture and fewer aches" }
+    },
+    "targetWeightKg": "Target weight (optional)",
+    "targetWeightHelp": "We'll estimate how long it may take at a safe pace."
+  },
+  "activity": {
+    "activityLevel": "How active are you on a typical day?",
+    "levels": {
+      "sedentary": { "label": "Mostly sitting", "description": "Desk job, little walking, no exercise" },
+      "light": { "label": "Lightly active", "description": "Some walking, light exercise 1–3 days a week" },
+      "moderate": { "label": "Moderately active", "description": "Exercise 3–5 days a week" },
+      "active": { "label": "Very active", "description": "Hard exercise 6–7 days a week" },
+      "very_active": {
+        "label": "Extremely active",
+        "description": "Physical job plus training, or twice-a-day training"
+      }
+    },
+    "experience": "How much training experience do you have?",
+    "experienceLevels": {
+      "beginner": { "label": "Beginner", "description": "New to exercise, or back after a long break" },
+      "intermediate": { "label": "Intermediate", "description": "Training regularly for 6 months or more" },
+      "advanced": { "label": "Advanced", "description": "Training consistently for several years" }
+    },
+    "dailyActivity": "Your work day (optional)",
+    "daily": {
+      "desk": "Desk or computer",
+      "standing": "On my feet",
+      "manual_labour": "Physical work",
+      "mixed": "A mix"
+    }
+  },
+  "workout": {
+    "location": "Where will you work out?",
+    "locations": {
+      "home": { "label": "At home", "description": "Bodyweight and the equipment you have" },
+      "gym": { "label": "At a gym", "description": "Machines, barbells and dumbbells" },
+      "both": { "label": "Both", "description": "Gym on some days, home on others" }
+    },
+    "daysPerWeek": "Days per week",
+    "fewerDays": "Fewer days",
+    "moreDays": "More days",
+    "preferredDays": "Which days? (optional)",
+    "preferredDaysHelp_one": "Pick {{count}} day, or leave empty and we'll spread workouts out.",
+    "preferredDaysHelp_other": "Pick {{count}} days, or leave empty and we'll spread workouts out.",
+    "sessionMinutes": "Time per workout",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "equipment": "Equipment you have",
+    "equipmentOptions": {
+      "none": "No equipment",
+      "dumbbells": "Dumbbells",
+      "barbell": "Barbell",
+      "kettlebell": "Kettlebell",
+      "resistance_bands": "Resistance bands",
+      "pullup_bar": "Pull-up bar",
+      "bench": "Bench",
+      "yoga_mat": "Yoga mat",
+      "skipping_rope": "Skipping rope",
+      "treadmill": "Treadmill",
+      "stationary_bike": "Exercise bike",
+      "full_gym": "Full gym"
+    }
+  },
+  "diet": {
+    "type": "How do you eat?",
+    "types": {
+      "vegetarian": { "label": "Vegetarian", "description": "No meat, fish or eggs; dairy is fine" },
+      "eggetarian": { "label": "Eggetarian", "description": "Vegetarian plus eggs" },
+      "non_vegetarian": { "label": "Non-vegetarian", "description": "Meat, fish and eggs" },
+      "vegan": { "label": "Vegan", "description": "No animal products, including dairy" }
+    },
+    "jainFriendly": "Jain food (no root vegetables)",
+    "allergies": "Allergies",
+    "allergens": {
+      "milk": "Milk",
+      "gluten": "Gluten",
+      "peanut": "Peanut",
+      "tree_nut": "Tree nuts",
+      "soy": "Soy",
+      "egg": "Egg",
+      "fish": "Fish",
+      "shellfish": "Shellfish",
+      "sesame": "Sesame",
+      "mustard": "Mustard"
+    },
+    "restrictions": "Other preferences",
+    "restrictionOptions": {
+      "no_onion_garlic": "No onion or garlic",
+      "no_beef": "No beef",
+      "no_pork": "No pork",
+      "halal_only": "Halal only",
+      "lactose_free": "Lactose-free",
+      "gluten_free": "Gluten-free",
+      "low_salt": "Low salt",
+      "no_mushroom": "No mushroom"
+    },
+    "cuisines": "Cuisines you enjoy",
+    "cuisineOptions": {
+      "north_indian": "North Indian",
+      "south_indian": "South Indian",
+      "punjabi": "Punjabi",
+      "gujarati": "Gujarati",
+      "maharashtrian": "Maharashtrian",
+      "bengali": "Bengali",
+      "rajasthani": "Rajasthani",
+      "kerala": "Kerala",
+      "tamil": "Tamil",
+      "andhra_telangana": "Andhra / Telangana",
+      "kashmiri": "Kashmiri",
+      "goan": "Goan",
+      "northeast": "North-East",
+      "bihari": "Bihari",
+      "odia": "Odia",
+      "continental": "Continental"
+    },
+    "mealsPerDay": "Meals per day",
+    "fewerMeals": "Fewer meals",
+    "moreMeals": "More meals",
+    "budget": "Food budget",
+    "budgets": {
+      "low": { "label": "Budget-friendly", "description": "Simple home food, dal, seasonal sabzi" },
+      "medium": { "label": "Moderate", "description": "Some paneer, curd, eggs or chicken, occasional extras" },
+      "high": { "label": "Flexible", "description": "Wider choice, including whey, nuts and imported items" }
+    },
+    "monthlyFoodBudgetInr": "Monthly food budget (optional)",
+    "monthlyBudgetHelp": "In rupees, for your own meals.",
+    "region": "Where do you live? (optional)",
+    "regions": {
+      "AN": "Andaman & Nicobar",
+      "AP": "Andhra Pradesh",
+      "AR": "Arunachal Pradesh",
+      "AS": "Assam",
+      "BR": "Bihar",
+      "CH": "Chandigarh",
+      "CG": "Chhattisgarh",
+      "DH": "Dadra & Nagar Haveli and Daman & Diu",
+      "DL": "Delhi",
+      "GA": "Goa",
+      "GJ": "Gujarat",
+      "HR": "Haryana",
+      "HP": "Himachal Pradesh",
+      "JK": "Jammu & Kashmir",
+      "JH": "Jharkhand",
+      "KA": "Karnataka",
+      "KL": "Kerala",
+      "LA": "Ladakh",
+      "LD": "Lakshadweep",
+      "MP": "Madhya Pradesh",
+      "MH": "Maharashtra",
+      "MN": "Manipur",
+      "ML": "Meghalaya",
+      "MZ": "Mizoram",
+      "NL": "Nagaland",
+      "OD": "Odisha",
+      "PY": "Puducherry",
+      "PB": "Punjab",
+      "RJ": "Rajasthan",
+      "SK": "Sikkim",
+      "TN": "Tamil Nadu",
+      "TS": "Telangana",
+      "TR": "Tripura",
+      "UP": "Uttar Pradesh",
+      "UK": "Uttarakhand",
+      "WB": "West Bengal"
+    }
+  },
+  "lifestyle": {
+    "sleepHours": "Sleep per night",
+    "hours": "hours",
+    "waterLitresBaseline": "Water you drink now",
+    "litres": "litres",
+    "stressLevel": "How stressed do you usually feel?",
+    "stress": {
+      "1": "Very relaxed",
+      "2": "Mostly relaxed",
+      "3": "Somewhat stressed",
+      "4": "Quite stressed",
+      "5": "Very stressed"
+    }
+  },
+  "finish": {
+    "calculating": "Calculating your targets…",
+    "title": "You're all set",
+    "body": "Here is your starting point. Targets update as your weight, goal or health answers change.",
+    "targetsTitle": "Your daily targets",
+    "screeningTitle": "Your health screening",
+    "noScreening": "You skipped the health questions, so workouts start gently. You can answer them any time from your profile.",
+    "start": "Start using NutriX",
+    "missingTitle": "A few answers are missing",
+    "missingBody": "Please complete these steps to finish."
+  },
+  "edit": {
+    "recalculates": "Saving updates your daily targets and, where needed, your workout plan."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "greeting": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "named": "{{greeting}}, {{name}}"
+  },
+  "today": {
+    "title": "Today's workout",
+    "start": "Start workout",
+    "resume": "Resume workout",
+    "inProgress": "In progress: {{done}} of {{total}} sets done",
+    "doneToday": "Done for today. Nice work!",
+    "doneTodayBody": "You've logged today's workout. Rest, eat well and sleep.",
+    "again": "Log another workout",
+    "restDay": "Rest day",
+    "restDayBody": "Recovery is part of training. A walk or light stretching is a good idea.",
+    "next": "Next: {{title}} on {{day}}",
+    "quick": "Quick workout",
+    "quickHint": "Log a workout that isn't on your plan",
+    "rampIn": "Week 1 is a ramp-in: fewer sets so your body can adapt.",
+    "week": "Week {{week}}",
+    "noPlan": "No workout plan yet",
+    "noPlanBody": "Build a plan from your profile to see today's workout here.",
+    "buildPlan": "Build my plan",
+    "offline": "Offline: showing the workout saved on this phone.",
+    "viewPlan": "View plan"
+  },
+  "week": {
+    "title": "This week",
+    "a11yDay": "{{day}}: {{state}}",
+    "done": "workout done",
+    "planned": "workout planned",
+    "rest": "rest day",
+    "today": "today"
+  }
+}

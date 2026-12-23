@@ -1,0 +1,7 @@
+node_modules
+packages/api/openapi.json
+packages/api/src/schema.d.ts
+apps/mobile/.expo
+apps/mobile/dist
+coverage
+package-lock.json

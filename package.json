@@ -1,0 +1,26 @@
+{
+  "name": "nutrix",
+  "private": true,
+  "description": "NutriX clients: Android app (Expo), website and admin dashboard, plus shared packages",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "api:sync": "node packages/api/scripts/sync-openapi.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "mobile": "npm run start -w @nutrix/mobile",
+    "mobile:web": "npm run web -w @nutrix/mobile",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "api:check": "node packages/api/scripts/sync-openapi.mjs --check"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

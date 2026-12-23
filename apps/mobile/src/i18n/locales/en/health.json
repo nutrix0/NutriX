@@ -1,0 +1,162 @@
+{
+  "title": "Health check",
+  "why": "A few health questions keep your workouts and targets safe for you. Your answers are encrypted and used only to adjust your plan.",
+  "skipEffect": "If you skip this, workouts stay at a gentle intensity and calorie targets stay conservative until you answer.",
+  "saveAndContinue": "Save and continue",
+  "answerLater": "Answer later",
+  "update": "Update my answers",
+  "saved": "Saved. Your targets and workouts have been updated.",
+  "answeredOn": "Last answered on {{date}}",
+  "privacyNote": "Your health answers are encrypted with a key unique to you. Withdrawing consent in Privacy settings deletes them.",
+  "yes": "Yes",
+  "no": "No",
+  "consent": {
+    "title": "Your permission",
+    "body": "To use your health answers, we need your consent. You can say no and still use NutriX.",
+    "points": [
+      "Used only to make workouts and targets safe for you",
+      "Encrypted and never used for advertising",
+      "Never sold, and not visible to our support staff",
+      "You can withdraw at any time; your answers are then deleted"
+    ],
+    "updated": "Our privacy notice has changed since you last agreed. Please review it.",
+    "readNotice": "Read the privacy notice",
+    "hideNotice": "Hide the privacy notice",
+    "draftNotice": "This notice is a draft under legal review.",
+    "agree": "I agree",
+    "decline": "Not now",
+    "withdraw": "You can change this any time in Profile → Privacy."
+  },
+  "sections": {
+    "readiness": "General health",
+    "readinessHelp": "Please answer every question. A \"yes\" doesn't stop you training; it means some exercises start gentler.",
+    "conditions": "Do you have any of these conditions?",
+    "noneHelp": "Leave empty if none apply.",
+    "medications": "Do you take any of these medicines?",
+    "injuries": "Any injuries or pain?",
+    "pregnancy": "Pregnancy",
+    "clearance": "Doctor's clearance",
+    "clearanceHelp": "Only tick this if a doctor has actually checked you and said you can exercise.",
+    "otherNotes": "Anything else we should know? (optional)",
+    "otherNotesHelp": "Kept private and used only for your plan."
+  },
+  "injury": {
+    "current": "Still painful",
+    "past": "Healed",
+    "note": "Details (optional)"
+  },
+  "errors": {
+    "answerAll": "Please answer all the general health questions.",
+    "tooLong": "Keep it under {{max}} characters.",
+    "consentRequired": "Please give consent before saving health answers."
+  },
+  "conditions": {
+    "type1_diabetes": "Type 1 diabetes",
+    "type2_diabetes": "Type 2 diabetes",
+    "prediabetes": "Prediabetes",
+    "hypertension": "High blood pressure",
+    "heart_disease": "Heart disease",
+    "thyroid_hypo": "Underactive thyroid",
+    "thyroid_hyper": "Overactive thyroid",
+    "pcos": "PCOS / PCOD",
+    "asthma": "Asthma",
+    "kidney_disease": "Kidney disease",
+    "liver_disease": "Liver disease",
+    "high_cholesterol": "High cholesterol",
+    "anemia": "Anaemia",
+    "arthritis": "Arthritis",
+    "osteoporosis": "Osteoporosis",
+    "epilepsy": "Epilepsy",
+    "eating_disorder_history": "Eating disorder (now or before)",
+    "depression_anxiety": "Depression or anxiety",
+    "cancer_current_or_recent": "Cancer (current or recent)",
+    "other": "Other"
+  },
+  "medications": {
+    "insulin": "Insulin",
+    "oral_diabetes": "Diabetes tablets",
+    "blood_pressure": "Blood pressure medicine",
+    "blood_thinner": "Blood thinner",
+    "thyroid": "Thyroid medicine",
+    "statin": "Cholesterol medicine (statin)",
+    "steroid": "Steroids",
+    "antidepressant": "Antidepressant",
+    "other": "Other"
+  },
+  "injuryAreas": {
+    "lower_back": "Lower back",
+    "upper_back": "Upper back",
+    "neck": "Neck",
+    "shoulder": "Shoulder",
+    "elbow": "Elbow",
+    "wrist": "Wrist",
+    "hip": "Hip",
+    "knee": "Knee",
+    "ankle": "Ankle",
+    "other": "Other"
+  },
+  "pregnancy": {
+    "not_applicable": "Doesn't apply to me",
+    "none": "Not pregnant",
+    "trying": "Trying to conceive",
+    "pregnant": "Pregnant",
+    "postpartum_under_6m": "Had a baby in the last 6 months"
+  },
+  "risk": {
+    "unassessed": {
+      "title": "Not assessed yet",
+      "body": "Answer the health questions to get a plan matched to you."
+    },
+    "low": {
+      "title": "You're good to go",
+      "body": "Nothing in your answers needs special care. Start steadily and listen to your body."
+    },
+    "moderate": {
+      "title": "A few adjustments",
+      "body": "Your plan has some built-in adjustments to keep training comfortable and safe."
+    },
+    "high": {
+      "title": "Let's go carefully",
+      "body": "Some answers mean it's best to check with a doctor before harder exercise. Until then, your plan stays gentle."
+    }
+  },
+  "assessment": {
+    "clearanceTitle": "Check with a doctor",
+    "clearanceDefault": "Please speak with a doctor before starting vigorous exercise. Gentle activity is fine meanwhile.",
+    "adjustmentsTitle": "How we've adjusted your plan"
+  },
+  "referrals": {
+    "doctor": "Talk to your doctor",
+    "obstetrician": "Talk to your obstetrician",
+    "mental_health": "Support is available"
+  },
+  "tags": {
+    "intensity_low_only": "Workouts kept at low intensity",
+    "intensity_moderate_max": "Workouts kept at moderate intensity at most",
+    "mild_deficit_only": "Only a small calorie deficit",
+    "no_deficit": "No calorie deficit",
+    "hide_calorie_numbers": "Calorie numbers hidden by default",
+    "no_fasting": "No fasting suggestions",
+    "hypoglycaemia_caution": "Reminders about low blood sugar around workouts",
+    "protein_rda_only": "Protein kept at the standard recommended amount",
+    "fluid_guidance_from_doctor": "Follow your doctor's advice on fluids",
+    "heart_rate_targets_unreliable": "Effort guided by feel, not heart rate",
+    "pregnancy_safe_only": "Only pregnancy-safe exercises",
+    "no_ai_training_plan": "Workout plans built from safe templates only",
+    "no_valsalva_max": "No maximum lifts or breath-holding efforts",
+    "fall_risk_caution": "Stable, low-fall-risk exercises",
+    "asthma_caution": "Longer warm-ups; keep your inhaler handy",
+    "no_high_impact": "No high-impact exercises",
+    "no_jumping": "No jumping",
+    "no_deep_loaded_knee_flexion": "No deep loaded knee bends",
+    "no_heavy_spinal_loading": "No heavy loads on the spine",
+    "no_loaded_spinal_flexion": "No loaded forward bending of the back",
+    "no_overhead": "No overhead pressing",
+    "no_behind_neck": "No behind-the-neck exercises",
+    "no_neck_loading": "No loads on the neck",
+    "no_wrist_loading": "No weight on the wrists",
+    "no_elbow_loading": "Elbow-friendly exercises",
+    "no_deep_loaded_hip_flexion": "No deep loaded hip bends",
+    "no_ankle_loading": "Ankle-friendly exercises"
+  }
+}

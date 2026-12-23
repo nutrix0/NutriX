@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# env & secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+
+# build output
+dist/
+build/
+.next/
+.turbo/
+coverage/
+.expo/
+android/
+ios/
+*.log
+.DS_Store

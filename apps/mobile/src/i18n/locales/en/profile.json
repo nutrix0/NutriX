@@ -1,0 +1,133 @@
+{
+  "title": "Profile",
+  "memberSince": "Member since {{date}}",
+  "emailNotVerified": "Your email isn't verified yet.",
+  "verifyNow": "Verify email",
+  "verified": "Verified",
+  "sections": {
+    "you": "You",
+    "settings": "Settings",
+    "privacy": "Privacy & legal",
+    "account": "Account"
+  },
+  "links": {
+    "answers": "Your answers",
+    "answersHint": "Body, goal, activity, workout, food and lifestyle",
+    "health": "Health and safety",
+    "healthHint": "Conditions, injuries and readiness questions",
+    "targets": "Daily targets",
+    "targetsHint": "Calories, protein and workout volume",
+    "preferences": "App preferences",
+    "preferencesHint": "Language, theme and units",
+    "privacy": "Privacy choices",
+    "privacyHint": "What you allow NutriX to use",
+    "terms": "Terms of Service",
+    "privacyNotice": "Privacy Notice",
+    "healthDisclaimer": "Health disclaimer",
+    "sessions": "Signed-in devices",
+    "password": "Change password",
+    "verifyEmail": "Verify email"
+  },
+  "steps": {
+    "basics": "Basics",
+    "body": "Body",
+    "goal": "Goal",
+    "activity": "Activity",
+    "workout": "Workout setup",
+    "diet": "Food preferences",
+    "lifestyle": "Sleep and lifestyle"
+  },
+  "signOut": "Sign out",
+  "signingOut": "Signing out…",
+  "version": "NutriX {{version}}",
+  "preferences": {
+    "title": "App preferences",
+    "language": "Language",
+    "languageHint": "Used in the app, emails and plans.",
+    "theme": "Theme",
+    "themeSystem": "Same as phone",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "units": "Units",
+    "unitsMetric": "Metric (kg, cm)",
+    "unitsImperial": "Imperial (lb, ft/in)",
+    "saved": "Saved",
+    "saveFailed": "Couldn't save. Check your connection and try again."
+  },
+  "privacy": {
+    "title": "Privacy choices",
+    "intro": "You decide what NutriX may use. You can change these any time. Required items are needed to have an account.",
+    "required": "Required",
+    "on": "On",
+    "off": "Off",
+    "turnOn": "Allow",
+    "turnOff": "Withdraw",
+    "updatedNotice": "The notice for this was updated. Review and allow again to keep it on.",
+    "reaccept": "Accept updated notice",
+    "lastChanged": "Last changed {{date}}",
+    "confirmWithdrawHealth": "Withdrawing this deletes your saved health answers now. Your plans will become more conservative. Continue?",
+    "confirmWithdraw": "Withdraw this permission?",
+    "readNotice": "Read the Privacy Notice",
+    "comingSoon": "This feature isn't live yet; your choice is saved for when it launches.",
+    "purposes": {
+      "terms": { "title": "Terms of Service", "body": "The agreement for using NutriX." },
+      "privacy_notice": { "title": "Privacy Notice", "body": "How NutriX collects and uses your data." },
+      "health_data_processing": {
+        "title": "Health information",
+        "body": "Use your health answers (conditions, injuries, pregnancy, medication category) to keep workouts and diets safe for you."
+      },
+      "ai_processing": {
+        "title": "AI coach",
+        "body": "Send your questions and relevant profile details to our AI provider to answer you."
+      },
+      "ai_memory": {
+        "title": "AI coach memory",
+        "body": "Let the AI coach remember useful details from past chats."
+      },
+      "marketing_push": {
+        "title": "Offers by notification",
+        "body": "Occasional offers and news as push notifications."
+      },
+      "marketing_email": { "title": "Offers by email", "body": "Occasional offers and news by email." },
+      "personalized_ads": {
+        "title": "Personalised ads",
+        "body": "Show free-plan ads based on your interests instead of general ads."
+      },
+      "analytics": { "title": "Usage analytics", "body": "Share how you use the app so we can improve it." }
+    }
+  },
+  "sessions": {
+    "title": "Signed-in devices",
+    "intro": "These devices are signed in to your account. Sign out any you don't recognise.",
+    "thisDevice": "This device",
+    "lastUsed": "Last used {{date}}",
+    "signedIn": "Signed in {{date}}",
+    "signOutDevice": "Sign out",
+    "signOutAll": "Sign out everywhere",
+    "signOutAllHint": "Signs out every device, including this one.",
+    "confirmAll": "Sign out of every device, including this one?",
+    "platforms": { "android": "Android", "ios": "iPhone", "web": "Web browser", "unknown": "Unknown device" }
+  },
+  "password": {
+    "title": "Change password",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "submit": "Change password",
+    "success": "Password changed.",
+    "successOthers_one": "Password changed. {{count}} other device was signed out.",
+    "successOthers_other": "Password changed. {{count}} other devices were signed out.",
+    "googleOnly": "You sign in with Google, so there's no NutriX password to change."
+  },
+  "verify": {
+    "title": "Verify your email",
+    "intro": "We'll email a 6-digit code to {{email}}.",
+    "send": "Send code",
+    "resend": "Send a new code",
+    "sent": "Code sent. Check your inbox and spam folder.",
+    "code": "6-digit code",
+    "submit": "Verify",
+    "success": "Your email is verified.",
+    "already": "Your email is already verified."
+  }
+}
