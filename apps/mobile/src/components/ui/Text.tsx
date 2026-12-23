@@ -9,6 +9,11 @@ export interface TextProps extends RNTextProps {
   variant?: TextVariant;
   color?: ColorName;
   align?: 'left' | 'center' | 'right';
+  /**
+   * Announce it as a heading. Serif roles are headings by default; pass false for values set in a
+   * serif (a stat, a stepper's number), so screen readers don't list "1,480 kcal" or "−" as headings.
+   */
+  heading?: boolean;
 }
 
 /** Plain text of the children, when it is plain text (used to pick the script). */
@@ -33,6 +38,7 @@ export function Text({
   style,
   children,
   maxFontSizeMultiplier,
+  heading,
   ...rest
 }: TextProps) {
   const { colors, fontScale } = useTheme();
@@ -51,7 +57,8 @@ export function Text({
   // Native: the OS scales by its font size setting up to this cap. Web: the same cap on the browser's text size.
   const maxMultiplier = maxFontSizeMultiplier ?? maxMultiplierFor(baseSize);
   const webFactor = Math.min(fontScale, maxMultiplier);
-  const isHeading = serif;
+  // Text without a letter (a number, "−", "—") is never a heading.
+  const isHeading = heading ?? (serif && (text === null || /\p{L}/u.test(text)));
   return (
     <RNText
       accessibilityRole={isHeading ? 'header' : undefined}

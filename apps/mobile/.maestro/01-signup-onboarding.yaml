@@ -1,0 +1,69 @@
+# New account → age gate and consents → onboarding → Today.
+# Needs: EMAIL (unique per run) and PASSWORD, e.g.
+#   maestro test -e EMAIL=qa.$(date +%s)@example.com -e PASSWORD='correct horse battery staple' .
+appId: in.nutrix.app
+---
+- launchApp:
+    clearState: true
+- tapOn: Create account
+- tapOn: Email
+- inputText: ${EMAIL}
+- tapOn: Password
+- inputText: ${PASSWORD}
+- tapOn: Day
+- inputText: '14'
+- tapOn: Month
+- inputText: '3'
+- tapOn: Year
+- inputText: '1994'
+- hideKeyboard
+# Without consent the account isn't created.
+- tapOn: Create account
+- assertVisible: .*accept the Terms.*
+- tapOn: I am 18 or older and I agree to the Terms of Service and the Privacy Notice.
+- tapOn: Create account
+
+- assertVisible: Let's set up NutriX for you
+- tapOn: Get started
+# About you
+- tapOn: What should we call you?
+- inputText: Meera
+- hideKeyboard
+- tapOn: Female
+- tapOn: Continue
+# Height and weight
+- tapOn: Height
+- inputText: '160'
+- tapOn: Current weight
+- inputText: '66'
+- hideKeyboard
+- tapOn: Continue
+# Goal
+- tapOn: Lose weight
+- tapOn: Continue
+# Activity and experience
+- tapOn: Lightly active
+- tapOn: Beginner
+- tapOn: Continue
+# Workout schedule
+- tapOn: At home
+- tapOn: Continue
+# Food preferences
+- tapOn: Vegetarian
+- scrollUntilVisible:
+    element: North Indian
+- tapOn: North Indian
+- tapOn: Continue
+# Sleep and lifestyle, then the optional health questions
+- tapOn: Continue
+- runFlow:
+    when:
+      visible: Skip for now
+    commands:
+      - tapOn: Skip for now
+- extendedWaitUntil:
+    visible: You're all set
+    timeout: 20000
+- assertVisible: Your daily targets
+- tapOn: Start using NutriX
+- assertVisible: Good .*, Meera

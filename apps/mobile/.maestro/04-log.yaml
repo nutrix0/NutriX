@@ -1,0 +1,17 @@
+# Food, water, weight.
+appId: in.nutrix.app
+---
+- launchApp
+- tapOn: .*Diet
+- tapOn:
+    text: Ate as planned
+    index: 0
+- assertVisible: Eaten .*
+- tapOn: + 250 ml
+- tapOn: .*Progress
+- tapOn: Log weight
+- tapOn: .*Weight.*
+- inputText: '65.4'
+- hideKeyboard
+- tapOn: Save
+- assertVisible: .*65.4.*

@@ -108,7 +108,6 @@ export default function WorkoutsScreen() {
                 onPress={() =>
                   router.push({ pathname: '/workout/day', params: { planId: plan.id, dayIndex: String(d.dayIndex) } })
                 }
-                accessibilityLabel={`${d.title}. ${days.join(', ') || t('plan.notScheduled')}. ${t('common.exercises', { count: d.items.length })}`}
               >
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                   <Text variant="heading" style={{ flex: 1 }}>

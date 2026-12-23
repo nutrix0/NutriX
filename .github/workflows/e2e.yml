@@ -1,0 +1,76 @@
+name: E2E
+
+# The whole product, end to end: API + worker (from the backend repo), website, admin and the app's
+# web build against throwaway Mongo, Redis and Mailpit. Free on GitHub-hosted runners.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 21 * * *' # nightly, 03:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Playwright
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      E2E_BACKEND_DIR: ${{ github.workspace }}/backend
+      NEXT_TELEMETRY_DISABLED: '1'
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: nutrix
+      - uses: actions/checkout@v4
+        with:
+          repository: nutrix0/NutriX_Backend
+          path: backend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            nutrix/package-lock.json
+            backend/package-lock.json
+
+      - name: Install the backend
+        working-directory: backend
+        run: npm ci
+      - name: Install the clients
+        working-directory: nutrix
+        run: npm ci
+
+      - name: Cache Playwright's browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('nutrix/package-lock.json') }}
+      - name: Install Chromium (headless shell) and its system libraries
+        working-directory: nutrix
+        run: npx playwright install --with-deps --only-shell chromium
+
+      # Mongo, Redis and Mailpit come from e2e/docker-compose.yml rather than `services:`: Mongo has
+      # to start as a replica set (the API uses transactions), and service containers can't be given
+      # a command. Compose is already on the runner.
+      - name: Run the suite (starts the stack, tests, tears it down)
+        working-directory: nutrix
+        run: npm run e2e
+
+      - name: Upload the report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            nutrix/e2e/playwright-report/
+            nutrix/e2e/test-results/
+            nutrix/e2e/.stack/logs/
+          retention-days: 14

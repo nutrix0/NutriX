@@ -61,7 +61,7 @@ function LanguageSwitch() {
           <Pressable
             key={o.value}
             accessibilityRole="radio"
-            accessibilityState={{ checked: on }}
+            aria-checked={on}
             accessibilityLabel={t(`common:language.${o.value}`)}
             onPress={() => void setLanguage(o.value)}
             hitSlop={{ top: 6, bottom: 6, left: 2, right: 2 }}

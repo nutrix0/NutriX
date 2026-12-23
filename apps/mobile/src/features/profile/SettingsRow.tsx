@@ -26,7 +26,8 @@ export function SettingsRow({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={hint ? `${title}. ${hint}` : title}
+      // No accessibilityLabel: the name comes from what's shown (title, hint, trailing value), so
+      // voice control users can say what they see (WCAG 2.5.3).
       onPress={onPress}
       style={({ pressed }) => [
         styles.row,

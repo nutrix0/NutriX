@@ -67,7 +67,7 @@ export function StatTile({
       ]}
     >
       <View style={styles.valueRow}>
-        <Text variant="title" color={onDark ? 'onInverse' : 'text'} style={styles.value}>
+        <Text variant="title" heading={false} color={onDark ? 'onInverse' : 'text'} style={styles.value}>
           {value}
         </Text>
         {unit ? (

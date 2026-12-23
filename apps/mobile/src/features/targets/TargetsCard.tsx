@@ -49,7 +49,7 @@ export function TargetsCard() {
 
   const { energy, macros, waterMl, display } = q.data;
   return (
-    <Card onPress={open} accessibilityLabel={t('targets:cardOpen')}>
+    <Card onPress={open} accessibilityHint={t('targets:cardOpen')}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <Text variant="heading">{t('targets:cardTitle')}</Text>
         <Text variant="label" color="primary">

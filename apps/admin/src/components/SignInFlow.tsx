@@ -79,9 +79,17 @@ export function SignInFlow({ next }: { next: string }) {
   ) : null;
   const fieldErr = (name: string) => (fields[name] ? <p className="error-text">{fields[name]}</p> : null);
 
+  // Each step's form has its own key: React would otherwise reuse the previous step's inputs,
+  // carrying typed values (the email, the temporary password) into the next form.
   if (step === 'credentials') {
     return (
-      <form className="auth-card" onSubmit={submit(signInAction, goTo)} noValidate aria-busy={pending}>
+      <form
+        key="credentials"
+        className="auth-card"
+        onSubmit={submit(signInAction, goTo)}
+        noValidate
+        aria-busy={pending}
+      >
         <div>
           <span className="eyebrow">Staff sign-in</span>
           <h2 style={{ marginTop: 6 }}>Sign in to the dashboard</h2>
@@ -107,7 +115,13 @@ export function SignInFlow({ next }: { next: string }) {
 
   if (step === 'password') {
     return (
-      <form className="auth-card" onSubmit={submit(changePasswordAction, goTo)} noValidate aria-busy={pending}>
+      <form
+        key="password"
+        className="auth-card"
+        onSubmit={submit(changePasswordAction, goTo)}
+        noValidate
+        aria-busy={pending}
+      >
         <div>
           <span className="eyebrow">Step 1 of 3</span>
           <h2 style={{ marginTop: 6 }}>Choose your own password</h2>
@@ -151,7 +165,13 @@ export function SignInFlow({ next }: { next: string }) {
 
   if (step === 'enrol') {
     return (
-      <form className="auth-card" onSubmit={submit(verifyCodeAction, afterVerify)} noValidate aria-busy={pending}>
+      <form
+        key="enrol"
+        className="auth-card"
+        onSubmit={submit(verifyCodeAction, afterVerify)}
+        noValidate
+        aria-busy={pending}
+      >
         <div>
           <span className="eyebrow">Set up two-step sign-in</span>
           <h2 style={{ marginTop: 6 }}>Scan this with your authenticator app</h2>
@@ -203,7 +223,13 @@ export function SignInFlow({ next }: { next: string }) {
 
   if (step === 'code') {
     return (
-      <form className="auth-card" onSubmit={submit(verifyCodeAction, afterVerify)} noValidate aria-busy={pending}>
+      <form
+        key="code"
+        className="auth-card"
+        onSubmit={submit(verifyCodeAction, afterVerify)}
+        noValidate
+        aria-busy={pending}
+      >
         <div>
           <span className="eyebrow">Two-step sign-in</span>
           <h2 style={{ marginTop: 6 }}>{useRecovery ? 'Use a recovery code' : 'Enter your code'}</h2>

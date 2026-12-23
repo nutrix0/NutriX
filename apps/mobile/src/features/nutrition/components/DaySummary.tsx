@@ -43,6 +43,7 @@ export function DaySummary({ day }: { day: MergedDay }) {
           </Text>
           <Text
             variant="title"
+            heading={false}
             accessibilityLabel={t('summary.kcalA11y', { eaten: eaten ?? '0', target: kcal.target })}
           >
             {eaten ?? '0'}

@@ -71,7 +71,7 @@ export function Stepper({
           </Text>
         </Pressable>
         <View style={styles.value}>
-          <Text variant="title" color={empty ? 'textMuted' : 'text'} style={styles.number}>
+          <Text variant="title" heading={false} color={empty ? 'textMuted' : 'text'} style={styles.number}>
             {shown}
           </Text>
           {unit ? (

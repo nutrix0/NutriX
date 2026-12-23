@@ -1,6 +1,5 @@
 import { data } from '@nutrix/api';
 import { useEffect, useSyncExternalStore } from 'react';
-import { AppState } from 'react-native';
 import { api } from '@/api/client';
 import { queryClient } from '@/api/query';
 import { useAuth } from '@/auth/AuthProvider';
@@ -8,6 +7,7 @@ import { storage } from '@/lib/storage';
 import { ulid } from '@/lib/ulid';
 import { nutritionKeys } from './keys';
 import { createNutritionOutbox, type QueuedEntry, type StaleNotice } from './outbox';
+import { onResume } from '@/lib/reconnect';
 
 const RETRY_EVERY_MS = 60_000;
 
@@ -87,10 +87,7 @@ export function useNutritionSyncAgent(): void {
   useEffect(() => {
     if (!userId) return;
     void nutritionOutbox.flush(userId);
-    const sub = AppState.addEventListener('change', (s) => {
-      if (s === 'active') void nutritionOutbox.flush(userId);
-    });
-    return () => sub.remove();
+    return onResume(() => void nutritionOutbox.flush(userId));
   }, [userId]);
 
   useEffect(() => {

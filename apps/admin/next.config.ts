@@ -24,6 +24,8 @@ const csp = Object.entries({
   .join('; ');
 
 const config: NextConfig = {
+  // The e2e stack builds into its own folder, so it never disturbs a running `next dev`.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
   reactStrictMode: true,
   transpilePackages: ['@nutrix/api'],

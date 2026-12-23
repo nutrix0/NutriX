@@ -4,6 +4,7 @@
  */
 import type { QueuedProgress } from './outbox';
 import type { BodyMetric, BodySyncEntry, SleepLog, SleepSyncEntry, StepDay, StepSyncEntry } from './types';
+import { localDate } from '@/lib/dates';
 
 export const BODY_FIELDS = [
   'weightKg',
@@ -163,7 +164,7 @@ export function mergeBody(server: readonly BodyMetric[], queued: readonly Queued
     for (const f of BODY_FIELDS) if (typeof p[f] === 'number') values[f] = p[f];
     rows.set(p.clientId, {
       clientId: p.clientId,
-      localDate: p.localDate ?? (p.measuredAt ?? '').slice(0, 10),
+      localDate: p.localDate ?? (p.measuredAt ? localDate(new Date(p.measuredAt)) : ''),
       measuredAt: p.measuredAt ?? '',
       values,
       note: p.note ?? null,

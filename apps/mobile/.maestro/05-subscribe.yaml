@@ -1,0 +1,15 @@
+# The Premium screen loads Google Play prices. Stops before buying: use a licence tester account in
+# Play Console (Setup → Licence testing) to go further by hand; test purchases are free.
+appId: in.nutrix.app
+---
+- launchApp
+- tapOn: .*Profile
+- scrollUntilVisible:
+    element: .*Premium.*
+- tapOn: .*Premium.*
+- assertVisible: Use NutriX without ads
+- assertVisible: Choose a plan
+- assertVisible: Monthly
+- assertVisible: Yearly
+- assertVisible: Subscribe for .*
+- assertVisible: Restore purchases

@@ -462,6 +462,9 @@ textarea {
 .field input,
 .field select,
 .field textarea {
+  /* Never wider than the card they sit in (a default-size input overflowed narrow panels). */
+  max-width: 100%;
+  min-width: 0;
   min-height: 48px;
   padding: 10px 14px;
   border: 1px solid var(--border);

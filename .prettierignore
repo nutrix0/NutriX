@@ -11,3 +11,8 @@ apps/web/AGENTS.md
 apps/admin/.next
 apps/admin/next-env.d.ts
 apps/admin/AGENTS.md
+apps/web/.next-e2e
+apps/admin/.next-e2e
+e2e/.stack
+e2e/test-results
+e2e/playwright-report

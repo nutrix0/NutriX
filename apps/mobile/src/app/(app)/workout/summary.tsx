@@ -9,7 +9,9 @@ import { outbox, useSyncStatus } from '@/features/workouts/sync';
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <Card style={{ flex: 1, alignItems: 'center' }}>
-      <Text variant="title">{value}</Text>
+      <Text variant="title" heading={false}>
+        {value}
+      </Text>
       <Text variant="caption" color="textMuted">
         {label}
       </Text>

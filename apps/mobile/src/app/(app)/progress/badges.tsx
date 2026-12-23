@@ -7,6 +7,7 @@ import { badgeIcon, dayLabel, formatNum } from '@/features/progress/format';
 import { useBadges, useStreaks } from '@/features/progress/queries';
 import type { Badge } from '@/features/progress/types';
 import { useTheme } from '@/theme/ThemeProvider';
+import { localDate } from '@/lib/dates';
 
 /** All badges by category, earned or with progress towards them, plus current and best streaks. */
 export default function BadgesScreen() {
@@ -69,7 +70,7 @@ export default function BadgesScreen() {
                   accessible
                   accessibilityLabel={`${b.title}. ${b.description}. ${
                     b.earned && b.earnedAt
-                      ? t('badges.earnedOn', { date: dayLabel(b.earnedAt.slice(0, 10), lang) })
+                      ? t('badges.earnedOn', { date: dayLabel(localDate(new Date(b.earnedAt)), lang) })
                       : t('badges.progress', { current: Math.min(b.current, b.threshold), threshold: b.threshold })
                   }`}
                 >
@@ -94,7 +95,7 @@ export default function BadgesScreen() {
                     </Text>
                     {b.earned && b.earnedAt ? (
                       <Text variant="caption" color="accent">
-                        {t('badges.earnedOn', { date: dayLabel(b.earnedAt.slice(0, 10), lang) })}
+                        {t('badges.earnedOn', { date: dayLabel(localDate(new Date(b.earnedAt)), lang) })}
                       </Text>
                     ) : (
                       <View style={styles.progress}>

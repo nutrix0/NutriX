@@ -270,6 +270,8 @@ export default async function UserPage({ params }: { params: Promise<{ id: strin
                     : 'Signs them out everywhere and blocks sign-in until lifted.'}
                 </p>
                 <AdminForm
+                  // A new form per state, so the suspend reason doesn't carry over into "Lift suspension".
+                  key={u.status}
                   action={(u.status === 'suspended' ? unsuspendUser : suspendUser).bind(null, u.id)}
                   confirm={
                     u.status === 'suspended'

@@ -6,6 +6,7 @@ import { dateLabel, musclesText, reasonText, recordValue } from '@/features/work
 import { useExercise, useExerciseHistory } from '@/features/workouts/queries';
 import type { ExclusionReason, ExerciseSummary } from '@/features/workouts/types';
 import { useTheme } from '@/theme/ThemeProvider';
+import { localDate } from '@/lib/dates';
 
 function Bullets({ title, items, numbered }: { title: string; items: string[]; numbered?: boolean }) {
   if (!items.length) return null;
@@ -113,7 +114,8 @@ export default function ExerciseScreen() {
               <Text variant="label">{t('exercise.records')}</Text>
               {history.data.records.map((r) => (
                 <Text key={r.type} variant="caption">
-                  {t(`records.${r.type}`)}: {recordValue(t, r)} · {dateLabel(r.achievedAt.slice(0, 10), i18n.language)}
+                  {t(`records.${r.type}`)}: {recordValue(t, r)} ·{' '}
+                  {dateLabel(localDate(new Date(r.achievedAt)), i18n.language)}
                 </Text>
               ))}
             </Card>

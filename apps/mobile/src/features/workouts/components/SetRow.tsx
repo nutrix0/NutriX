@@ -67,7 +67,7 @@ export function SetRow({ exercise, set, index }: { exercise: ActiveExercise; set
                 hitSlop={{ top: 4, bottom: 4, left: 3, right: 3 }}
                 key={r}
                 accessibilityRole="radio"
-                accessibilityState={{ checked: on }}
+                aria-checked={on}
                 accessibilityLabel={`${t('session.rpe')} ${r}`}
                 onPress={() => update({ rpe: on ? null : r })}
                 style={[

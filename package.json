@@ -4,7 +4,8 @@
   "description": "NutriX clients: Android app (Expo), website and admin dashboard, plus shared packages",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "e2e"
   ],
   "engines": {
     "node": ">=22.12.0"
@@ -22,7 +23,11 @@
     "admin:build": "npm run build -w @nutrix/admin",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "api:check": "node packages/api/scripts/sync-openapi.mjs --check"
+    "api:check": "node packages/api/scripts/sync-openapi.mjs --check",
+    "e2e": "node e2e/scripts/e2e.mjs",
+    "e2e:up": "node e2e/scripts/e2e-up.mjs",
+    "e2e:down": "node e2e/scripts/e2e-down.mjs",
+    "e2e:test": "npm run run -w @nutrix/e2e --"
   },
   "devDependencies": {
     "prettier": "^3.10.3"

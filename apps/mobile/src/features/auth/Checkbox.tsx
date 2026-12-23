@@ -19,7 +19,7 @@ export function Checkbox({
     <View style={{ gap: 4 }}>
       <Pressable
         accessibilityRole="checkbox"
-        accessibilityState={{ checked }}
+        aria-checked={checked}
         accessibilityLabel={label}
         accessibilityHint={error}
         onPress={() => onChange(!checked)}

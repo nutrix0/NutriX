@@ -1,0 +1,36 @@
+# Start today's workout, log sets (one exercise in airplane mode), finish, and check it synced.
+appId: in.nutrix.app
+---
+- launchApp
+# From the plan, so the flow works on rest days too.
+- tapOn: .*Workouts
+- tapOn: Full body A.*
+- tapOn: Start this workout
+- tapOn:
+    text: Reps
+    index: 0
+- inputText: '10'
+- hideKeyboard
+- tapOn: Mark set 1 done
+- tapOn: Mark set 2 done
+# Offline: Android only, and the device must allow it (emulators do).
+- setAirplaneMode: enabled
+- tapOn: Next exercise
+- tapOn:
+    text: Reps
+    index: 0
+- inputText: '8'
+- hideKeyboard
+- tapOn: Mark set 1 done
+- tapOn: Finish workout
+- tapOn: Save workout
+- assertVisible: .*Not synced yet.*|.*saved on this phone.*
+- setAirplaneMode: disabled
+# Foregrounding the app triggers an upload; the history then shows it as synced.
+- launchApp
+- tapOn: .*Progress
+- tapOn: Workout history and records
+- extendedWaitUntil:
+    notVisible: .*Not synced yet.*
+    timeout: 90000
+- assertVisible: Full body.*

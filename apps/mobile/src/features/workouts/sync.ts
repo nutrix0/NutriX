@@ -1,12 +1,12 @@
 import { data } from '@nutrix/api';
 import { useEffect, useSyncExternalStore } from 'react';
-import { AppState } from 'react-native';
 import { api } from '@/api/client';
 import { queryClient } from '@/api/query';
 import { useAuth } from '@/auth/AuthProvider';
 import { storage } from '@/lib/storage';
 import { ulid } from '@/lib/ulid';
 import { createOutbox, type OutboxEntry } from './outbox';
+import { onResume } from '@/lib/reconnect';
 
 const RETRY_EVERY_MS = 60_000;
 
@@ -91,10 +91,7 @@ export function useWorkoutSyncAgent(): void {
   useEffect(() => {
     if (!userId) return;
     void outbox.flush(userId);
-    const sub = AppState.addEventListener('change', (s) => {
-      if (s === 'active') void outbox.flush(userId);
-    });
-    return () => sub.remove();
+    return onResume(() => void outbox.flush(userId));
   }, [userId]);
 
   useEffect(() => {

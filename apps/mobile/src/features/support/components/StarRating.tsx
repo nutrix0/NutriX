@@ -32,7 +32,7 @@ export function StarRating({
             <Pressable
               key={n}
               accessibilityRole="radio"
-              accessibilityState={{ checked: value === n }}
+              aria-checked={value === n}
               accessibilityLabel={t('feedback.star', { count: n })}
               onPress={() => onChange(n)}
               hitSlop={4}

@@ -7,6 +7,7 @@ import { SyncBanner } from '@/features/workouts/components/SyncBanner';
 import { dateLabel, recordValue } from '@/features/workouts/labels';
 import { useRecords, useSessionList } from '@/features/workouts/queries';
 import { useTheme } from '@/theme/ThemeProvider';
+import { localDate } from '@/lib/dates';
 
 function RecordsCard() {
   const { t, i18n } = useTranslation('workouts');
@@ -33,7 +34,8 @@ function RecordsCard() {
             </Text>
             {item.records.map((r) => (
               <Text key={r.type} variant="caption">
-                {t(`records.${r.type}`)}: {recordValue(t, r)} · {dateLabel(r.achievedAt.slice(0, 10), i18n.language)}
+                {t(`records.${r.type}`)}: {recordValue(t, r)} ·{' '}
+                {dateLabel(localDate(new Date(r.achievedAt)), i18n.language)}
               </Text>
             ))}
           </View>

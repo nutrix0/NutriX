@@ -1,0 +1,11 @@
+# The workout plan and the meal plan were made by onboarding.
+appId: in.nutrix.app
+---
+- launchApp
+- tapOn: .*Workouts
+- assertVisible: Training days
+- tapOn: .*Diet
+- assertVisible: Breakfast
+- tapOn: This week's meal plan
+- assertVisible: .*Monday.*|.*Mon.*
+- back

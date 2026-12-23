@@ -1,0 +1,16 @@
+# Maestro workspace: `maestro test apps/mobile/.maestro` runs the flows in this order.
+# How to run them on an EAS development build: see README.md here and docs/testing.md.
+flows:
+  - 01-signup-onboarding.yaml
+  - 02-plan.yaml
+  - 03-workout.yaml
+  - 04-log.yaml
+  - 05-subscribe.yaml
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - 01-signup-onboarding
+    - 02-plan
+    - 03-workout
+    - 04-log
+    - 05-subscribe

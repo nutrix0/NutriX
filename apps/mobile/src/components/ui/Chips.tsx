@@ -59,7 +59,7 @@ export function Chips<T extends string | number>(props: SingleProps<T> | MultiPr
               hitSlop={2}
               key={String(o.value)}
               accessibilityRole={props.multiple ? 'checkbox' : 'radio'}
-              accessibilityState={{ checked: on }}
+              aria-checked={on}
               accessibilityLabel={o.description ? `${o.label}. ${o.description}` : o.label}
               onPress={() => toggle(o.value)}
               style={({ pressed }) => [

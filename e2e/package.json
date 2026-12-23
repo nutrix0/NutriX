@@ -1,0 +1,18 @@
+{
+  "name": "@nutrix/e2e",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end tests: an isolated stack (Mongo, Redis, Mailpit, API, worker, web, admin, app web build) driven by Playwright",
+  "scripts": {
+    "up": "node scripts/e2e-up.mjs",
+    "down": "node scripts/e2e-down.mjs",
+    "run": "playwright test",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
+}

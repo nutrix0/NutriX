@@ -94,7 +94,7 @@ export default function ShoppingScreen() {
                       <Pressable
                         key={it.foodId}
                         accessibilityRole="checkbox"
-                        accessibilityState={{ checked: on }}
+                        aria-checked={on}
                         accessibilityLabel={`${it.name}, ${shoppingAmount(it.grams, lang)}`}
                         onPress={() => toggle(it.foodId)}
                         style={[styles.row, { borderColor: colors.border }]}
