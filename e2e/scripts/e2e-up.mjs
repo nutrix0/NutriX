@@ -68,7 +68,12 @@ async function waitFor(url, name, timeoutMs = 120_000) {
  */
 function buildNext(app, env) {
   const cwd = path.join(ROOT, 'apps', app);
-  const keep = ['next-env.d.ts', 'tsconfig.json'].map((f) => [path.join(cwd, f), readFileSync(path.join(cwd, f))]);
+  // next-env.d.ts is generated and gitignored, so a fresh checkout (CI) doesn't have it: restore
+  // what existed and leave newly generated files alone.
+  const keep = ['next-env.d.ts', 'tsconfig.json']
+    .map((f) => path.join(cwd, f))
+    .filter((file) => existsSync(file))
+    .map((file) => [file, readFileSync(file)]);
   try {
     run(path.join(ROOT, 'node_modules', '.bin', 'next'), ['build'], { cwd, env });
   } finally {
