@@ -426,7 +426,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["Tokens"];
+                        "application/json": components["schemas"]["RefreshResult"];
                     };
                 };
                 /** @description Validation failed (VALIDATION_FAILED) */
@@ -3688,6 +3688,56 @@ export interface paths {
                 };
                 /** @description NOT_FOUND */
                 404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/recipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List or search recipes (public, cacheable; paginate with cursor) */
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    slot?: "breakfast" | "mid_morning" | "lunch" | "evening_snack" | "dinner" | "bedtime";
+                    limit?: number;
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Recipes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FoodSearchResult"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -7117,6 +7167,433 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/privacy/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download all your data as one JSON file (5 a day)
+         * @description Account, profile, health answers (decrypted, if health consent is granted), targets, consents, workouts, meals, progress logs, badges, notifications, coach chats and memories, and AI usage. Streamed as an attachment named nutrix-export-YYYY-MM-DD.json. Sections listed under `excluded` are left out on purpose, with the reason.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Where the request comes from, for the audit trail */
+                    "x-client-platform"?: "android" | "ios" | "web";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description JSON attachment */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            schemaVersion: number;
+                            generatedAt: string;
+                            account: {
+                                [key: string]: unknown;
+                            };
+                        };
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/privacy/deletion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether the account is scheduled for deletion, and when */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deletion status */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletionStatus"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /**
+         * Delete my account (after 30 days; cancellable until then)
+         * @description Re-authenticates, schedules erasure for now + 30 days, signs out every device (including this one) and emails the date. Asking again while scheduled returns the existing schedule.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Where the request comes from, for the audit trail */
+                    "x-client-platform"?: "android" | "ios" | "web";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RequestDeletion"];
+                };
+            };
+            responses: {
+                /** @description Scheduled */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletionStatus"];
+                    };
+                };
+                /** @description INVALID_CREDENTIALS, INVALID_CODE or VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description TOO_MANY_ATTEMPTS (wrong passwords) or RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        /** Cancel a scheduled deletion */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Where the request comes from, for the audit trail */
+                    "x-client-platform"?: "android" | "ios" | "web";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Not scheduled any more */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletionStatus"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description CONFLICT: erasure has already started */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/privacy/deletion/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Email a 6-digit confirmation code (accounts without a password only) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Code sent */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletionCodeSent"];
+                    };
+                };
+                /** @description Not signed in */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description CONFLICT: the account has a password; confirm with it instead */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description TOO_MANY_ATTEMPTS (resend cooldown) or RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/deletion-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Request account deletion by email, without the app
+         * @description Always 202, whether or not an account uses the address. If one does, it gets a single-use link to ${WEB_BASE_URL}/delete-account/confirm?token=…, valid for 24 hours.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PublicDeletionRequest"];
+                };
+            };
+            responses: {
+                /** @description Accepted */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletionRequestAccepted"];
+                    };
+                };
+                /** @description VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/deletion-requests/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm a deletion request from the emailed link */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PublicDeletionConfirm"];
+                };
+            };
+            responses: {
+                /** @description Scheduled */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletionStatus"];
+                    };
+                };
+                /** @description INVALID_LINK or VALIDATION_FAILED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+                /** @description RATE_LIMITED */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["Problem"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/sitemap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Slugs of every published exercise, food and recipe (for sitemaps and SSG) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description All public pages */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Sitemap"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -7164,7 +7641,7 @@ export interface components {
             title: string;
             status: number;
             /** @enum {string} */
-            code: "VALIDATION_FAILED" | "MALFORMED_JSON" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "UNAUTHORIZED" | "TOKEN_EXPIRED" | "INVALID_TOKEN" | "INVALID_REFRESH_TOKEN" | "INVALID_CREDENTIALS" | "INVALID_CODE" | "FORBIDDEN" | "AGE_RESTRICTED" | "CONSENT_REQUIRED" | "EMAIL_ALREADY_REGISTERED" | "NOTICE_VERSION_MISMATCH" | "CONSENT_NOT_WITHDRAWABLE" | "ONBOARDING_INCOMPLETE" | "FEATURE_DISABLED" | "TOO_MANY_ATTEMPTS" | "NOT_FOUND" | "ROUTE_NOT_FOUND" | "CONFLICT" | "PRECONDITION_FAILED" | "PRECONDITION_REQUIRED" | "PLAN_INVALID" | "NO_ACTIVE_PLAN" | "MEAL_PLAN_INVALID" | "NUTRITION_LIBRARY_UNAVAILABLE" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "RATE_LIMITED" | "AI_QUOTA_EXCEEDED" | "AI_UNAVAILABLE" | "PROPOSAL_EXPIRED" | "PROPOSAL_STALE" | "SERVICE_UNAVAILABLE" | "INTERNAL";
+            code: "VALIDATION_FAILED" | "MALFORMED_JSON" | "PAYLOAD_TOO_LARGE" | "UNSUPPORTED_MEDIA_TYPE" | "UNAUTHORIZED" | "TOKEN_EXPIRED" | "INVALID_TOKEN" | "INVALID_REFRESH_TOKEN" | "INVALID_CREDENTIALS" | "INVALID_CODE" | "INVALID_LINK" | "FORBIDDEN" | "AGE_RESTRICTED" | "CONSENT_REQUIRED" | "EMAIL_ALREADY_REGISTERED" | "NOTICE_VERSION_MISMATCH" | "CONSENT_NOT_WITHDRAWABLE" | "ONBOARDING_INCOMPLETE" | "FEATURE_DISABLED" | "TOO_MANY_ATTEMPTS" | "NOT_FOUND" | "ROUTE_NOT_FOUND" | "CONFLICT" | "PRECONDITION_FAILED" | "PRECONDITION_REQUIRED" | "PLAN_INVALID" | "NO_ACTIVE_PLAN" | "MEAL_PLAN_INVALID" | "NUTRITION_LIBRARY_UNAVAILABLE" | "IDEMPOTENCY_KEY_REQUIRED" | "IDEMPOTENCY_KEY_REUSED" | "IDEMPOTENCY_IN_PROGRESS" | "RATE_LIMITED" | "AI_QUOTA_EXCEEDED" | "AI_UNAVAILABLE" | "PROPOSAL_EXPIRED" | "PROPOSAL_STALE" | "SERVICE_UNAVAILABLE" | "INTERNAL";
             detail?: string;
             instance?: string;
             requestId?: string;
@@ -7209,6 +7686,8 @@ export interface components {
                 nextStep: string | null;
             };
             createdAt: string;
+            /** @description When the account is scheduled to be permanently deleted (ISO instant), or null. While set, show a banner with "Cancel deletion" (DELETE /v1/privacy/deletion). */
+            deletionScheduledFor: string | null;
         };
         /**
          * @example {
@@ -7274,7 +7753,7 @@ export interface components {
             timezone?: string;
             device?: components["schemas"]["Device"];
         };
-        Tokens: {
+        RefreshResult: {
             /** @enum {string} */
             tokenType: "Bearer";
             accessToken: string;
@@ -7282,6 +7761,8 @@ export interface components {
             /** @description Store securely; it rotates on every refresh */
             refreshToken: string;
             refreshTokenExpiresAt: string;
+            /** @description Set while the account is scheduled for deletion (ISO instant) */
+            deletionScheduledFor: string | null;
         };
         RefreshRequest: {
             refreshToken: string;
@@ -10571,6 +11052,65 @@ export interface components {
             conversationId: string;
             /** Format: date-time */
             createdAt: string;
+        };
+        /**
+         * @example {
+         *       "status": "scheduled",
+         *       "requestedAt": "2026-12-23T10:00:00.000Z",
+         *       "scheduledFor": "2027-01-22T10:00:00.000Z"
+         *     }
+         */
+        DeletionStatus: {
+            /** @enum {string} */
+            status: "none";
+        } | {
+            /** @enum {string} */
+            status: "scheduled";
+            requestedAt: string;
+            /** @description When the account and all its data are erased */
+            scheduledFor: string;
+        };
+        DeletionCodeSent: {
+            expiresAt: string;
+        };
+        /**
+         * @description Accounts with a password send `password`; Google-only accounts send the emailed `code` (POST /v1/privacy/deletion/code).
+         * @example {
+         *       "password": "correct horse battery"
+         *     }
+         */
+        RequestDeletion: {
+            password?: string;
+            code?: string;
+        };
+        DeletionRequestAccepted: {
+            /** @enum {string} */
+            status: "accepted";
+        };
+        /**
+         * @example {
+         *       "email": "asha@example.com"
+         *     }
+         */
+        PublicDeletionRequest: {
+            email: string;
+        };
+        PublicDeletionConfirm: {
+            token: string;
+        };
+        Sitemap: {
+            generatedAt: string;
+            exercises: components["schemas"]["SitemapEntry"][];
+            foods: components["schemas"]["SitemapEntry"][];
+            recipes: components["schemas"]["SitemapEntry"][];
+        };
+        SitemapEntry: {
+            slug: string;
+            name: {
+                en: string;
+                hi: string | null;
+            };
+            updatedAt: string | null;
         };
     };
     responses: never;

@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { FadeInDown, FadeOut, LayoutAnimationConfig } from 'react-native-reanimated';
 import { Button, Card, Text } from '@/components/ui';
+import { MOTION_MS } from '@/components/ui/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 import { formatGrams, formatNumber } from '../format';
 import { portionText, slotName } from '../labels';
@@ -87,9 +89,14 @@ export function MealSection({
         </View>
       ) : null}
 
-      {meal.entries.map((e) => (
-        <EntryRow key={e.clientId} entry={e} onDelete={() => onDelete(e)} />
-      ))}
+      {/* Entries already there when the screen opens stay still; a newly logged one slides in. */}
+      <LayoutAnimationConfig skipEntering>
+        {meal.entries.map((e) => (
+          <Animated.View key={e.clientId} entering={FadeInDown.duration(MOTION_MS)} exiting={FadeOut.duration(120)}>
+            <EntryRow entry={e} onDelete={() => onDelete(e)} />
+          </Animated.View>
+        ))}
+      </LayoutAnimationConfig>
 
       <Button
         title={planned?.items.length ? t('meal.logOther') : t('meal.log')}
@@ -105,5 +112,5 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   planned: { borderRadius: 12, padding: 12, gap: 8 },
   plannedRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  swap: { minHeight: 44, minWidth: 56, alignItems: 'center', justifyContent: 'center' },
+  swap: { minHeight: 48, minWidth: 56, alignItems: 'center', justifyContent: 'center' },
 });

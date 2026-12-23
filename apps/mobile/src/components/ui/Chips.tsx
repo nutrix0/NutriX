@@ -55,6 +55,8 @@ export function Chips<T extends string | number>(props: SingleProps<T> | MultiPr
           const on = selected(o.value);
           return (
             <Pressable
+              // 44 dp chips; the touch area reaches 48 dp (the gap between chips is 8 dp).
+              hitSlop={2}
               key={String(o.value)}
               accessibilityRole={props.multiple ? 'checkbox' : 'radio'}
               accessibilityState={{ checked: on }}

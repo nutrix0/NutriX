@@ -122,7 +122,13 @@ export function ChartShell({
         {width > 0 ? children(width) : null}
       </View>
       {legend && legend.length > 1 ? <Legend items={legend} /> : null}
-      <Pressable accessibilityRole="button" onPress={() => setShowTable((v) => !v)} hitSlop={8} style={styles.toggle}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: showTable }}
+        onPress={() => setShowTable((v) => !v)}
+        hitSlop={8}
+        style={styles.toggle}
+      >
         <Text variant="caption" color="primary">
           {showTable ? t('chart.hideTable') : t('chart.showTable')}
         </Text>
@@ -143,7 +149,7 @@ const styles = StyleSheet.create({
   dot: { width: 10, height: 10, borderRadius: 5, borderWidth: 1 },
   band: { width: 16, height: 10, borderRadius: 2, opacity: 0.35 },
   square: { width: 10, height: 10, borderRadius: 2 },
-  toggle: { alignSelf: 'flex-start', paddingVertical: 4 },
+  toggle: { alignSelf: 'flex-start', minHeight: 32, justifyContent: 'center' },
   table: { borderTopWidth: StyleSheet.hairlineWidth },
   tr: { flexDirection: 'row', paddingVertical: 6, borderBottomWidth: StyleSheet.hairlineWidth, gap: 8 },
   td: { flex: 1 },

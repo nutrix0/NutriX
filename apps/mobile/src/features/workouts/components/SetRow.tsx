@@ -1,4 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
+import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
+import { MOTION_MS } from '@/components/ui/motion';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Text } from '@/components/ui';
@@ -34,9 +36,15 @@ export function SetRow({ exercise, set, index }: { exercise: ActiveExercise; set
             ? `${set.durationSec ?? 0} s`
             : `${set.distanceM ?? 0} m · ${set.durationSec ?? 0} s`;
     return (
-      <View style={[styles.doneBox, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
+      <Animated.View
+        entering={FadeIn.duration(MOTION_MS)}
+        style={[styles.doneBox, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}
+      >
         <View style={styles.doneRow}>
-          <Ionicons name="checkmark-circle" size={24} color={colors.primary} />
+          {/* The check pops in once when the set is marked done (skipped with reduce motion). */}
+          <Animated.View entering={ZoomIn.springify().damping(14)}>
+            <Ionicons name="checkmark-circle" size={24} color={colors.primary} />
+          </Animated.View>
           <Text variant="label" style={{ flex: 1 }}>
             {t('session.set', { n })}: {summary}
           </Text>
@@ -56,6 +64,7 @@ export function SetRow({ exercise, set, index }: { exercise: ActiveExercise; set
             const on = set.rpe === r;
             return (
               <Pressable
+                hitSlop={{ top: 4, bottom: 4, left: 3, right: 3 }}
                 key={r}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: on }}
@@ -77,7 +86,7 @@ export function SetRow({ exercise, set, index }: { exercise: ActiveExercise; set
             );
           })}
         </View>
-      </View>
+      </Animated.View>
     );
   }
 
@@ -142,7 +151,7 @@ export function SetRow({ exercise, set, index }: { exercise: ActiveExercise; set
         disabled={!canLog}
         icon={<Ionicons name="checkmark" size={20} color={colors.onPrimary} />}
         onPress={() => {
-          tap('success');
+          tap('success', t('session.setDoneAnnounce', { n }));
           activeSession.dispatch({ type: 'complete_set', key: exercise.key, index, at: nowIso(), nowMs: Date.now() });
         }}
       />

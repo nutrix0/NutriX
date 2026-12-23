@@ -126,3 +126,9 @@ export function weekColumns<T extends { localDate: string }>(days: readonly T[])
   for (let i = 0; i < slots.length; i += 7) cols.push(slots.slice(i, i + 7));
   return cols;
 }
+
+/**
+ * Axis labels are positioned in fixed chart padding, so they grow with the user's text size only this far. Every
+ * chart also offers "Show as table", whose text scales fully (WCAG 1.4.4 via an equivalent alternative).
+ */
+export const AXIS_TEXT_MAX = 1.25;

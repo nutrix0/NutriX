@@ -1,8 +1,9 @@
 import { StyleSheet, Text as RNText, type TextProps as RNTextProps, type TextStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { DEVANAGARI_SERIF_SCALE, fontFamilyFor, hasDevanagari, toWeight } from '@/theme/fonts';
+import { maxMultiplierFor } from '@/theme/fontScale';
 import { useTheme } from '@/theme/ThemeProvider';
-import { SERIF_VARIANTS, type ColorName, type TextVariant } from '@/theme/tokens';
+import { SERIF_VARIANTS, typography as baseTypography, type ColorName, type TextVariant } from '@/theme/tokens';
 
 export interface TextProps extends RNTextProps {
   variant?: TextVariant;
@@ -25,25 +26,40 @@ function plainText(children: React.ReactNode): string | null {
  * synthetic bold), and the script: Devanagari text — or any text while the app is in Hindi —
  * uses the Noto Devanagari families, which also cover Latin letters in mixed lines.
  */
-export function Text({ variant = 'body', color = 'text', align, style, children, ...rest }: TextProps) {
-  const { colors, typography } = useTheme();
+export function Text({
+  variant = 'body',
+  color = 'text',
+  align,
+  style,
+  children,
+  maxFontSizeMultiplier,
+  ...rest
+}: TextProps) {
+  const { colors, fontScale } = useTheme();
   const { i18n } = useTranslation();
   const flat = (StyleSheet.flatten(style) ?? {}) as TextStyle;
   const text = plainText(children);
   const devanagari = text !== null ? hasDevanagari(text) : i18n.language === 'hi';
-  const role = typography[variant];
+  // Base (unscaled) role sizes; scaling for the user's text size happens below.
+  const role = baseTypography[variant];
   const serif = SERIF_VARIANTS.includes(variant);
   const scale = devanagari && serif ? DEVANAGARI_SERIF_SCALE : 1;
-  const { fontWeight, fontFamily, ...restStyle } = flat;
+  const { fontWeight, fontFamily, fontSize: ownSize, lineHeight: ownLine, ...restStyle } = flat;
+  const baseSize = typeof ownSize === 'number' ? ownSize : role.fontSize * scale;
+  const baseLine =
+    typeof ownLine === 'number' ? ownLine : Math.round(role.lineHeight * (devanagari ? Math.max(scale, 1) * 1.08 : 1));
+  // Native: the OS scales by its font size setting up to this cap. Web: the same cap on the browser's text size.
+  const maxMultiplier = maxFontSizeMultiplier ?? maxMultiplierFor(baseSize);
+  const webFactor = Math.min(fontScale, maxMultiplier);
   const isHeading = serif;
   return (
     <RNText
       accessibilityRole={isHeading ? 'header' : undefined}
-      maxFontSizeMultiplier={1.6}
+      maxFontSizeMultiplier={maxMultiplier}
       style={[
         {
-          fontSize: role.fontSize * scale,
-          lineHeight: Math.round(role.lineHeight * (devanagari ? Math.max(scale, 1) * 1.08 : 1)),
+          fontSize: baseSize * webFactor,
+          lineHeight: Math.ceil(baseLine * webFactor),
           letterSpacing: devanagari ? 0 : role.letterSpacing,
           fontFamily: fontFamily ?? fontFamilyFor(variant, devanagari ? 'devanagari' : 'latin', toWeight(fontWeight)),
           color: colors[color],

@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Line, Path, Rect } from 'react-native-svg';
 import { Text } from '@/components/ui/Text';
+import { AXIS_TEXT_MAX, columnPath, linear, niceTicks } from './scale';
 import { useTheme } from '@/theme/ThemeProvider';
 import { ChartShell } from './ChartShell';
-import { columnPath, linear, niceTicks } from './scale';
 
 export interface BarDay {
   localDate: string;
@@ -13,7 +13,8 @@ export interface BarDay {
 }
 
 const HEIGHT = 150;
-const PAD = { left: 40, right: 10, top: 10, bottom: 22 };
+/** Room for axis labels, which grow with the text size up to AXIS_TEXT_MAX (the data table scales fully). */
+const PAD = { left: 46, right: 10, top: 10, bottom: 26 };
 
 /**
  * One column per day (blue), from a single zero baseline, with an optional dashed target line or a shaded target
@@ -140,13 +141,20 @@ export function DailyBarChart({
               ) : null}
             </Svg>
             {ticks.map((tk) => (
-              <Text key={tk} variant="caption" color="textMuted" style={[styles.yTick, { top: y(tk) - 9 }]}>
+              <Text
+                key={tk}
+                variant="caption"
+                maxFontSizeMultiplier={AXIS_TEXT_MAX}
+                color="textMuted"
+                style={[styles.yTick, { top: y(tk) - 9 }]}
+              >
                 {(formatTick ?? format)(tk)}
               </Text>
             ))}
             {target ? (
               <Text
                 variant="caption"
+                maxFontSizeMultiplier={AXIS_TEXT_MAX}
                 color="textMuted"
                 style={[styles.refLabel, { top: y(target) - 17, right: PAD.right }]}
               >
@@ -158,6 +166,7 @@ export function DailyBarChart({
                 <Text
                   key={d.localDate}
                   variant="caption"
+                  maxFontSizeMultiplier={AXIS_TEXT_MAX}
                   color={i === active ? 'text' : 'textMuted'}
                   style={[styles.xTick, { left: cx(i) - 20 }]}
                 >

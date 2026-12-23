@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
+import { useEffectiveTextScale } from '@/theme/fontScale';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { ColorName } from '@/theme/tokens';
 import { Text } from './Text';
@@ -48,7 +49,9 @@ export function StatTile({
   unit?: string;
   onDark?: boolean;
 }) {
-  const { colors, radius } = useTheme();
+  const { colors, radius, fontScale } = useTheme();
+  // Rows of tiles wrap (`flexWrap`) once large text makes three in a row too narrow for their labels.
+  const minWidth = 92 * useEffectiveTextScale(fontScale);
   return (
     <View
       accessible
@@ -56,6 +59,7 @@ export function StatTile({
       style={[
         styles.tile,
         {
+          minWidth,
           borderRadius: radius.md,
           backgroundColor: onDark ? 'rgba(255,255,255,0.06)' : colors.surface,
           borderColor: onDark ? 'rgba(255,255,255,0.12)' : colors.border,
@@ -116,7 +120,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1, gap: 2 },
   action: { paddingVertical: 4 },
   tile: { flex: 1, padding: 14, gap: 4, borderWidth: StyleSheet.hairlineWidth },
-  valueRow: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
+  valueRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 4 },
   value: { fontSize: 28, lineHeight: 32 },
   rule: { width: 40, height: 2, borderRadius: 1 },
   pill: { paddingHorizontal: 10, paddingVertical: 3, alignSelf: 'flex-start' },

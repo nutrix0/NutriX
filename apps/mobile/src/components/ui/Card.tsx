@@ -1,6 +1,7 @@
-import { Pressable, StyleSheet, View, type ViewProps } from 'react-native';
+import { StyleSheet, View, type ViewProps } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { elevation } from '@/theme/tokens';
+import { AnimatedPressable, usePressScale } from './motion';
 
 export interface CardProps extends ViewProps {
   onPress?: () => void;
@@ -17,6 +18,7 @@ export interface CardProps extends ViewProps {
 
 export function Card({ onPress, style, tone = 'default', children, ...rest }: CardProps) {
   const { colors, radius, spacing } = useTheme();
+  const press = usePressScale(0.985);
   const bg = {
     default: colors.surface,
     soft: colors.surfaceAlt,
@@ -38,14 +40,16 @@ export function Card({ onPress, style, tone = 'default', children, ...rest }: Ca
   ];
   if (onPress) {
     return (
-      <Pressable
+      <AnimatedPressable
         accessibilityRole="button"
         onPress={onPress}
-        style={({ pressed }) => [base, pressed && { opacity: 0.88 }]}
+        onPressIn={press.onPressIn}
+        onPressOut={press.onPressOut}
+        style={[base, press.style]}
         {...rest}
       >
         {children}
-      </Pressable>
+      </AnimatedPressable>
     );
   }
   return (

@@ -1,4 +1,6 @@
 import { View } from 'react-native';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+import { useAnimatedFraction } from './motion';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** Thin progress bar; `value` 0–1. `onDark` for feature panels. */
@@ -15,6 +17,9 @@ export function ProgressBar({
 }) {
   const { colors, radius } = useTheme();
   const v = Math.max(0, Math.min(1, value));
+  const fraction = useAnimatedFraction(v);
+  // Fills grow to their value on first show and on change (instantly with reduce motion).
+  const fillStyle = useAnimatedStyle(() => ({ width: `${fraction.get() * 100}%` }));
   const fill = onDark ? colors.inverseAccent : tone === 'accent' ? colors.accentStrong : colors.primary;
   return (
     <View
@@ -28,7 +33,7 @@ export function ProgressBar({
         overflow: 'hidden',
       }}
     >
-      <View style={{ width: `${v * 100}%`, height: '100%', borderRadius: radius.pill, backgroundColor: fill }} />
+      <Animated.View style={[{ height: '100%', borderRadius: radius.pill, backgroundColor: fill }, fillStyle]} />
     </View>
   );
 }

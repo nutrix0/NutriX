@@ -135,7 +135,7 @@ export default function DietScreen() {
           canSwap={!!planForDay && !dayQ.data?.offline}
           onAtePlanned={() => {
             if (!userId || !meal.planned || !day.planId) return;
-            tap('success');
+            tap('success', t('plan.loggedAnnounce'));
             void logPlannedMeal(userId, { date, planId: day.planId, meal: meal.planned });
           }}
           onLog={() => router.push({ pathname: '/diet/log', params: { date, slot: meal.slot } })}

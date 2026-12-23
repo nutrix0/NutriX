@@ -39,7 +39,8 @@
     "undo": "Undo last ({{ml}} ml)",
     "undoHint": "Removes the last water entry",
     "doctorGuided": "Follow your doctor's advice on how much to drink.",
-    "a11y": "{{ml}} millilitres of water today"
+    "a11y": "{{ml}} millilitres of water today",
+    "addedAnnounce": "Added {{ml}} ml of water"
   },
   "meal": {
     "planned": "Planned",
@@ -79,7 +80,8 @@
       "template_adjusted": "Built from your profile (edited)",
       "ai": "AI plan",
       "ai_adjusted": "AI plan (edited)"
-    }
+    },
+    "loggedAnnounce": "Logged as planned"
   },
   "offline": "You're offline. Showing what's saved on this phone; new entries will sync later.",
   "disclaimer": "Nutrition values are estimates. Ask a registered dietitian for advice about a health condition.",

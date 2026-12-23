@@ -23,6 +23,7 @@ import type { TodayWorkout } from '@/features/workouts/types';
 import { useStartWorkout } from '@/features/workouts/useStartWorkout';
 import { localDate } from '@/lib/dates';
 import { useTheme } from '@/theme/ThemeProvider';
+import { DeletionBanner } from '@/features/privacy/components/DeletionNotices';
 
 function greetingKey(hour: number): 'morning' | 'afternoon' | 'evening' {
   if (hour < 12) return 'morning';
@@ -193,6 +194,7 @@ export default function TodayScreen() {
         <Divider accent />
         <TodayStreaks />
       </View>
+      <DeletionBanner />
       <SyncBanner showFailures={false} />
       {today.isPending ? (
         <Loading />

@@ -72,6 +72,6 @@ export function TodayProgress() {
 }
 
 const styles = StyleSheet.create({
-  tiles: { flexDirection: 'row', gap: 10 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   tile: { flex: 1, padding: 6, gap: 6 },
 });

@@ -56,6 +56,11 @@ export interface ApiOptions {
   fetch?: typeof fetch;
   /** Sent on refresh so the session list shows the device. */
   device?: { platform?: 'android' | 'ios' | 'web'; model?: string; appVersion?: string };
+  /**
+   * Replaces the built-in refresh call (e.g. a server that shares one refresh across concurrent
+   * requests). Returns the new tokens, `'invalid'` when the session is over, or `'unavailable'`.
+   */
+  exchangeRefreshToken?: (refreshToken: string) => Promise<Tokens | 'invalid' | 'unavailable'>;
 }
 
 export type NutrixClient = Client<paths> & {
@@ -85,6 +90,17 @@ export function createApi(opts: ApiOptions): NutrixClient {
     refreshing ??= (async () => {
       const refreshToken = await opts.tokens.getRefreshToken();
       if (!refreshToken) return false;
+      if (opts.exchangeRefreshToken) {
+        const result = await opts.exchangeRefreshToken(refreshToken);
+        if (result === 'unavailable') return false;
+        if (result === 'invalid') {
+          await opts.tokens.clear();
+          opts.onSignedOut?.();
+          return false;
+        }
+        await opts.tokens.save(result);
+        return true;
+      }
       try {
         const res = await doFetch(`${opts.baseUrl}/v1/auth/refresh`, {
           method: 'POST',

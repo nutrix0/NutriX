@@ -2,17 +2,22 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { Button, Text } from '@/components/ui';
+import { useEffectiveTextScale } from '@/theme/fontScale';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { TargetsResult } from './api';
 import { formatInt, mlToLitres } from './format';
 
+export const metricRowStyle = { flexDirection: 'row', flexWrap: 'wrap', gap: 8 } as const;
+
 export function Metric({ label, value, unit, hint }: { label: string; value: string; unit?: string; hint?: string }) {
-  const { colors, radius } = useTheme();
+  const { colors, radius, fontScale } = useTheme();
+  // Rows wrap once large text makes the tiles too narrow for whole words.
+  const minWidth = 92 * useEffectiveTextScale(fontScale);
   return (
     <View
       accessible
       accessibilityLabel={`${label}: ${value}${unit ? ` ${unit}` : ''}${hint ? `. ${hint}` : ''}`}
-      style={[styles.metric, { backgroundColor: colors.surfaceAlt, borderRadius: radius.md }]}
+      style={[styles.metric, { minWidth, backgroundColor: colors.surfaceAlt, borderRadius: radius.md }]}
     >
       <Text variant="caption" color="textMuted">
         {label}
@@ -86,6 +91,6 @@ export function TargetsSummary({ targets }: { targets: TargetsResult }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: 8 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   metric: { flex: 1, padding: 12, gap: 2, minHeight: 64 },
 });

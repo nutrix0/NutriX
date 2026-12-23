@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 import { Text } from '@/components/ui/Text';
+import { AXIS_TEXT_MAX, bandPath, dayIndex, linear, linePath, nearestIndex, niceTicks } from './scale';
 import { useTheme } from '@/theme/ThemeProvider';
 import { ChartShell } from './ChartShell';
-import { bandPath, dayIndex, linePath, linear, nearestIndex, niceTicks } from './scale';
 
 export interface WeightChartPoint {
   localDate: string;
@@ -15,7 +15,8 @@ export interface WeightChartPoint {
 }
 
 const HEIGHT = 190;
-const PAD = { left: 38, right: 10, top: 8, bottom: 22 };
+/** Room for axis labels, which grow with the text size up to AXIS_TEXT_MAX (the data table scales fully). */
+const PAD = { left: 46, right: 10, top: 8, bottom: 26 };
 
 /**
  * Weigh-ins (orange dots) with the smoothed trend (blue line) and its uncertainty band (blue wash). One y-axis (kg),
@@ -132,6 +133,7 @@ export function WeightTrendChart({
               <Text
                 key={tk}
                 variant="caption"
+                maxFontSizeMultiplier={AXIS_TEXT_MAX}
                 color="textMuted"
                 style={[styles.yTick, { top: y(tk) - 9 }]}
                 accessibilityElementsHidden
@@ -139,10 +141,20 @@ export function WeightTrendChart({
                 {formatKg(tk)}
               </Text>
             ))}
-            <Text variant="caption" color="textMuted" style={[styles.xTick, { left: PAD.left }]}>
+            <Text
+              variant="caption"
+              maxFontSizeMultiplier={AXIS_TEXT_MAX}
+              color="textMuted"
+              style={[styles.xTick, { left: PAD.left }]}
+            >
               {formatDate(from)}
             </Text>
-            <Text variant="caption" color="textMuted" style={[styles.xTick, { right: PAD.right }]}>
+            <Text
+              variant="caption"
+              maxFontSizeMultiplier={AXIS_TEXT_MAX}
+              color="textMuted"
+              style={[styles.xTick, { right: PAD.right }]}
+            >
               {formatDate(to)}
             </Text>
           </View>

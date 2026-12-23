@@ -1,6 +1,8 @@
-import { ActivityIndicator, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, StyleSheet, View, type PressableProps } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { TOUCH_TARGET } from '@/theme/tokens';
+import { AnimatedPressable, usePressScale } from './motion';
 import { Text } from './Text';
 
 /**
@@ -29,9 +31,13 @@ export function Button({
   icon,
   size = 'md',
   style,
+  onPressIn,
+  onPressOut,
   ...rest
 }: ButtonProps) {
   const { colors, radius } = useTheme();
+  const press = usePressScale();
+  const [pressed, setPressed] = useState(false);
   const inactive = disabled || loading;
   const look: Record<Variant, { bg: string; pressed: string; fg: string; border?: string }> = {
     primary: { bg: colors.primary, pressed: colors.primaryPressed, fg: colors.onPrimary },
@@ -39,7 +45,7 @@ export function Button({
     secondary: { bg: 'transparent', pressed: colors.surfaceAlt, fg: colors.text, border: colors.border },
     outline: { bg: 'transparent', pressed: colors.primarySoft, fg: colors.primary, border: colors.primary },
     ghost: { bg: 'transparent', pressed: colors.surfaceAlt, fg: colors.primary },
-    danger: { bg: colors.danger, pressed: colors.danger, fg: colors.onPrimary },
+    danger: { bg: colors.danger, pressed: colors.danger, fg: colors.onDanger },
     onDark: {
       bg: 'transparent',
       pressed: 'rgba(255,255,255,0.08)',
@@ -48,25 +54,39 @@ export function Button({
     },
   };
   const v = look[variant];
-  const fg = variant === 'danger' ? '#FFFFFF' : v.fg;
+  const fg = v.fg;
   return (
-    <Pressable
+    <AnimatedPressable
       accessibilityRole="button"
       accessibilityState={{ disabled: !!inactive, busy: !!loading }}
       accessibilityLabel={title}
       disabled={inactive}
-      style={(state) => [
+      // Small buttons are 40 dp to look; the touch area still reaches 48 dp.
+      hitSlop={size === 'sm' ? (TOUCH_TARGET - 40) / 2 : undefined}
+      onPressIn={(e) => {
+        setPressed(true);
+        press.onPressIn();
+        onPressIn?.(e);
+      }}
+      onPressOut={(e) => {
+        setPressed(false);
+        press.onPressOut();
+        onPressOut?.(e);
+      }}
+      style={[
         styles.base,
         {
-          backgroundColor: state.pressed ? v.pressed : v.bg,
+          backgroundColor: pressed ? v.pressed : v.bg,
           borderRadius: radius.md,
           minHeight: size === 'sm' ? 40 : TOUCH_TARGET + 4,
           paddingHorizontal: size === 'sm' ? 14 : 22,
+          paddingVertical: 8,
           opacity: inactive ? 0.5 : 1,
           borderWidth: v.border ? 1 : 0,
           borderColor: v.border,
         },
-        typeof style === 'function' ? style(state) : style,
+        typeof style === 'function' ? style({ pressed }) : style,
+        press.style,
       ]}
       {...rest}
     >
@@ -76,11 +96,11 @@ export function Button({
           {title}
         </Text>
       </View>
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 
 const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, flexShrink: 1 },
 });

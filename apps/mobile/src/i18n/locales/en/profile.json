@@ -28,7 +28,11 @@
     "password": "Change password",
     "verifyEmail": "Verify email",
     "notifications": "Notifications",
-    "notificationsHint": "Reminders, weekly report, phone alerts"
+    "notificationsHint": "Reminders, weekly report, phone alerts",
+    "myData": "Download my data",
+    "myDataHint": "A copy of everything NutriX holds about you",
+    "deleteAccount": "Delete account",
+    "deleteAccountHint": "Erase your account and all its data"
   },
   "steps": {
     "basics": "Basics",
@@ -148,5 +152,64 @@
     "submit": "Verify",
     "success": "Your email is verified.",
     "already": "Your email is already verified."
+  },
+  "myData": {
+    "title": "Download my data",
+    "intro": "Get a copy of everything NutriX holds about your account, as one file you can keep or open in any text editor.",
+    "includes": "It includes your profile and answers, health answers (decrypted, so only you can read them here), targets, workout plans and sessions, meal plans and food logs, weight, sleep and steps, badges, notification settings, privacy choices and signed-in devices.",
+    "excludes": "Progress photos aren't in it: they never leave this phone.",
+    "careful": "The file isn't encrypted. Keep it somewhere private, and don't share it unless you mean to.",
+    "limit": "You can download it up to 5 times a day.",
+    "download": "Download my data",
+    "downloading": "Preparing your file…",
+    "done": "Your file is ready. Choose where to save or send it.",
+    "doneWeb": "Your file has been downloaded."
+  },
+  "deletion": {
+    "title": "Delete account",
+    "intro": "Deleting your account erases it and everything in it. You have 30 days to change your mind.",
+    "whatTitle": "What is erased",
+    "what": [
+      "Your profile, answers and health information",
+      "Workout plans, sessions and personal records",
+      "Meal plans, food and water logs",
+      "Weight, measurements, sleep and steps",
+      "Badges, reports, notifications and coach chats",
+      "Your privacy choices and signed-in devices"
+    ],
+    "whenTitle": "What happens next",
+    "when": [
+      "You're signed out on every device straight away.",
+      "For 30 days you can sign in again and cancel the deletion.",
+      "After that, everything is erased and can't be recovered. The encryption key for your health answers is destroyed too."
+    ],
+    "keep": "We keep only what the law requires (for example, records of payments, once subscriptions launch), never your health or fitness data.",
+    "subscriptions": "If you buy a subscription in future, cancel it separately in Google Play: deleting your account doesn't stop Play billing.",
+    "photos": "Progress photos are stored only on this phone. Remove them in Progress → Photos, or by uninstalling the app.",
+    "exportFirst": "Want a copy first? Download your data before you delete.",
+    "confirmTitle": "Confirm it's you",
+    "password": "Your password",
+    "passwordHelp": "Enter the password you sign in with.",
+    "codeIntro": "You sign in with Google, so we'll email a 6-digit code to {{email}} to confirm.",
+    "sendCode": "Email me a code",
+    "resendCode": "Send a new code",
+    "codeSent": "Code sent. It works until {{time}}.",
+    "code": "6-digit code",
+    "understand": "I understand my account and data will be erased after 30 days",
+    "understandRequired": "Tick this to continue.",
+    "required": "Enter this to continue.",
+    "codeFormat": "Enter the 6 digits from the email.",
+    "wrongPassword": "That password isn't right.",
+    "wrongCode": "That code isn't right or has expired.",
+    "submit": "Delete my account",
+    "scheduledTitle": "Your account will be deleted",
+    "scheduledBody": "Everything will be erased on {{date}}. You've been signed out on every device. Sign in again before then to cancel.",
+    "signOutNow": "OK",
+    "bannerTitle": "Your account is scheduled for deletion",
+    "bannerBody_one": "It will be erased on {{date}} (in {{count}} day).",
+    "bannerBody_other": "It will be erased on {{date}} (in {{count}} days).",
+    "cancel": "Cancel deletion",
+    "cancelled": "Deletion cancelled. Your account stays as it is.",
+    "tooLate": "Erasure has already started and can't be stopped."
   }
 }

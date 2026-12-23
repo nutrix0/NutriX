@@ -1,4 +1,4 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Button, ErrorState, Loading, Notice, Screen, Text } from '@/components/ui';
@@ -22,6 +22,8 @@ export default function PlanDayScreen() {
   const today = useTodayWorkout();
   const start = useStartWorkout();
 
+  // A bookmarked or stale web link without a plan: back to the Workouts tab.
+  if (!planId || !Number.isInteger(dayIndex)) return <Redirect href="/workouts" />;
   if (!plan) {
     if (remote.isError && !isActive) return <ErrorState error={remote.error} onRetry={() => void remote.refetch()} />;
     return <Loading />;

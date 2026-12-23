@@ -72,11 +72,12 @@ export function useActivePlan() {
   });
 }
 
-export function usePlan(id: string) {
+export function usePlan(id: string | undefined) {
   return useQuery({
-    queryKey: keys.plan(id),
+    queryKey: keys.plan(id ?? ''),
+    enabled: !!id,
     queryFn: async () =>
-      fromApi<WorkoutPlan>(data(await api.GET('/v1/workout-plans/{id}', { params: { path: { id } } }))),
+      fromApi<WorkoutPlan>(data(await api.GET('/v1/workout-plans/{id}', { params: { path: { id: id ?? '' } } }))),
   });
 }
 

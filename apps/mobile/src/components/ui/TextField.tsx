@@ -74,7 +74,14 @@ export function TextField({
           </Text>
         ) : null}
         {revealable ? (
-          <Pressable accessibilityRole="button" onPress={() => setHidden((h) => !h)} style={styles.reveal} hitSlop={8}>
+          <Pressable
+            accessibilityRole="button"
+            // "Show" alone is ambiguous to a screen reader: say what it shows.
+            accessibilityLabel={`${hidden ? (revealLabels?.show ?? 'Show') : (revealLabels?.hide ?? 'Hide')}: ${label}`}
+            onPress={() => setHidden((h) => !h)}
+            style={styles.reveal}
+            hitSlop={8}
+          >
             <Text variant="label" color="primary">
               {hidden ? (revealLabels?.show ?? 'Show') : (revealLabels?.hide ?? 'Hide')}
             </Text>

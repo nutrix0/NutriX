@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 import { storage } from '@/lib/storage';
+import { scaleTypography, useWebFontScale } from './fontScale';
 import { chart, palette, radius, spacing, typography, type ChartColors, type Colors } from './tokens';
 
 export type ThemePreference = 'system' | 'light' | 'dark';
@@ -11,7 +12,10 @@ interface ThemeValue {
   chart: ChartColors;
   spacing: typeof spacing;
   radius: typeof radius;
+  /** Type roles, scaled by the browser's text size on web (native scales text itself). */
   typography: typeof typography;
+  /** Factor for explicit px font sizes outside `typography` (1 on native). */
+  fontScale: number;
   preference: ThemePreference;
   setPreference: (p: ThemePreference) => void;
 }
@@ -22,6 +26,7 @@ const ThemeContext = createContext<ThemeValue | null>(null);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
   const [preference, setPref] = useState<ThemePreference>('system');
+  const fontScale = useWebFontScale();
 
   useEffect(() => {
     void storage.get<ThemePreference>(KEY).then((p) => {
@@ -37,14 +42,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       chart: chart[scheme],
       spacing,
       radius,
-      typography,
+      typography: scaleTypography(typography, fontScale),
+      fontScale,
       preference,
       setPreference: (p) => {
         setPref(p);
         void storage.set(KEY, p);
       },
     };
-  }, [preference, system]);
+  }, [preference, system, fontScale]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

@@ -1,5 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { announce, textOf } from '@/lib/announce';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Text } from './Text';
 
@@ -15,12 +17,19 @@ export function Notice({
   tone = 'info',
   title,
   children,
+  announce: shouldAnnounce = tone === 'success' || tone === 'danger',
 }: {
   tone?: Tone;
   title?: string;
   children?: React.ReactNode;
+  /** Read the message out when it appears (default for success and danger: results of an action). */
+  announce?: boolean;
 }) {
   const { colors, radius, spacing } = useTheme();
+  const message = [title, textOf(children)].filter(Boolean).join('. ');
+  useEffect(() => {
+    if (shouldAnnounce && message) announce(message);
+  }, [shouldAnnounce, message]);
   const map = {
     info: [colors.infoSoft, colors.info],
     success: [colors.primarySoft, colors.primary],

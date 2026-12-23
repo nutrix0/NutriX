@@ -7,6 +7,7 @@ import { Button, Text } from '@/components/ui';
 import { currentLanguage, setLanguage, type AppLanguage } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
 import { CONTENT_MAX_WIDTH } from '@/theme/tokens';
+import { DeletionRequestedNotice } from '@/features/privacy/components/DeletionNotices';
 
 const COLUMN =
   Platform.OS === 'web' ? { width: '100%' as const, maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' as const } : null;
@@ -63,6 +64,7 @@ function LanguageSwitch() {
             accessibilityState={{ checked: on }}
             accessibilityLabel={t(`common:language.${o.value}`)}
             onPress={() => void setLanguage(o.value)}
+            hitSlop={{ top: 6, bottom: 6, left: 2, right: 2 }}
             style={[
               styles.switchItem,
               { borderRadius: radius.pill, backgroundColor: on ? colors.onInverse : 'transparent' },
@@ -94,8 +96,11 @@ export default function Welcome() {
             <LanguageSwitch />
           </View>
 
+          <DeletionRequestedNotice />
+
           <View style={styles.hero}>
-            <Text variant="display" style={[styles.wordmark, { color: colors.onInverse }]}>
+            {/* The wordmark is a logo: it keeps its size so it stays on one line. */}
+            <Text variant="display" maxFontSizeMultiplier={1} style={[styles.wordmark, { color: colors.onInverse }]}>
               {t('common:appName')}
             </Text>
             <View style={[styles.rule, { backgroundColor: colors.inverseAccent }]} />
@@ -140,6 +145,6 @@ const styles = StyleSheet.create({
   tagline: { fontSize: 30, lineHeight: 36 },
   points: { gap: 18 },
   point: { flexDirection: 'row', gap: 16, alignItems: 'baseline' },
-  index: { width: 30 },
+  index: { minWidth: 30 },
   actions: { gap: 12, marginTop: 'auto' },
 });

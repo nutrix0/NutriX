@@ -35,18 +35,32 @@ const PAIRS: [Key, Key, number][] = [
   ['accent', 'accentSoft', 4.5],
   ['danger', 'dangerSoft', 4.5],
   ['danger', 'surface', 4.5],
+  ['danger', 'background', 4.5],
+  ['onDanger', 'danger', 4.5],
   ['warning', 'warningSoft', 4.5],
   ['info', 'infoSoft', 4.5],
   ['text', 'infoSoft', 4.5],
   ['text', 'warningSoft', 4.5],
   ['text', 'dangerSoft', 4.5],
   ['text', 'primarySoft', 4.5],
+  ['warning', 'surface', 4.5],
+  ['warning', 'background', 4.5],
+  ['info', 'surface', 4.5],
+  ['info', 'background', 4.5],
+  ['text', 'accentSoft', 4.5],
+  ['textMuted', 'primarySoft', 4.5],
+  ['textMuted', 'accentSoft', 4.5],
+  ['textMuted', 'infoSoft', 4.5],
+  ['primary', 'surfaceAlt', 4.5],
   ['onInverse', 'inverse', 4.5],
   ['onInverseMuted', 'inverse', 4.5],
   ['inverseAccent', 'inverse', 4.5],
   // Large text / UI components: 3:1.
   ['border', 'background', 1.2],
   ['accentStrong', 'background', 3],
+  // Switches: the track (on and off) stands out from the card it sits on.
+  ['switchOff', 'surface', 3],
+  ['primary', 'surface', 3],
 ];
 
 describe.each(['light', 'dark'] as Scheme[])('%s palette contrast', (scheme) => {

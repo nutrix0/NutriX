@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { announce } from '@/lib/announce';
 import { errorMessage } from '@/api/query';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Button } from './Button';
@@ -18,6 +20,8 @@ export function Loading({ label }: { label?: string }) {
 
 export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   const { t } = useTranslation();
+  const message = `${t('states.error')} ${errorMessage(error, t)}`;
+  useEffect(() => announce(message), [message]);
   return (
     <View style={styles.center}>
       <Text variant="heading" align="center">

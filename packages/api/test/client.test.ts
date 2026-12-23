@@ -96,6 +96,47 @@ describe('createApi', () => {
     expect(tokens.cleared).toBe(1);
   });
 
+  it('uses a custom refresh exchange when given one', async () => {
+    const tokens = memoryTokens({ accessToken: 'OLD', refreshToken: 'R1-xxxxxxxxxxxxxxxxxxxx' });
+    const exchange = vi.fn(async () => ({
+      accessToken: 'NEW',
+      refreshToken: 'R2-xxxxxxxxxxxxxxxxxxxx',
+      accessTokenExpiresAt: 'x',
+      refreshTokenExpiresAt: 'y',
+    }));
+    const api = createApi({
+      baseUrl: 'https://api.test',
+      tokens,
+      locale: () => 'en',
+      exchangeRefreshToken: exchange,
+      fetch: async (input, init) => {
+        const req = input instanceof Request ? input : new Request(String(input), init);
+        if (req.url.endsWith('/v1/auth/refresh')) throw new Error('built-in refresh must not run');
+        if (req.headers.get('Authorization') === 'Bearer OLD') return problem(401, 'TOKEN_EXPIRED');
+        return json(200, { id: 'me' });
+      },
+    });
+    expect((await api.GET('/v1/me')).data).toEqual({ id: 'me' });
+    expect(exchange).toHaveBeenCalledWith('R1-xxxxxxxxxxxxxxxxxxxx');
+    expect(tokens.getAccessToken()).toBe('NEW');
+  });
+
+  it('clears the session when a custom refresh exchange says it is invalid', async () => {
+    const tokens = memoryTokens({ accessToken: 'OLD', refreshToken: 'R1-xxxxxxxxxxxxxxxxxxxx' });
+    const onSignedOut = vi.fn();
+    const api = createApi({
+      baseUrl: 'https://api.test',
+      tokens,
+      locale: () => 'en',
+      onSignedOut,
+      exchangeRefreshToken: async () => 'invalid',
+      fetch: async () => problem(401, 'TOKEN_EXPIRED'),
+    });
+    await expect(api.GET('/v1/me')).rejects.toMatchObject({ status: 401 });
+    expect(tokens.cleared).toBe(1);
+    expect(onSignedOut).toHaveBeenCalledOnce();
+  });
+
   it('throws ApiError with field errors, and marks network failures retryable', async () => {
     const api = createApi({
       baseUrl: 'https://api.test',

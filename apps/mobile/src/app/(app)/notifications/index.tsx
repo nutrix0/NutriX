@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, type Href } from 'expo-router';
+import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { Button, EmptyState, ErrorState, Loading, Screen, Text } from '@/components/ui';
 import { routeForLink } from '@/features/progress/format';
 import { useInbox, useMarkAllRead, useMarkRead } from '@/features/progress/queries';
@@ -27,95 +28,145 @@ function when(iso: string, lang: string): string {
   });
 }
 
-/** Inbox: newest first; opening one marks it read and goes to its screen. */
+/** One inbox row (memoized: the list re-renders on every page load and read-state change). */
+const InboxRow = memo(function InboxRow({
+  n,
+  onOpen,
+  unreadLabel,
+  lang,
+}: {
+  n: Notification;
+  onOpen: (n: Notification) => void;
+  unreadLabel: string;
+  lang: string;
+}) {
+  const { colors, radius } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${n.read ? '' : `${unreadLabel}. `}${n.title}. ${n.body}`}
+      onPress={() => onOpen(n)}
+      style={({ pressed }) => [
+        styles.item,
+        {
+          borderRadius: radius.lg,
+          borderColor: colors.border,
+          backgroundColor: pressed ? colors.surfaceAlt : n.read ? colors.surface : colors.primarySoft,
+        },
+      ]}
+    >
+      <Ionicons name={ICONS[n.category]} size={22} color={n.read ? colors.textMuted : colors.primary} />
+      <View style={styles.flex}>
+        <View style={styles.between}>
+          <Text variant="label" style={styles.flex}>
+            {n.title}
+          </Text>
+          {!n.read ? <View style={[styles.dot, { backgroundColor: colors.accentStrong }]} /> : null}
+        </View>
+        <Text variant="caption">{n.body}</Text>
+        <Text variant="caption" color="textMuted">
+          {when(n.createdAt, lang)}
+        </Text>
+      </View>
+    </Pressable>
+  );
+});
+
+/**
+ * Inbox: newest first; opening one marks it read and goes to its screen. A virtualized list (the inbox grows by
+ * 20 a page, for months), loading the next page as the end comes into view.
+ */
 export default function NotificationsScreen() {
   const { t, i18n } = useTranslation('progress');
-  const { colors, radius } = useTheme();
+  const { colors, spacing } = useTheme();
   const inbox = useInbox();
   const markRead = useMarkRead();
   const markAll = useMarkAllRead();
   const items = inbox.data?.pages.flatMap((p) => p.items) ?? [];
   const unread = inbox.data?.pages[0]?.unreadCount ?? 0;
+  const { mutate: markOne } = markRead;
 
-  const open = (n: Notification) => {
-    if (!n.read) markRead.mutate(n.id);
-    const route = routeForLink(n.link);
-    if (route) router.push(route as Href);
+  const open = useCallback(
+    (n: Notification) => {
+      if (!n.read) markOne(n.id);
+      const route = routeForLink(n.link);
+      if (route) router.push(route as Href);
+    },
+    [markOne],
+  );
+  const loadMore = () => {
+    if (inbox.hasNextPage && !inbox.isFetchingNextPage) void inbox.fetchNextPage();
   };
 
-  return (
-    <Screen refreshing={inbox.isRefetching} onRefresh={() => void inbox.refetch()}>
-      <Stack.Screen
-        options={{
-          title: t('notifications.title'),
-          headerRight: () => (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('notifications.settings')}
-              onPress={() => router.push('/settings/notifications')}
-              hitSlop={12}
-              style={styles.headerButton}
-            >
-              <Ionicons name="settings-outline" size={22} color={colors.text} />
-            </Pressable>
-          ),
-        }}
-      />
-      {unread > 0 ? (
-        <Button
-          title={t('notifications.markAll')}
-          variant="secondary"
-          size="sm"
-          loading={markAll.isPending}
-          onPress={() => markAll.mutate()}
-        />
-      ) : null}
-      {inbox.isPending ? (
-        <Loading />
-      ) : inbox.isError ? (
-        <ErrorState error={inbox.error} onRetry={() => void inbox.refetch()} />
-      ) : items.length === 0 ? (
-        <EmptyState title={t('notifications.title')} body={t('notifications.empty')} />
-      ) : (
-        items.map((n) => (
+  const header = (
+    <Stack.Screen
+      options={{
+        title: t('notifications.title'),
+        headerRight: () => (
           <Pressable
-            key={n.id}
             accessibilityRole="button"
-            accessibilityLabel={`${n.read ? '' : `${t('notifications.unread')}. `}${n.title}. ${n.body}`}
-            onPress={() => open(n)}
-            style={({ pressed }) => [
-              styles.item,
-              {
-                borderRadius: radius.lg,
-                borderColor: colors.border,
-                backgroundColor: pressed ? colors.surfaceAlt : n.read ? colors.surface : colors.primarySoft,
-              },
-            ]}
+            accessibilityLabel={t('notifications.settings')}
+            onPress={() => router.push('/settings/notifications')}
+            hitSlop={12}
+            style={styles.headerButton}
           >
-            <Ionicons name={ICONS[n.category]} size={22} color={n.read ? colors.textMuted : colors.primary} />
-            <View style={styles.flex}>
-              <View style={styles.between}>
-                <Text variant="label" style={styles.flex}>
-                  {n.title}
-                </Text>
-                {!n.read ? <View style={[styles.dot, { backgroundColor: colors.accentStrong }]} /> : null}
-              </View>
-              <Text variant="caption">{n.body}</Text>
-              <Text variant="caption" color="textMuted">
-                {when(n.createdAt, i18n.language)}
-              </Text>
-            </View>
+            <Ionicons name="settings-outline" size={22} color={colors.text} />
           </Pressable>
-        ))
-      )}
-      {inbox.hasNextPage ? (
-        <Button
-          title={t('notifications.loadMore')}
-          variant="secondary"
-          loading={inbox.isFetchingNextPage}
-          onPress={() => void inbox.fetchNextPage()}
-        />
-      ) : null}
+        ),
+      }}
+    />
+  );
+
+  if (inbox.isPending || inbox.isError) {
+    return (
+      <Screen>
+        {header}
+        {inbox.isPending ? <Loading /> : <ErrorState error={inbox.error} onRetry={() => void inbox.refetch()} />}
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen scroll={false} padded={false}>
+      {header}
+      <FlatList
+        data={items}
+        keyExtractor={(n) => n.id}
+        renderItem={({ item }) => (
+          <InboxRow n={item} onOpen={open} unreadLabel={t('notifications.unread')} lang={i18n.language} />
+        )}
+        contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, flexGrow: 1 }}
+        refreshing={inbox.isRefetching && !inbox.isFetchingNextPage}
+        onRefresh={() => void inbox.refetch()}
+        onEndReached={loadMore}
+        onEndReachedThreshold={0.5}
+        initialNumToRender={8}
+        windowSize={7}
+        removeClippedSubviews
+        ListHeaderComponent={
+          unread > 0 ? (
+            <Button
+              title={t('notifications.markAll')}
+              variant="secondary"
+              size="sm"
+              loading={markAll.isPending}
+              onPress={() => markAll.mutate()}
+            />
+          ) : undefined
+        }
+        ListEmptyComponent={<EmptyState title={t('notifications.title')} body={t('notifications.empty')} />}
+        ListFooterComponent={
+          inbox.hasNextPage ? (
+            // Also a button, for keyboard and switch users who can't "scroll to the end".
+            <Button
+              title={t('notifications.loadMore')}
+              variant="secondary"
+              loading={inbox.isFetchingNextPage}
+              onPress={loadMore}
+            />
+          ) : undefined
+        }
+      />
     </Screen>
   );
 }

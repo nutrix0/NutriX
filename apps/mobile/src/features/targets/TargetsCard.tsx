@@ -6,7 +6,7 @@ import { Button, Card, Text } from '@/components/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useCurrentTargets } from './api';
 import { formatInt, mlToLitres } from './format';
-import { Metric } from './TargetsSummary';
+import { Metric, metricRowStyle } from './TargetsSummary';
 
 /** Compact daily targets for the Today tab. Opens the full targets screen. */
 export function TargetsCard() {
@@ -56,7 +56,7 @@ export function TargetsCard() {
           {t('common:actions.seeAll')}
         </Text>
       </View>
-      <View style={{ flexDirection: 'row', gap: 8 }}>
+      <View style={metricRowStyle}>
         {display.showCalorieNumbers ? (
           <Metric
             label={t('targets:calories')}

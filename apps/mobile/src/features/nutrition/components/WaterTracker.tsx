@@ -50,7 +50,7 @@ export function WaterTracker({
             variant="secondary"
             style={{ flex: 1 }}
             onPress={() => {
-              tap();
+              tap('light', t('water.addedAnnounce', { ml }));
               onAdd(ml);
             }}
           />

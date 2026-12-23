@@ -156,7 +156,8 @@
     "restSub": "−15 s",
     "elapsed": "{{time}} elapsed",
     "noExercises": "No exercises yet. Add one to start logging.",
-    "loadFailed": "Couldn't load today's workout. You can still log a quick workout."
+    "loadFailed": "Couldn't load today's workout. You can still log a quick workout.",
+    "setDoneAnnounce": "Set {{n}} done"
   },
   "summary": {
     "title": "Workout saved",

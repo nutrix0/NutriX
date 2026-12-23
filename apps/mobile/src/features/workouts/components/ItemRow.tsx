@@ -68,6 +68,6 @@ export function ItemRow({ item, index, swapPlanId, highlight }: Props) {
 
 const styles = StyleSheet.create({
   row: { borderWidth: StyleSheet.hairlineWidth, padding: 12, gap: 8 },
-  main: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 },
+  main: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 },
   index: { width: 18, textAlign: 'center' },
 });

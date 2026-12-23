@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/theme/ThemeProvider';
-import { weekColumns } from './scale';
+import { AXIS_TEXT_MAX, weekColumns } from './scale';
 
 export interface HeatDay {
   localDate: string;
@@ -37,7 +37,7 @@ export function ActivityHeatmap<T extends HeatDay>({
       </Text>
       <View style={styles.row} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {weekdays.map((w, i) => (
-          <Text key={i} variant="caption" color="textMuted" style={styles.head}>
+          <Text key={i} variant="caption" maxFontSizeMultiplier={AXIS_TEXT_MAX} color="textMuted" style={styles.head}>
             {w}
           </Text>
         ))}
@@ -62,6 +62,7 @@ export function ActivityHeatmap<T extends HeatDay>({
                 ]}
               >
                 <Text
+                  maxFontSizeMultiplier={AXIS_TEXT_MAX}
                   variant="caption"
                   style={[styles.day, { color: chart.heatInk[Math.max(0, Math.min(3, d.level))] }]}
                 >

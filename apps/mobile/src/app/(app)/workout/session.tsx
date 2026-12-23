@@ -1,6 +1,7 @@
 import { router, Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { LayoutAnimationConfig } from 'react-native-reanimated';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useAuth } from '@/auth/AuthProvider';
 import { Button, Card, EmptyState, Loading, Notice, ProgressBar, Screen, Text, TextField } from '@/components/ui';
@@ -24,7 +25,25 @@ function useElapsed(startedAt: string | undefined): number {
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
+  return elapsedSeconds(startedAt, now);
+}
+
+function elapsedSeconds(startedAt: string | undefined, now = Date.now()): number {
   return startedAt ? Math.max(0, Math.floor((now - Date.parse(startedAt)) / 1000)) : 0;
+}
+
+/**
+ * The once-a-second clock lives in its own component, so the tick re-renders this label only and not every
+ * exercise and set row of the workout (matters on low-end phones during a long session).
+ */
+function ElapsedLabel({ startedAt }: { startedAt: string | undefined }) {
+  const { t } = useTranslation('workouts');
+  const elapsed = useElapsed(startedAt);
+  return (
+    <Text variant="caption" color="textMuted">
+      {t('session.elapsed', { time: formatDuration(elapsed) })}
+    </Text>
+  );
 }
 
 function ExercisePanel({ exercise, planId }: { exercise: ActiveExercise; planId: string | null }) {
@@ -104,9 +123,12 @@ function ExercisePanel({ exercise, planId }: { exercise: ActiveExercise; planId:
         <Notice tone="info">{t('session.skipped')}</Notice>
       ) : (
         <View style={{ gap: 8 }}>
-          {exercise.sets.map((s, i) => (
-            <SetRow key={s.clientSetId} exercise={exercise} set={s} index={i} />
-          ))}
+          {/* Sets done before the screen opened don't replay their check animation. */}
+          <LayoutAnimationConfig skipEntering>
+            {exercise.sets.map((s, i) => (
+              <SetRow key={s.clientSetId} exercise={exercise} set={s} index={i} />
+            ))}
+          </LayoutAnimationConfig>
           <Button
             title={t('session.addSet')}
             variant="secondary"
@@ -138,7 +160,6 @@ export default function SessionScreen() {
   const [finishing, setFinishing] = useState(false);
   const [saving, setSaving] = useState(false);
   const start = useStartWorkout();
-  const elapsed = useElapsed(session?.startedAt);
 
   useEffect(() => {
     if (userId) void activeSession.load(userId).then(() => setLoaded(true));
@@ -179,7 +200,7 @@ export default function SessionScreen() {
   const save = async () => {
     if (!userId || !stats.doneSets) return;
     setSaving(true);
-    const minutes = Math.round(elapsed / 60);
+    const minutes = Math.round(elapsedSeconds(session.startedAt) / 60);
     const clientId = await activeSession.finish(userId, title);
     setSaving(false);
     router.replace({
@@ -250,9 +271,7 @@ export default function SessionScreen() {
       <Stack.Screen options={{ title }} />
       <View style={{ gap: 6 }}>
         <View style={styles.headerRow}>
-          <Text variant="caption" color="textMuted">
-            {t('session.elapsed', { time: formatDuration(elapsed) })}
-          </Text>
+          <ElapsedLabel startedAt={session.startedAt} />
           <Text variant="caption" color="textMuted">
             {t('session.finishBody', { done: stats.doneSets, total: stats.totalSets })}
           </Text>
@@ -335,5 +354,5 @@ const styles = StyleSheet.create({
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   footerRow: { flexDirection: 'row', gap: 8 },
   headerRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  chip: { borderWidth: 1.5, paddingHorizontal: 14, minHeight: 44, justifyContent: 'center', maxWidth: 220 },
+  chip: { borderWidth: 1.5, paddingHorizontal: 14, minHeight: 48, justifyContent: 'center', maxWidth: 220 },
 });

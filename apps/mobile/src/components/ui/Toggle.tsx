@@ -36,8 +36,8 @@ export function Toggle({
         value={value}
         onValueChange={onChange}
         disabled={disabled}
-        trackColor={{ false: colors.border, true: colors.primary }}
-        thumbColor={value ? colors.onPrimary : colors.surface}
+        trackColor={{ false: colors.switchOff, true: colors.primary }}
+        thumbColor={value ? colors.onPrimary : colors.switchThumbOff}
         {...{ activeThumbColor: colors.onPrimary }}
       />
     </View>

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { ActivityHeatmap, DailyBarChart, WeightTrendChart } from '@/components/charts';
 import { Card, Pill, ProgressBar, SectionHeader, StatTile, Text } from '@/components/ui';
+import { useEffectiveTextScale } from '@/theme/fontScale';
 import { useTheme } from '@/theme/ThemeProvider';
 import { TOUCH_TARGET } from '@/theme/tokens';
 import { badgeIcon, dayLabel, formatHours, formatKg, formatNum, signedKg, weekdayInitials } from '../format';
@@ -15,7 +16,9 @@ type IconName = React.ComponentProps<typeof Ionicons>['name'];
 /** Quick links to the log screens. */
 export function LogShortcuts() {
   const { t } = useTranslation('progress');
-  const { colors, radius } = useTheme();
+  const { colors, radius, fontScale } = useTheme();
+  // With large text the five shortcuts wrap onto more rows instead of truncating their labels.
+  const minWidth = 64 * useEffectiveTextScale(fontScale);
   const items: { key: string; icon: IconName; href: Href }[] = [
     { key: 'weight', icon: 'speedometer-outline', href: '/progress/body' },
     { key: 'sleep', icon: 'moon-outline', href: '/progress/sleep' },
@@ -34,6 +37,7 @@ export function LogShortcuts() {
           style={({ pressed }) => [
             styles.shortcut,
             {
+              minWidth,
               borderRadius: radius.md,
               borderColor: colors.border,
               backgroundColor: pressed ? colors.surfaceAlt : colors.surface,
@@ -41,7 +45,7 @@ export function LogShortcuts() {
           ]}
         >
           <Ionicons name={i.icon} size={22} color={colors.primary} />
-          <Text variant="caption" numberOfLines={1}>
+          <Text variant="caption" numberOfLines={2} align="center">
             {t(`log.${i.key}`)}
           </Text>
         </Pressable>
@@ -510,7 +514,7 @@ export function BadgesCard({ badges, summary }: { badges: Badges | undefined; su
 }
 
 const styles = StyleSheet.create({
-  shortcuts: { flexDirection: 'row', gap: 8 },
+  shortcuts: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   shortcut: {
     flex: 1,
     minHeight: TOUCH_TARGET + 16,
@@ -520,7 +524,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
     borderWidth: StyleSheet.hairlineWidth,
   },
-  tiles: { flexDirection: 'row', gap: 8 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   between: { flexDirection: 'row', justifyContent: 'space-between', gap: 8, alignItems: 'center' },
   flex: { flex: 1 },

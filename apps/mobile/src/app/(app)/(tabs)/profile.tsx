@@ -11,6 +11,7 @@ import { SettingsGroup, SettingsRow } from '@/features/profile/SettingsRow';
 import { config } from '@/lib/config';
 import { unregisterPush } from '@/features/progress/push';
 import { useTheme } from '@/theme/ThemeProvider';
+import { DeletionBanner } from '@/features/privacy/components/DeletionNotices';
 
 export default function ProfileTab() {
   const { t } = useTranslation('profile');
@@ -58,6 +59,7 @@ export default function ProfileTab() {
           ) : null}
         </View>
       </Card>
+      <DeletionBanner />
       {!user.emailVerified ? (
         <Notice tone="warning" title={t('emailNotVerified')}>
           <Button
@@ -150,6 +152,21 @@ export default function ProfileTab() {
           title={t('links.healthDisclaimer')}
           onPress={() => router.push('/settings/legal/health-disclaimer')}
         />
+        <SettingsRow
+          icon="download-outline"
+          title={t('links.myData')}
+          hint={t('links.myDataHint')}
+          onPress={() => router.push('/settings/my-data')}
+        />
+        {!user.deletionScheduledFor ? (
+          <SettingsRow
+            icon="trash-outline"
+            tone="danger"
+            title={t('links.deleteAccount')}
+            hint={t('links.deleteAccountHint')}
+            onPress={() => router.push('/settings/delete-account')}
+          />
+        ) : null}
       </SettingsGroup>
 
       <Button
